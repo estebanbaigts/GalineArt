@@ -158,8 +158,12 @@ partagé — à reprendre en phase 4 pour le contact.
             l'exploration via `apercu` de Visionneuse), notice (description
             puis caractéristiques), voisines avec photo. `Cartel` réduit à
             la version courte ;
-      - [ ] 7. exploration (pénombre 0,38 → ~0,7-0,75 de
-            luminosité, faisceau plus doux) ; 8. performances, responsive.
+      - [x] 7. exploration : pénombre 0,38 → 0,72, cœur 0,42 → 0,25,
+            rayon 0,30 → 0,42 (lumière très douce) ; plan de situation
+            (vignette + cadre, clic/glissé pour se déplacer) dès qu'on
+            zoome ; ouverture en fondu. Les originaux HD passeront par
+            `npm run oeuvres` sans changement de code ;
+      - [ ] 8. performances, responsive, accessibilité (tests finaux).
 - [ ] Phase 4 — galerie complète (12 salles, échelle relative), pages
       détaillées, l'artiste (section éditoriale vide à compléter, aucune bio
       inventée), créations sur mesure (« Une œuvre pensée pour votre
