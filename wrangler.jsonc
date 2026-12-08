@@ -1,0 +1,22 @@
+// Worker Cloudflare du formulaire de contact : une API seule (POST), appelée
+// par le site publié sur GitHub Pages. Mise en service : README, section
+// « Formulaire de contact ». Tant que les adresses ne sont pas renseignées,
+// le Worker répond « indisponible » (503) : aucun faux succès.
+{
+  "name": "galine-contact",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    // Origine du site, sans barre finale (plusieurs : séparées par des virgules).
+    "ALLOWED_ORIGINS": "https://estebanbaigts.github.io",
+    // À renseigner une fois le domaine et l'adresse de l'artiste confirmés :
+    // CONTACT_FROM : adresse d'expédition sur le domaine géré par Cloudflare ;
+    // CONTACT_TO : adresse de l'artiste, vérifiée dans Email Routing.
+    "CONTACT_FROM": "",
+    "CONTACT_TO": ""
+  },
+  // À activer avec l'adresse de l'artiste (même valeur que CONTACT_TO) :
+  // "send_email": [{ "name": "CONTACT_EMAIL", "destination_address": "…" }],
+  // 5 demandes par minute et par adresse IP.
+  "ratelimits": [{ "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+}

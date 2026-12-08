@@ -18,4 +18,12 @@ export const site = {
   mentionTarif: 'Tarif et disponibilité sur demande',
   mentionCertificat: 'Œuvre accompagnée d’un certificat d’authenticité signé par l’artiste.',
   mentionSurMesure: 'Créations sur mesure pour les architectes d’intérieur',
+  /**
+   * Formulaire de contact : adresse du Worker qui transmet les demandes par
+   * e-mail (voir README). Vide : l'envoi en ligne n'est pas encore ouvert, et
+   * le formulaire le dit au lieu de feindre un envoi.
+   */
+  contactEndpoint: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? '',
+  /** Adresse e-mail publique de l'artiste, une fois confirmée. Vide : non affichée. */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '',
 } as const;

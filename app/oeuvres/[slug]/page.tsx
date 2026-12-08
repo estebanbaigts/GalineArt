@@ -113,6 +113,11 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
             <br />
             {site.mentionCertificat}
           </p>
+          <p className="mt-6">
+            <Link href={`/contact/?objet=information&oeuvre=${o.slug}`} className="lien text-sm">
+              Demander une information sur cette œuvre <span aria-hidden="true">→</span>
+            </Link>
+          </p>
         </div>
       </section>
 
