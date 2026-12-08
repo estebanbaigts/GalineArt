@@ -33,7 +33,20 @@ type Etat = {
  * - WebGL (Three.js) si disponible, sinon rendu CSS équivalent.
  * - « Mouvement réduit » : pas d'animation, lumière éteinte au départ.
  */
-export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo }) {
+export function Visionneuse({
+  oeuvre,
+  photo,
+  apercu,
+  classeApercu,
+  classeBouton,
+}: {
+  oeuvre: Oeuvre;
+  photo: Photo;
+  /** Photo de la page : un clic dessus ouvre aussi l'exploration. */
+  apercu?: React.ReactNode;
+  classeApercu?: string;
+  classeBouton?: string;
+}) {
   const dialogue = useRef<HTMLDialogElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const [ouverte, setOuverte] = useState(false);
@@ -372,10 +385,20 @@ export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo })
 
   return (
     <>
-      <button type="button" className="bouton" onClick={ouvrir} aria-haspopup="dialog">
-        Explorer la matière
-        <span aria-hidden="true">+</span>
-      </button>
+      {/* Raccourci à la souris ou au doigt. Au clavier et pour les lecteurs
+          d'écran, le bouton suffit ; la photo garde son texte alternatif. */}
+      {apercu && (
+        <div className={`${classeApercu ?? ''} cursor-zoom-in`} onClick={ouvrir}>
+          {apercu}
+        </div>
+      )}
+
+      <div className={classeBouton}>
+        <button type="button" className="bouton" onClick={ouvrir} aria-haspopup="dialog">
+          Explorer la matière
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
 
       {ouverte && (
         <dialog

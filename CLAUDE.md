@@ -152,8 +152,13 @@ partagé — à reprendre en phase 4 pour le contact.
             (accrochage : centre, gauche, droite, duo) + bloc « Galerie » de
             globals.css. Œuvres à l'échelle (`--cm` × `largeurCm`), chaque
             salle s'éclaire une fois à l'approche, index en fin de galerie ;
-      - [ ] 6. pages
-            éditoriales ; 7. exploration (pénombre 0,38 → ~0,7-0,75 de
+      - [x] 6. pages éditoriales : `app/oeuvres/[slug]/page.tsx` + bloc
+            « Page d'une œuvre » de globals.css. Salle (œuvre au plus grand,
+            titre à gauche, exploration à droite, clic sur la photo = ouvre
+            l'exploration via `apercu` de Visionneuse), notice (description
+            puis caractéristiques), voisines avec photo. `Cartel` réduit à
+            la version courte ;
+      - [ ] 7. exploration (pénombre 0,38 → ~0,7-0,75 de
             luminosité, faisceau plus doux) ; 8. performances, responsive.
 - [ ] Phase 4 — galerie complète (12 salles, échelle relative), pages
       détaillées, l'artiste (section éditoriale vide à compléter, aucune bio
