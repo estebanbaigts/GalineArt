@@ -1,38 +1,136 @@
-import Link from 'next/link';
+'use client';
 
-/**
- * Navigation discrète : le nom à gauche, les rubriques à droite.
- * Prototype : seules les rubriques déjà construites sont listées ;
- * L'artiste, Créations sur mesure et Contact arrivent en phase 4.
- */
-const rubriques = [
-  { href: '/', label: 'Accueil' },
-  { href: '/#galerie', label: 'Galerie' },
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+type Rubrique = { href: string; label: string; cle: Cle };
+type Cle = 'accueil' | 'galerie' | 'artiste' | 'sur-mesure' | 'contact';
+
+const rubriques: Rubrique[] = [
+  { href: '/', label: 'Accueil', cle: 'accueil' },
+  { href: '/#galerie', label: 'Galerie', cle: 'galerie' },
+  { href: '/artiste/', label: 'L’artiste', cle: 'artiste' },
+  { href: '/sur-mesure/', label: 'Sur mesure', cle: 'sur-mesure' },
+  { href: '/contact/', label: 'Contact', cle: 'contact' },
 ];
 
+/** Rubrique de la page affichée ; sur l'accueil, « galerie » dès que la galerie occupe l'écran. */
+function useRubrique(): Cle {
+  const chemin = (usePathname() ?? '/').replace(/\/$/, '') || '/';
+  const [dansGalerie, setDansGalerie] = useState(false);
+
+  useEffect(() => {
+    if (chemin !== '/') return;
+    const galerie = document.getElementById('galerie');
+    if (!galerie) return;
+    // La galerie est « le lieu » dès qu'elle croise le milieu de l'écran.
+    const obs = new IntersectionObserver(([e]) => setDansGalerie(Boolean(e?.isIntersecting)), {
+      rootMargin: '-50% 0px -50% 0px',
+    });
+    obs.observe(galerie);
+    return () => obs.disconnect();
+  }, [chemin]);
+
+  if (chemin === '/') return dansGalerie ? 'galerie' : 'accueil';
+  if (chemin.startsWith('/oeuvres')) return 'galerie';
+  if (chemin.startsWith('/artiste')) return 'artiste';
+  if (chemin.startsWith('/sur-mesure')) return 'sur-mesure';
+  if (chemin.startsWith('/contact')) return 'contact';
+  return 'accueil';
+}
+
+/**
+ * Navigation discrète : le nom à gauche, les cinq rubriques à droite, la
+ * rubrique en cours soulignée d'un filet. Sur téléphone, un bouton « Menu »
+ * ouvre les rubriques en plein écran (dialog natif : focus piégé, Échap).
+ * Sur la page « Sur mesure », au fond clair, les couleurs s'inversent.
+ */
 export function Nav() {
+  const actuelle = useRubrique();
+  const clair = actuelle === 'sur-mesure';
+  const menu = useRef<HTMLDialogElement>(null);
+  const [ouvert, setOuvert] = useState(false);
+
+  const ouvrir = () => {
+    menu.current?.showModal();
+    setOuvert(true);
+  };
+  const fermer = () => menu.current?.close();
+
+  // Défilement de la page bloqué tant que le menu est ouvert.
+  useEffect(() => {
+    document.documentElement.style.overflow = ouvert ? 'hidden' : '';
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
+  }, [ouvert]);
+
+  const courant = (r: Rubrique) => (r.cle === actuelle ? ('page' as const) : undefined);
+
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
-      {/* Fondu vers le noir derrière la navigation : elle reste lisible au-dessus
-          du contenu qui défile, sans barre opaque. */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-nuit via-nuit/85 to-transparent" />
+    <header className="nav pointer-events-none fixed inset-x-0 top-0 z-40" data-clair={clair || undefined}>
+      {/* Fondu derrière la navigation : lisible au-dessus du contenu qui
+          défile, sans barre opaque. */}
+      <div aria-hidden="true" className="nav-fondu absolute inset-x-0 top-0 h-20" />
       <nav
         aria-label="Navigation principale"
         className="pointer-events-auto relative flex items-center justify-between gap-6 px-5 py-4 sm:px-8"
       >
-        <Link href="/" className="rubrique !text-ivoire/80 transition-colors hover:!text-ivoire">
+        <Link href="/" className="nav-marque rubrique">
           Galine Art Concept
         </Link>
-        <ul className="flex items-center gap-6">
+
+        <ul className="hidden items-center gap-7 min-[900px]:flex">
           {rubriques.map((r) => (
-            <li key={r.href}>
-              <Link href={r.href} className="rubrique transition-colors hover:text-ivoire">
+            <li key={r.cle}>
+              <Link href={r.href} aria-current={courant(r)} className="nav-lien rubrique">
                 {r.label}
               </Link>
             </li>
           ))}
         </ul>
+
+        <button
+          type="button"
+          className="nav-lien rubrique min-h-11 min-[900px]:hidden"
+          aria-haspopup="dialog"
+          aria-expanded={ouvert}
+          onClick={ouvrir}
+        >
+          Menu
+        </button>
       </nav>
+
+      <dialog
+        ref={menu}
+        aria-label="Menu"
+        onClose={() => setOuvert(false)}
+        className="nav-menu pointer-events-auto fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none bg-nuit p-0 text-ivoire backdrop:bg-nuit"
+      >
+        <div className="flex h-full flex-col px-5 py-4">
+          <div className="flex items-center justify-between">
+            <span className="rubrique !text-ivoire/80">Galine Art Concept</span>
+            <button type="button" className="rubrique min-h-11 !text-ivoire" onClick={fermer}>
+              Fermer
+            </button>
+          </div>
+          <ul className="mt-[12svh] grid gap-2">
+            {rubriques.map((r) => (
+              <li key={r.cle}>
+                <Link
+                  href={r.href}
+                  aria-current={courant(r)}
+                  onClick={fermer}
+                  className="nav-menu-lien block py-2 font-serif text-[clamp(2.2rem,10vw,3.4rem)] leading-tight font-light"
+                >
+                  {r.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </dialog>
     </header>
   );
 }

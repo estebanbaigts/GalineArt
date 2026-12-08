@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Nav } from '@/components/site/Nav';
+import { Pied } from '@/components/site/Pied';
 import { site } from '@/content/site';
 import './globals.css';
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenu" tabIndex={-1} className="outline-none">
           {children}
         </main>
+        <Pied />
       </body>
     </html>
   );

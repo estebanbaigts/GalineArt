@@ -19,6 +19,11 @@
   --color-champagne: #cdb68a;
   --color-trait: rgb(236 231 222 / 0.14);
 
+  /* Fond clair et minéral de la page « Sur mesure ». */
+  --color-craie: #e7e2d9;
+  --color-encre: #1a1714;
+  --color-schiste: #5e5a53;
+
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -147,6 +152,62 @@
     opacity: 0.4;
     cursor: default;
   }
+}
+
+/*
+  Navigation. La rubrique en cours est soulignée d'un filet champagne.
+  data-clair : page au fond clair (« Sur mesure »), couleurs inversées.
+*/
+.nav {
+  --nav-fond: var(--color-nuit);
+  --nav-texte: var(--color-pierre);
+  --nav-actif: var(--color-ivoire);
+}
+
+.nav[data-clair] {
+  --nav-fond: var(--color-craie);
+  --nav-texte: var(--color-schiste);
+  --nav-actif: var(--color-encre);
+}
+
+.nav-fondu {
+  background: linear-gradient(to bottom, var(--nav-fond), color-mix(in srgb, var(--nav-fond) 85%, transparent) 50%, transparent);
+}
+
+.nav-marque {
+  color: color-mix(in srgb, var(--nav-actif) 80%, transparent);
+  transition: color 0.4s var(--ease-lent);
+}
+
+.nav-lien {
+  position: relative;
+  color: var(--nav-texte);
+  transition: color 0.4s var(--ease-lent);
+}
+
+.nav-marque:hover,
+.nav-lien:hover,
+.nav-lien[aria-current] {
+  color: var(--nav-actif);
+}
+
+.nav-lien[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.28em; /* compense l'espacement des capitales */
+  bottom: -6px;
+  height: 1px;
+  background: var(--color-champagne);
+}
+
+.nav-menu-lien {
+  color: rgb(236 231 222 / 0.7);
+}
+
+.nav-menu-lien[aria-current] {
+  color: var(--color-ivoire);
+  font-style: italic;
 }
 
 /*
@@ -663,6 +724,19 @@
   }
 
   @keyframes visionneuse-entree {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Transition entre les pages (app/template.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .entree {
+    animation: entree 0.7s var(--ease-lent);
+  }
+
+  @keyframes entree {
     from {
       opacity: 0;
     }
