@@ -147,8 +147,12 @@ partagé — à reprendre en phase 4 pour le contact.
             faisceau = masque radial (`--faisceau` 0 → 170 %, retiré ensuite),
             nom à gauche, cartel à droite, plus d'épinglage. Empilé sous le
             ratio 5:4. LCP mobile 3,8 s → 0,64 s (l'image) ;
-      - [ ] 4. **validation du rendu par l'utilisateur — attendre** ;
-      - [ ] 5. galerie-musée (fin de la liste de titres) ; 6. pages
+      - [x] 4. ouverture **validée par l'utilisateur** ;
+      - [x] 5. galerie-musée : `components/galerie/` + `content/galerie.ts`
+            (accrochage : centre, gauche, droite, duo) + bloc « Galerie » de
+            globals.css. Œuvres à l'échelle (`--cm` × `largeurCm`), chaque
+            salle s'éclaire une fois à l'approche, index en fin de galerie ;
+      - [ ] 6. pages
             éditoriales ; 7. exploration (pénombre 0,38 → ~0,7-0,75 de
             luminosité, faisceau plus doux) ; 8. performances, responsive.
 - [ ] Phase 4 — galerie complète (12 salles, échelle relative), pages

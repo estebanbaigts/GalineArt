@@ -254,6 +254,175 @@
 }
 
 /*
+  Galerie : une suite de salles, les œuvres à l'échelle les unes des autres.
+  --cm : un centimètre d'œuvre à l'écran ; --l (posé par Galerie.tsx) : la
+  largeur de l'œuvre en centimètres. Une toile de 150 cm de haut fait ainsi
+  ~ 88 % de la hauteur d'écran sur un écran large.
+*/
+.galerie {
+  --cm: min(0.58svh, 0.88vw);
+  padding-block: 8rem 7rem;
+  /* Les halos débordent des œuvres : jamais de défilement horizontal (sur
+     mobile, un débordement élargirait toute la page). */
+  overflow-x: clip;
+}
+
+.galerie-entete,
+.galerie-index {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.galerie-index {
+  margin-top: 26svh;
+}
+
+.salle {
+  display: grid;
+  justify-items: center;
+  row-gap: 18svh;
+  padding: 18svh 1.25rem 0;
+}
+
+.accroche {
+  display: grid;
+  row-gap: 1.75rem;
+  width: min(100%, max(calc(var(--cm) * var(--l)), 18rem));
+}
+
+.accroche-oeuvre {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, calc(var(--cm) * var(--l)));
+}
+
+/* Téléphone : une légère asymétrie d'accrochage, au lieu d'une colonne
+   centrée du début à la fin. */
+.salle--droite .accroche,
+.salle--duo .accroche:nth-child(2) {
+  justify-self: end;
+}
+
+.salle--duo .accroche:nth-child(1) {
+  justify-self: start;
+}
+
+/* La lumière qui déborde de l'œuvre sur le mur : 4,5 %, jamais sur l'œuvre. */
+.accroche-halo {
+  position: absolute;
+  inset: -32%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(236 231 222 / 0.045), transparent);
+}
+
+@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
+  .galerie {
+    --cm: min(0.587svh, 0.4vw);
+  }
+
+  .galerie-entete,
+  .galerie-index {
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .salle {
+    max-width: 1720px;
+    margin-inline: auto;
+    padding: 16svh clamp(1.25rem, 5vw, 6rem) 0;
+  }
+
+  .accroche,
+  .accroche-oeuvre {
+    width: auto;
+  }
+
+  .accroche-oeuvre {
+    width: calc(var(--cm) * var(--l));
+  }
+
+  /* L'œuvre seule au milieu du mur, le cartel à droite, au bas de l'œuvre. */
+  .salle--centre {
+    min-height: 100svh;
+    align-content: center;
+    justify-items: stretch;
+  }
+
+  .salle--centre .accroche {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .salle--centre .accroche-oeuvre {
+    grid-column: 2;
+  }
+
+  .salle--centre .accroche-cartel {
+    grid-column: 3;
+    align-self: end;
+    max-width: 18rem;
+  }
+
+  /* Double page : l'œuvre d'un côté, le cartel et la description de l'autre. */
+  .salle--gauche,
+  .salle--droite {
+    justify-items: stretch;
+  }
+
+  .salle--gauche .accroche,
+  .salle--droite .accroche {
+    grid-template-columns: auto minmax(18rem, 30rem);
+    justify-content: start;
+    column-gap: clamp(3rem, 7vw, 8rem);
+    margin-left: clamp(0rem, 4vw, 5rem);
+  }
+
+  .salle--gauche .accroche-cartel {
+    align-self: end;
+  }
+
+  .salle--droite .accroche {
+    grid-template-columns: minmax(18rem, 30rem) auto;
+    justify-content: end;
+    margin-left: 0;
+    margin-right: clamp(0rem, 4vw, 5rem);
+  }
+
+  .salle--droite .accroche-oeuvre {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .salle--droite .accroche-cartel {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  /* Deux œuvres de même format, la seconde accrochée plus bas. */
+  .salle--duo {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: start;
+    column-gap: clamp(3rem, 8vw, 9rem);
+  }
+
+  .salle--duo .accroche:nth-child(2) {
+    margin-top: 14svh;
+  }
+
+  .salle--duo .accroche,
+  .salle--droite .accroche {
+    justify-self: auto;
+  }
+
+  .salle--duo .accroche-cartel {
+    max-width: 22rem;
+  }
+}
+
+/*
   Ouverture : états de départ de l'intro, posés en CSS pour éviter que le
   contenu s'affiche une fraction de seconde avant l'animation.
   Uniquement avec JavaScript (classe .js) et sans « mouvement réduit ».
@@ -279,6 +448,16 @@
   /* Page d'une œuvre : la photo attend sous son voile que la lumière monte. */
   html.js:not(.intro-off) [data-voile] {
     opacity: 1;
+  }
+
+  /* Galerie : les salles attendent dans la pénombre le passage du visiteur. */
+  html.js:not(.intro-off) .galerie [data-eclairage="voile"] {
+    opacity: 1;
+  }
+
+  html.js:not(.intro-off) .galerie [data-eclairage="halo"],
+  html.js:not(.intro-off) .galerie [data-eclairage="cartel"] {
+    opacity: 0;
   }
 
   html.js:not(.intro-off) .ouverture [data-intro="nom"],

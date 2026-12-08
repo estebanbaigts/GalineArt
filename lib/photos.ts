@@ -29,3 +29,16 @@ export const srcSet = (slug: string, p: Photo, ext: 'avif' | 'webp') =>
 
 /** Variante native : la plus grande, utilisée par la visionneuse. */
 export const native = (slug: string, p: Photo, ext: 'avif' | 'webp' = 'webp') => url(slug, p.largeur, ext);
+
+/**
+ * Largeur de l'œuvre en centimètres, pour la galerie à l'échelle.
+ *
+ * Toile : sa hauteur déclarée, et la largeur qui en découle d'après la
+ * proportion de la photographie (jamais d'étirement pour coller à la largeur
+ * déclarée ; voir docs/audit-ressources.md). Tondo : son diamètre.
+ */
+export function largeurCm(o: Oeuvre, p: Photo): number {
+  const f = o.format;
+  if (f.type === 'tondo') return f.diametre;
+  return Math.round(((f.hauteur * p.largeur) / p.hauteur) * 10) / 10;
+}
