@@ -39,6 +39,7 @@ jobs:
         run: |
           npm run lint
           npm run typecheck
+          npm test
 
       # Les images des œuvres (public/oeuvres/) sont versionnées : pas besoin
       # de relancer `npm run oeuvres` ici.
@@ -47,6 +48,11 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Formulaire de contact : variables du dépôt (Settings › Secrets and
+          # variables › Actions › Variables). Vides tant que l'adresse de
+          # l'artiste n'est pas confirmée : le formulaire reste alors fermé.
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           NEXT_TELEMETRY_DISABLED: '1'
 
       - uses: actions/upload-pages-artifact@v3

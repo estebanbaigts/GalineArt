@@ -104,7 +104,7 @@ demande), sharp pour les images. Polices auto-hébergées (OFL) :
 Cormorant Garamond (titres, italique pour les œuvres) et Inter (textes).
 Architecture inspirée du site du studio (dépôt `estebanbaigts/elixyre`,
 même auteur) : formulaire via Worker Cloudflare, schéma de validation
-partagé — à reprendre en phase 4 pour le contact.
+partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 
 ## Fichiers clés
 
@@ -169,12 +169,31 @@ partagé — à reprendre en phase 4 pour le contact.
       - [x] fusionnée dans `main` (pull request n° 1, bcba908) et
             publiée le 8 décembre 2026 ; vérifiée en ligne (10 salles,
             12 images, exploration WebGL, aucune requête en échec).
-- [ ] Phase 4 — galerie complète (12 salles, échelle relative), pages
-      détaillées, l'artiste (section éditoriale vide à compléter, aucune bio
-      inventée), créations sur mesure (« Une œuvre pensée pour votre
-      espace. »), contact (« Imaginons une œuvre pour votre espace. »,
-      objets : information, disponibilité, sur mesure, architecture
-      intérieure ; champs : nom, e-mail, objet, œuvre, dimensions, message).
+- [x] Phase 4 — rubriques restantes (« ok top avance sur le reste »),
+      sur la branche `refonte/experience-immersive`, **pas encore dans
+      `main`** (fusion = publication : demander l'accord) :
+      - navigation (`components/site/Nav.tsx`) : Accueil, Galerie,
+        L'artiste, Sur mesure, Contact ; rubrique en cours en
+        `aria-current` + filet (l'accueil passe à « Galerie » quand la
+        galerie croise le milieu de l'écran, les pages d'œuvre = Galerie) ;
+        menu plein écran (dialog) sous 900 px ; couleurs inversées sur
+        Sur mesure. Pied de page `Pied.tsx`, fondu d'entrée `app/template.tsx` ;
+      - L'artiste (`app/artiste/`, `content/artiste.ts`) : biographie et
+        portrait **vides** (sections masquées) en attendant un texte
+        validé ; matières dérivées des fiches (`matieres`, testé) ;
+      - Sur mesure (`app/sur-mesure/`, thème clair `.mineral`) : formats à
+        l'échelle, repères (formes, palettes, matières, compositions),
+        tous tirés des œuvres ; aucune promesse (« se définissent avec
+        l'artiste ») ;
+      - Contact (`app/contact/`, `components/contact/Formulaire.tsx`) :
+        schéma zod partagé `lib/contact-schema.ts`, Worker Cloudflare
+        `worker/` + `wrangler.jsonc` (CORS, piège, délai, débit, Email
+        Routing). Trois modes selon les variables de dépôt
+        `CONTACT_ENDPOINT` / `CONTACT_EMAIL` : fermé (défaut, avis
+        explicite), mailto, envoi direct. Testés de bout en bout ;
+      - `npm test` (vitest, 12 tests) ajouté au workflow.
+      Reste à fournir par l'artiste : adresse de contact, domaine
+      Cloudflare, biographie, portrait.
 - [ ] Phase 5 — validation : fidélité, proportions, responsive,
       performances, accessibilité, interactions, formulaire.
 
@@ -190,6 +209,12 @@ partagé — à reprendre en phase 4 pour le contact.
   affirmation non vérifiée, la vraie raison est d'éviter un service tiers.
   Réécriture refusée (branche déjà poussée) ; laissé tel quel.
 - Règle react-hooks/refs : ne jamais lire `ref.current` pendant le rendu.
+- Tests Playwright : Next ajoute son propre `role="alert"` (annonce des
+  changements de page) ; cibler `.formulaire-alerte`. Les pastilles
+  d'objet sont des radios invisibles : `getByRole('radio').check()`.
+  Le bouton fermé est `aria-disabled` : `click({ force: true })`.
+- `worker/` est exclu du tsconfig du site (types Workers séparés,
+  `worker/tsconfig.json`) ; `npm run typecheck` vérifie les deux.
 
 ## Commandes
 
@@ -198,5 +223,5 @@ npm install
 npm run oeuvres    # régénère les images des œuvres (long)
 npm run dev        # http://localhost:3000
 npm run build      # export statique dans out/
-npm run lint && npm run typecheck
+npm run lint && npm run typecheck && npm test
 ```
