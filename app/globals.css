@@ -150,19 +150,474 @@
 }
 
 /*
+  Ouverture « La cimaise ».
+
+  Téléphone et écran en hauteur : l'œuvre en haut, grande, puis le nom, le
+  cartel et l'invitation, alignés sur le bord gauche de l'œuvre.
+  Écran en largeur (dès 5:4, téléphone à l'horizontale compris) : l'œuvre au
+  centre du mur, le nom dans la marge gauche, le cartel à droite, à hauteur
+  de lecture (bas de l'œuvre), l'invitation sous l'œuvre.
+  --oeuvre : largeur de l'œuvre ; la taille du nom en découle pour qu'il
+  tienne toujours dans sa marge.
+*/
+.cimaise {
+  --oeuvre: min(86vw, 54svh);
+  display: grid;
+  grid-template-columns: min(100%, max(var(--oeuvre), 19rem));
+  justify-content: center;
+  align-content: start;
+  row-gap: 2.25rem;
+  min-height: 100svh;
+  padding: 5.5rem 1.25rem 3rem;
+}
+
+.cimaise-oeuvre {
+  width: var(--oeuvre);
+  justify-self: center;
+}
+
+.cimaise-nom h1 {
+  font-size: clamp(3rem, 14vw, 6rem);
+}
+
+.cimaise-signature {
+  font-size: clamp(1.3rem, 5.4vw, 1.9rem);
+}
+
+.cimaise-cartel {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-trait);
+}
+
+.ouverture-mur {
+  background: radial-gradient(ellipse 70% 48% at 50% 34%, rgb(236 231 222 / 0.05), transparent 72%);
+}
+
+@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
+  .cimaise {
+    --oeuvre: min(72svh, 40vw, calc(100svh - 9rem));
+    --marge: calc((100vw - var(--oeuvre)) / 2);
+    grid-template-columns: minmax(0, 1fr) var(--oeuvre) minmax(0, 1fr);
+    grid-template-rows: minmax(4.5rem, 1fr) auto minmax(4rem, 1fr);
+    justify-content: stretch;
+    align-content: stretch;
+    column-gap: clamp(1.5rem, 4vw, 4.5rem);
+    row-gap: 0;
+    height: 100svh;
+    padding: 0 clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .cimaise-oeuvre {
+    grid-area: 2 / 2;
+  }
+
+  .cimaise-nom {
+    grid-area: 2 / 1;
+    align-self: center;
+    translate: 0 -6%;
+  }
+
+  .cimaise-nom h1 {
+    font-size: clamp(2.2rem, calc(var(--marge) / 6.4), 7rem);
+  }
+
+  .cimaise-signature {
+    font-size: clamp(1.05rem, calc(var(--marge) / 19), 1.9rem);
+  }
+
+  .cimaise-cartel {
+    grid-area: 2 / 3;
+    align-self: end;
+    max-width: 17rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .cimaise-entrer {
+    grid-area: 3 / 2;
+    align-self: end;
+    justify-self: center;
+    padding-bottom: clamp(0.5rem, 3svh, 2rem);
+  }
+
+  .ouverture-mur {
+    background: radial-gradient(ellipse calc(var(--oeuvre) * 1.05) calc(var(--oeuvre) * 0.8) at 50% 44%, rgb(236 231 222 / 0.05), transparent);
+  }
+}
+
+/* Écran large mais bas (téléphone à l'horizontale) : moins de texte dans la
+   marge. */
+@media (min-aspect-ratio: 5/4) and (max-height: 520px) {
+
+  .cimaise-nom p:last-child,
+  .cimaise-cartel .lien {
+    display: none;
+  }
+}
+
+/*
+  Galerie : une suite de salles, les œuvres à l'échelle les unes des autres.
+  --cm : un centimètre d'œuvre à l'écran ; --l (posé par Galerie.tsx) : la
+  largeur de l'œuvre en centimètres. Une toile de 150 cm de haut fait ainsi
+  ~ 88 % de la hauteur d'écran sur un écran large.
+*/
+.galerie {
+  --cm: min(0.58svh, 0.88vw);
+  padding-block: 8rem 7rem;
+  /* Les halos débordent des œuvres : jamais de défilement horizontal (sur
+     mobile, un débordement élargirait toute la page). */
+  overflow-x: clip;
+}
+
+.galerie-entete,
+.galerie-index {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.galerie-index {
+  margin-top: 26svh;
+}
+
+.salle {
+  display: grid;
+  justify-items: center;
+  row-gap: 18svh;
+  padding: 18svh 1.25rem 0;
+}
+
+.accroche {
+  display: grid;
+  row-gap: 1.75rem;
+  width: min(100%, max(calc(var(--cm) * var(--l)), 18rem));
+}
+
+.accroche-oeuvre {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, calc(var(--cm) * var(--l)));
+}
+
+/* Téléphone : une légère asymétrie d'accrochage, au lieu d'une colonne
+   centrée du début à la fin. */
+.salle--droite .accroche,
+.salle--duo .accroche:nth-child(2) {
+  justify-self: end;
+}
+
+.salle--duo .accroche:nth-child(1) {
+  justify-self: start;
+}
+
+/* La lumière qui déborde de l'œuvre sur le mur : 4,5 %, jamais sur l'œuvre. */
+.accroche-halo {
+  position: absolute;
+  inset: -32%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(236 231 222 / 0.045), transparent);
+}
+
+@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
+  .galerie {
+    --cm: min(0.587svh, 0.4vw);
+  }
+
+  .galerie-entete,
+  .galerie-index {
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .salle {
+    max-width: 1720px;
+    margin-inline: auto;
+    padding: 16svh clamp(1.25rem, 5vw, 6rem) 0;
+  }
+
+  .accroche,
+  .accroche-oeuvre {
+    width: auto;
+  }
+
+  .accroche-oeuvre {
+    width: calc(var(--cm) * var(--l));
+  }
+
+  /* L'œuvre seule au milieu du mur, le cartel à droite, au bas de l'œuvre. */
+  .salle--centre {
+    min-height: 100svh;
+    align-content: center;
+    justify-items: stretch;
+  }
+
+  .salle--centre .accroche {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .salle--centre .accroche-oeuvre {
+    grid-column: 2;
+  }
+
+  .salle--centre .accroche-cartel {
+    grid-column: 3;
+    align-self: end;
+    max-width: 18rem;
+  }
+
+  /* Double page : l'œuvre d'un côté, le cartel et la description de l'autre. */
+  .salle--gauche,
+  .salle--droite {
+    justify-items: stretch;
+  }
+
+  .salle--gauche .accroche,
+  .salle--droite .accroche {
+    grid-template-columns: auto minmax(18rem, 30rem);
+    justify-content: start;
+    column-gap: clamp(3rem, 7vw, 8rem);
+    margin-left: clamp(0rem, 4vw, 5rem);
+  }
+
+  .salle--gauche .accroche-cartel {
+    align-self: end;
+  }
+
+  .salle--droite .accroche {
+    grid-template-columns: minmax(18rem, 30rem) auto;
+    justify-content: end;
+    margin-left: 0;
+    margin-right: clamp(0rem, 4vw, 5rem);
+  }
+
+  .salle--droite .accroche-oeuvre {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .salle--droite .accroche-cartel {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  /* Deux œuvres de même format, la seconde accrochée plus bas. */
+  .salle--duo {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: start;
+    column-gap: clamp(3rem, 8vw, 9rem);
+  }
+
+  .salle--duo .accroche:nth-child(2) {
+    margin-top: 14svh;
+  }
+
+  .salle--duo .accroche,
+  .salle--droite .accroche {
+    justify-self: auto;
+  }
+
+  .salle--duo .accroche-cartel {
+    max-width: 22rem;
+  }
+}
+
+/*
+  Page d'une œuvre.
+  La salle : l'œuvre aussi grande que l'écran le permet (proportions de la
+  photo : seules des tailles maximales, jamais une hauteur et une largeur
+  imposées ensemble). Puis la notice et les œuvres voisines.
+*/
+.fiche-salle {
+  display: grid;
+  row-gap: 2rem;
+  padding: 4.5rem 1.25rem 0;
+}
+
+.fiche-repere {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Téléphone : l'œuvre d'abord, puis son titre et l'exploration. */
+.fiche-oeuvre {
+  order: 1;
+  justify-self: center;
+}
+
+.fiche-titre {
+  order: 2;
+}
+
+.fiche-explorer {
+  order: 3;
+}
+
+.fiche-photo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 66svh;
+}
+
+.fiche-notice {
+  display: grid;
+  row-gap: 2.5rem;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 18svh 1.25rem 0;
+}
+
+.fiche-description {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.4vw, 2.3rem);
+  line-height: 1.3;
+  color: rgb(236 231 222 / 0.92);
+  text-wrap: pretty;
+  max-width: 30ch;
+}
+
+.fiche-voisines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 1280px;
+  margin: 22svh auto 0;
+  padding: 3rem 1.25rem 0;
+  border-top: 1px solid var(--color-trait);
+}
+
+.voisine--suivante {
+  justify-self: end;
+  text-align: right;
+}
+
+.voisine--suivante .voisine-photo {
+  margin-left: auto;
+}
+
+.voisine-photo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 22svh;
+  opacity: 0.85;
+  transition: opacity 0.6s var(--ease-lent);
+}
+
+.voisine:hover .voisine-photo,
+.voisine:focus-visible .voisine-photo {
+  opacity: 1;
+}
+
+@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
+  .fiche-salle {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    row-gap: 0;
+    height: 100svh;
+    padding: 4.5rem clamp(1.25rem, 3vw, 3rem) clamp(1.5rem, 4svh, 3rem);
+  }
+
+  .fiche-repere {
+    grid-column: 1 / -1;
+    padding-bottom: 1rem;
+  }
+
+  .fiche-oeuvre {
+    grid-area: 2 / 2;
+    align-self: center;
+  }
+
+  .fiche-photo {
+    max-width: 46vw;
+    max-height: calc(100svh - 10.5rem);
+  }
+
+  .fiche-titre {
+    grid-area: 2 / 1;
+    align-self: end;
+  }
+
+  .fiche-explorer {
+    grid-area: 2 / 3;
+    align-self: end;
+    justify-self: start;
+  }
+
+  .fiche-notice {
+    grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 1fr);
+    column-gap: clamp(3rem, 8vw, 9rem);
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .fiche-notice h2 {
+    grid-column: 1 / -1;
+  }
+
+  .fiche-technique {
+    align-self: end;
+  }
+
+  .fiche-voisines {
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .voisine-photo {
+    max-height: 30svh;
+  }
+}
+
+/* Page d'une œuvre sur un écran large mais bas (téléphone à l'horizontale) :
+   le repère cède sa ligne à l'œuvre ; la navigation garde le lien vers la
+   galerie. */
+@media (min-aspect-ratio: 5/4) and (min-width: 640px) and (max-height: 520px) {
+  .fiche-repere {
+    display: none;
+  }
+
+  .fiche-salle {
+    grid-template-rows: 1fr;
+    padding-top: 3.75rem;
+  }
+
+  .fiche-oeuvre,
+  .fiche-titre,
+  .fiche-explorer {
+    grid-row: 1;
+  }
+
+  .fiche-photo {
+    max-height: calc(100svh - 5.5rem);
+  }
+}
+
+/*
   Ouverture : états de départ de l'intro, posés en CSS pour éviter que le
   contenu s'affiche une fraction de seconde avant l'animation.
   Uniquement avec JavaScript (classe .js) et sans « mouvement réduit ».
   Si le script de l'intro ne démarre pas, .intro-off rend tout visible
   (voir le script de démarrage dans app/layout.tsx).
+
+  Le faisceau : un masque radial venu du haut de l'œuvre. À l'intérieur,
+  opacité 1 (la photo telle quelle) ; au-delà, l'obscurité du fond.
+  --faisceau va de 0 % à 170 % (Ouverture.tsx) : alors le cœur opaque, à
+  55 % du rayon, couvre toute l'œuvre et le masque est retiré.
 */
 @media (prefers-reduced-motion: no-preference) {
-  html.js:not(.intro-off) .ouverture [data-intro="fente"] {
-    clip-path: inset(50% 45% 50% 51%);
+  html.js:not(.intro-off) .ouverture [data-faisceau] {
+    --faisceau: 0%;
+    -webkit-mask-image: radial-gradient(ellipse var(--faisceau) calc(var(--faisceau) * 1.15) at 50% 30%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse var(--faisceau) calc(var(--faisceau) * 1.15) at 50% 30%, #000 55%, transparent 100%);
   }
 
-  html.js:not(.intro-off) .ouverture [data-intro="voile"] {
-    opacity: 1;
+  html.js:not(.intro-off) .ouverture [data-intro="mur"] {
+    opacity: 0;
   }
 
   /* Page d'une œuvre : la photo attend sous son voile que la lumière monte. */
@@ -170,25 +625,46 @@
     opacity: 1;
   }
 
-  html.js:not(.intro-off) .ouverture [data-lettre],
+  /* Galerie : les salles attendent dans la pénombre le passage du visiteur. */
+  html.js:not(.intro-off) .galerie [data-eclairage="voile"] {
+    opacity: 1;
+  }
+
+  html.js:not(.intro-off) .galerie [data-eclairage="halo"],
+  html.js:not(.intro-off) .galerie [data-eclairage="cartel"] {
+    opacity: 0;
+  }
+
+  html.js:not(.intro-off) .ouverture [data-intro="nom"],
   html.js:not(.intro-off) .ouverture [data-intro="texte"] {
     opacity: 0;
   }
 }
 
-/* Écran large : le cartel de la première salle attend, à droite de l'œuvre,
-   que l'œuvre ait glissé au centre. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 560px) {
-  html.js:not(.intro-off) .ouverture [data-salle="cartel"] {
-    /* Repère : toute la grille, centrée sur l'écran comme l'œuvre une fois au
-       centre. Sans placement explicite : un élément absolu placé dans une
-       colonne prendrait cette colonne pour repère. */
-    grid-column: auto;
-    position: absolute;
-    top: calc(50% + 1rem); /* compense pt-24 / pb-16 de la grille */
-    left: calc(50% + var(--tondo) / 2 + min(5vw, 4.5rem));
-    width: 17rem;
-    translate: 0 -50%;
-    opacity: 0;
+/*
+  Exploration de la matière : la fenêtre s'ouvre en fondu depuis le noir, le
+  plan de situation apparaît dès qu'on zoome.
+*/
+.visionneuse-plan {
+  transition: opacity 0.5s var(--ease-lent);
+}
+
+.visionneuse-plan::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-trait);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.visionneuse[open] {
+    animation: visionneuse-entree 0.6s var(--ease-lent);
+  }
+
+  @keyframes visionneuse-entree {
+    from {
+      opacity: 0;
+    }
   }
 }

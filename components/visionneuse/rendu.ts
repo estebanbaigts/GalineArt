@@ -19,10 +19,12 @@ export type Vue = {
  * Luminosité hors du faisceau, lumière allumée. Dans le faisceau, le facteur
  * vaut exactement 1 : les pixels de la photographie sont rendus intacts.
  * La lumière ne fait qu'assombrir ce qui l'entoure ; elle n'ajoute rien.
+ * 0,72 : une pénombre légère (− 28 %), qui guide le regard sans cacher le
+ * reste de l'œuvre.
  */
-export const PENOMBRE = 0.38;
-/** Part du rayon éclairée pleinement, avant le dégradé vers la pénombre. */
-export const COEUR = 0.42;
+export const PENOMBRE = 0.72;
+/** Part du rayon éclairée pleinement, avant un long dégradé vers la pénombre. */
+export const COEUR = 0.25;
 
 export interface Rendu {
   dessiner(v: Vue): void;

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Oeuvre } from '@/content/oeuvres';
-import { native, type Photo } from '@/lib/photos';
+import { native, url, type Photo } from '@/lib/photos';
 import type { Rendu, Vue } from './rendu';
 import { creerRenduDom } from './rendu-dom';
 import { creerRenduWebgl, webglDisponible } from './rendu-webgl';
@@ -10,7 +10,9 @@ import { creerRenduWebgl, webglDisponible } from './rendu-webgl';
 /** Marge autour de l'œuvre quand elle est montrée en entier. */
 const MARGE = 0.9;
 /** Rayon du faisceau, en part du plus petit côté de la scène. */
-const RAYON = 0.3;
+const RAYON = 0.42;
+/** Largeur du plan de situation (vignette de l'œuvre entière), en pixels CSS. */
+const PLAN = 112;
 /** Délai sans geste avant que la lumière reprenne sa course lente. */
 const REPOS_MS = 2600;
 
@@ -33,9 +35,24 @@ type Etat = {
  * - WebGL (Three.js) si disponible, sinon rendu CSS équivalent.
  * - « Mouvement réduit » : pas d'animation, lumière éteinte au départ.
  */
-export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo }) {
+export function Visionneuse({
+  oeuvre,
+  photo,
+  apercu,
+  classeApercu,
+  classeBouton,
+}: {
+  oeuvre: Oeuvre;
+  photo: Photo;
+  /** Photo de la page : un clic dessus ouvre aussi l'exploration. */
+  apercu?: React.ReactNode;
+  classeApercu?: string;
+  classeBouton?: string;
+}) {
   const dialogue = useRef<HTMLDialogElement>(null);
   const scene = useRef<HTMLDivElement>(null);
+  const plan = useRef<HTMLDivElement>(null);
+  const cadre = useRef<HTMLDivElement>(null);
   const [ouverte, setOuverte] = useState(false);
   const [zoomAffiche, setZoomAffiche] = useState(1);
   const [zoomMax, setZoomMax] = useState(1);
@@ -151,6 +168,26 @@ export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo })
       };
     };
 
+    // Plan de situation : la vignette de l'œuvre entière et le cadre de la
+    // partie visible. Il n'apparaît qu'une fois zoomé.
+    const situer = (v: Vue) => {
+      const pl = plan.current, cd = cadre.current;
+      if (!pl || !cd) return;
+      const visible = etat.current.zoom > 1.02;
+      pl.style.opacity = visible ? '1' : '0';
+      pl.style.pointerEvents = visible ? 'auto' : 'none';
+      if (!visible) return;
+      const k = PLAN / photo.largeur;
+      const x0 = Math.max(0, -v.gauche / v.echelle), y0 = Math.max(0, -v.haut / v.echelle);
+      const x1 = Math.min(photo.largeur, (v.largeur - v.gauche) / v.echelle);
+      const y1 = Math.min(photo.hauteur, (v.hauteur - v.haut) / v.echelle);
+      Object.assign(cd.style, {
+        transform: `translate(${x0 * k}px, ${y0 * k}px)`,
+        width: `${(x1 - x0) * k}px`,
+        height: `${(y1 - y0) * k}px`,
+      });
+    };
+
     // Boucle : tourne tant que quelque chose bouge, s'arrête sinon.
     let lisse: { x: number; y: number } | null = null;
     const image = (t: number) => {
@@ -174,6 +211,7 @@ export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo })
       v.lumiere.x = lisse.x;
       v.lumiere.y = lisse.y;
       rendu.dessiner(v);
+      situer(v);
 
       const bouge =
         Math.abs(c.zoom - e.zoom) > 1e-4 ||
@@ -265,6 +303,25 @@ export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo })
       const p = local(e);
       zoomerVers(cible.current.zoom > 1.01 ? 0 : maxZoom(), p.x, p.y);
     };
+    // Un clic ou un glissé sur le plan amène cette partie de l'œuvre au centre.
+    const pl = plan.current!;
+    const viser = (e: PointerEvent) => {
+      const r = pl.getBoundingClientRect();
+      const k = photo.largeur / r.width;
+      cible.current = borner({ ...cible.current, cx: (e.clientX - r.left) * k, cy: (e.clientY - r.top) * k });
+      if (reduit) etat.current = { ...cible.current };
+      relancer.current();
+    };
+    const planBas = (e: PointerEvent) => {
+      pl.setPointerCapture(e.pointerId);
+      viser(e);
+    };
+    const planDeplace = (e: PointerEvent) => {
+      if (pl.hasPointerCapture(e.pointerId)) viser(e);
+    };
+    pl.addEventListener('pointerdown', planBas);
+    pl.addEventListener('pointermove', planDeplace);
+
     const redimension = () => {
       setZoomMax(maxZoom());
       cible.current = borner(cible.current);
@@ -342,6 +399,8 @@ export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo })
       el.removeEventListener('pointercancel', haut);
       el.removeEventListener('wheel', molette);
       el.removeEventListener('dblclick', doubleClic);
+      pl.removeEventListener('pointerdown', planBas);
+      pl.removeEventListener('pointermove', planDeplace);
       dlg.removeEventListener('keydown', clavier);
       rendu?.detruire();
       rendu = null;
@@ -372,10 +431,20 @@ export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo })
 
   return (
     <>
-      <button type="button" className="bouton" onClick={ouvrir} aria-haspopup="dialog">
-        Explorer la matière
-        <span aria-hidden="true">+</span>
-      </button>
+      {/* Raccourci à la souris ou au doigt. Au clavier et pour les lecteurs
+          d'écran, le bouton suffit ; la photo garde son texte alternatif. */}
+      {apercu && (
+        <div className={`${classeApercu ?? ''} cursor-zoom-in`} onClick={ouvrir}>
+          {apercu}
+        </div>
+      )}
+
+      <div className={classeBouton}>
+        <button type="button" className="bouton" onClick={ouvrir} aria-haspopup="dialog">
+          Explorer la matière
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
 
       {ouverte && (
         <dialog
@@ -414,16 +483,36 @@ export function Visionneuse({ oeuvre, photo }: { oeuvre: Oeuvre; photo: Photo })
               </div>
             </div>
 
-            <div
-              ref={scene}
-              className="relative min-h-0 flex-1 cursor-grab touch-none overflow-hidden select-none"
-              aria-hidden="true"
-            />
+            <div className="relative min-h-0 flex-1">
+              <div
+                ref={scene}
+                className="absolute inset-0 cursor-grab touch-none overflow-hidden select-none"
+                aria-hidden="true"
+              />
+              {/* Plan de situation (souris et toucher ; au clavier, les flèches). */}
+              <div
+                ref={plan}
+                aria-hidden="true"
+                className="visionneuse-plan absolute right-4 bottom-4 cursor-crosshair touch-none opacity-0 sm:right-6 sm:bottom-6"
+                style={{ width: PLAN }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={url(oeuvre.slug, photo.largeurs[0]!, 'webp')}
+                  alt=""
+                  width={photo.largeur}
+                  height={photo.hauteur}
+                  draggable={false}
+                  className="block h-auto w-full opacity-80"
+                />
+                <div ref={cadre} className="absolute top-0 left-0 border border-ivoire/80" />
+              </div>
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 text-xs text-pierre sm:px-6">
               <p>
                 <span className="hidden sm:inline">
-                  Glisser pour se déplacer · molette ou double-clic pour zoomer · clavier : + − 0, flèches, L pour la lumière
+                  Glisser pour se déplacer · molette ou double-clic pour zoomer · plan en bas à droite · clavier : + − 0, flèches, L pour la lumière
                 </span>
                 <span className="sm:hidden">Glisser pour se déplacer · pincer pour zoomer</span>
               </p>

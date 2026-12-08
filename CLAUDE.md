@@ -76,7 +76,8 @@ Fournies par l'artiste (PDF, hors dépôt) :
   ajoutée sur les couleurs). Emprunts : échelle relative réelle des œuvres
   (piste B), ambiance claire/minérale pour « Sur mesure » ; gros plans
   réservés au zoom (piste C), plafonné à la résolution native.
-- Hero : obscurité → fente de lumière verticale qui révèle la vraie photo de
+- Hero (phase 1, remplacé par le prototype « La cimaise », à valider) :
+  obscurité → fente de lumière verticale qui révèle la vraie photo de
   *L'origine du cercle* → GALINE → signature et sous-titre → transition vers
   la première œuvre.
   Signature : « La matière prend forme. La lumière lui donne vie. »
@@ -135,6 +136,38 @@ partagé — à reprendre en phase 4 pour le contact.
         pointeur puis dérive au repos ; Three.js (shader, facteur 1 dans le
         faisceau = pixels intacts) avec repli CSS sans WebGL.
       Ne pas développer la phase 4 avant le retour de l'utilisateur.
+- [ ] **Brief « Phase 2 : direction artistique et expérience immersive »**
+      (reçu après la mise en ligne ; méthode imposée en 8 étapes) :
+      - [x] 1. audit du site publié → `docs/audit-phase-2.md` (mesures,
+            captures 360 → 1920 px, photos à 400 %, œuvres 11-12 conformes) ;
+      - [x] 2. trois pistes pour l'ouverture ; **piste 1 « La cimaise »**
+            retenue pour le prototype ;
+      - [x] 3. prototype : `components/accueil/Ouverture.tsx` + bloc
+            « Ouverture » de `app/globals.css`. L'œuvre seule au centre,
+            faisceau = masque radial (`--faisceau` 0 → 170 %, retiré ensuite),
+            nom à gauche, cartel à droite, plus d'épinglage. Empilé sous le
+            ratio 5:4. LCP mobile 3,8 s → 0,64 s (l'image) ;
+      - [x] 4. ouverture **validée par l'utilisateur** ;
+      - [x] 5. galerie-musée : `components/galerie/` + `content/galerie.ts`
+            (accrochage : centre, gauche, droite, duo) + bloc « Galerie » de
+            globals.css. Œuvres à l'échelle (`--cm` × `largeurCm`), chaque
+            salle s'éclaire une fois à l'approche, index en fin de galerie ;
+      - [x] 6. pages éditoriales : `app/oeuvres/[slug]/page.tsx` + bloc
+            « Page d'une œuvre » de globals.css. Salle (œuvre au plus grand,
+            titre à gauche, exploration à droite, clic sur la photo = ouvre
+            l'exploration via `apercu` de Visionneuse), notice (description
+            puis caractéristiques), voisines avec photo. `Cartel` réduit à
+            la version courte ;
+      - [x] 7. exploration : pénombre 0,38 → 0,72, cœur 0,42 → 0,25,
+            rayon 0,30 → 0,42 (lumière très douce) ; plan de situation
+            (vignette + cadre, clic/glissé pour se déplacer) dès qu'on
+            zoome ; ouverture en fondu. Les originaux HD passeront par
+            `npm run oeuvres` sans changement de code ;
+      - [x] 8. tests finaux (`docs/audit-phase-2.md`, fin) : LCP accueil
+            0,65 s, CLS 0, axe sans violation, un arrêt de tabulation par
+            œuvre, vignettes voisines en priorité basse.
+      - [ ] **Fusion dans `main` (= publication) : attendre l'accord de
+            l'utilisateur.**
 - [ ] Phase 4 — galerie complète (12 salles, échelle relative), pages
       détaillées, l'artiste (section éditoriale vide à compléter, aucune bio
       inventée), créations sur mesure (« Une œuvre pensée pour votre

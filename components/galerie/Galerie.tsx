@@ -1,0 +1,123 @@
+import Link from 'next/link';
+import { Eclairage } from '@/components/galerie/Eclairage';
+import { Photo } from '@/components/oeuvre/Photo';
+import { accrochage, type Mise } from '@/content/galerie';
+import { dimensions, oeuvreParSlug, oeuvres, type Oeuvre } from '@/content/oeuvres';
+import { largeurCm, photo } from '@/lib/photos';
+
+const numero = (o: Oeuvre) => String(o.numero).padStart(2, '0');
+
+/**
+ * La galerie : une suite de salles, une ou deux œuvres par salle.
+ *
+ * Toutes les œuvres sont à l'échelle les unes des autres : la largeur
+ * affichée vaut `--cm` × la largeur réelle en centimètres (voir globals.css),
+ * la hauteur suit la proportion de la photographie. Une toile de 150 cm
+ * occupe presque toute la hauteur de l'écran ; un tondo de 80 cm paraît plus
+ * petit qu'un tondo de 100 cm.
+ *
+ * Chaque salle s'éclaire à l'approche du visiteur (Eclairage). Sans
+ * JavaScript ou avec « mouvement réduit », tout est éclairé d'emblée.
+ */
+export function Galerie() {
+  return (
+    <section id="galerie" aria-labelledby="galerie-titre" className="galerie">
+      <header className="galerie-entete">
+        <p className="rubrique">Galerie</p>
+        <h2 id="galerie-titre" className="mt-4 font-serif text-[clamp(2.4rem,4vw,3.6rem)] leading-none font-light">
+          Les œuvres
+        </h2>
+        <p className="mt-6 max-w-[34ch] text-sm text-pierre">
+          {oeuvres.length} œuvres originales, présentées à l’échelle les unes des autres.
+        </p>
+      </header>
+
+      <Eclairage>
+        {accrochage.map((salle) => {
+          const liste = salle.oeuvres.map((slug) => oeuvreParSlug(slug)!);
+          return (
+            <div key={salle.oeuvres.join('+')} className={`salle salle--${salle.mise}`} data-salle>
+              {liste.map((o) => (
+                <Accroche key={o.slug} oeuvre={o} mise={salle.mise} />
+              ))}
+            </div>
+          );
+        })}
+      </Eclairage>
+
+      {/* Index : toutes les œuvres d'un coup d'œil, comme la liste remise à
+          l'entrée d'une exposition. */}
+      <nav aria-labelledby="index-titre" className="galerie-index">
+        <h2 id="index-titre" className="rubrique">
+          Index des œuvres
+        </h2>
+        <ol className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+          {oeuvres.map((o) => (
+            <li key={o.slug} className="border-t border-trait">
+              <Link href={`/oeuvres/${o.slug}/`} className="group flex items-baseline gap-4 py-4">
+                <span className="rubrique w-6 tabular-nums">{numero(o)}</span>
+                <span className="titre-oeuvre text-[1.35rem] transition-colors duration-500 group-hover:text-champagne">
+                  {o.titre}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </section>
+  );
+}
+
+function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
+  const p = photo(o);
+  const lien = `/oeuvres/${o.slug}/`;
+  const id = `salle-${o.slug}`;
+  const editorial = mise === 'gauche' || mise === 'droite';
+  const rond = o.format.type === 'tondo';
+
+  return (
+    <article aria-labelledby={id} className="accroche" style={{ '--l': largeurCm(o, p) } as React.CSSProperties}>
+      <figure className="accroche-oeuvre">
+        <div data-eclairage="halo" aria-hidden="true" className="accroche-halo" />
+        {/* L'image mène aussi à l'œuvre ; le lien accessible est le titre. */}
+        <Link href={lien} tabIndex={-1} aria-hidden="true" className="block">
+          <Photo
+            oeuvre={o}
+            decorative
+            sizes={mise === 'duo' ? '(min-aspect-ratio: 5/4) 34vw, 90vw' : '(min-aspect-ratio: 5/4) 46vw, 90vw'}
+            imgClassName="h-auto w-full"
+          />
+        </Link>
+        <div
+          data-eclairage="voile"
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 bg-nuit opacity-0 ${rond ? 'rounded-full' : ''}`}
+        />
+      </figure>
+
+      <div data-eclairage="cartel" className="accroche-cartel">
+        <p className="rubrique tabular-nums">N° {numero(o)}</p>
+        <h3 id={id} className="titre-oeuvre mt-3 text-[clamp(1.7rem,2.3vw,2.4rem)]">
+          <Link href={lien} className="transition-colors duration-500 hover:text-champagne">
+            {o.titre}
+          </Link>
+        </h3>
+        <p className="mt-3 text-sm text-pierre">
+          {o.composition} · {dimensions(o.format)}
+        </p>
+        {editorial && (
+          <p className="mt-7 max-w-[30rem] font-serif text-[1.3rem] leading-snug text-ivoire/85 text-pretty">
+            {o.description}
+          </p>
+        )}
+        {/* Doublon visuel du titre, qui est le lien accessible : un seul arrêt
+            de tabulation par œuvre. */}
+        <p className="mt-4">
+          <Link href={lien} className="lien text-sm" tabIndex={-1} aria-hidden="true">
+            Voir l’œuvre <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      </div>
+    </article>
+  );
+}
