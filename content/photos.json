@@ -1,0 +1,141 @@
+{
+  "eclat-d-or": {
+    "largeur": 830,
+    "hauteur": 1317,
+    "largeurs": [
+      480,
+      830
+    ],
+    "transparent": false,
+    "ecartProportion": 5.8,
+    "pixelsParCm": 8.8
+  },
+  "feu-interieur": {
+    "largeur": 959,
+    "hauteur": 1324,
+    "largeurs": [
+      480,
+      959
+    ],
+    "transparent": false,
+    "ecartProportion": -8,
+    "pixelsParCm": 8.8
+  },
+  "horizon-d-or": {
+    "largeur": 850,
+    "hauteur": 1321,
+    "largeurs": [
+      480,
+      850
+    ],
+    "transparent": false,
+    "ecartProportion": 7.2,
+    "pixelsParCm": 10.2
+  },
+  "tondo-bas-relief-dore": {
+    "largeur": 1112,
+    "hauteur": 1124,
+    "largeurs": [
+      480,
+      960,
+      1112
+    ],
+    "transparent": true,
+    "ecartProportion": 1.1,
+    "pixelsParCm": 11.2
+  },
+  "tondo-noir-en-bas-relief": {
+    "largeur": 1113,
+    "hauteur": 1128,
+    "largeurs": [
+      480,
+      960,
+      1113
+    ],
+    "transparent": true,
+    "ecartProportion": 1.3,
+    "pixelsParCm": 14.1
+  },
+  "tondo-dore-aux-arcs-stries": {
+    "largeur": 1105,
+    "hauteur": 1121,
+    "largeurs": [
+      480,
+      960,
+      1105
+    ],
+    "transparent": true,
+    "ecartProportion": 1.4,
+    "pixelsParCm": 14
+  },
+  "tondo-dore-strie": {
+    "largeur": 1109,
+    "hauteur": 1124,
+    "largeurs": [
+      480,
+      960,
+      1109
+    ],
+    "transparent": true,
+    "ecartProportion": 1.4,
+    "pixelsParCm": 11.2
+  },
+  "nuit-sombre": {
+    "largeur": 947,
+    "hauteur": 1330,
+    "largeurs": [
+      480,
+      947
+    ],
+    "transparent": false,
+    "ecartProportion": -6.4,
+    "pixelsParCm": 8.9
+  },
+  "nuit-d-hiver": {
+    "largeur": 957,
+    "hauteur": 1367,
+    "largeurs": [
+      480,
+      957
+    ],
+    "transparent": false,
+    "ecartProportion": -4.8,
+    "pixelsParCm": 9.1
+  },
+  "l-origine-du-cercle": {
+    "largeur": 1151,
+    "hauteur": 1164,
+    "largeurs": [
+      480,
+      960,
+      1151
+    ],
+    "transparent": true,
+    "ecartProportion": 1.1,
+    "pixelsParCm": 11.6
+  },
+  "cercle-bas-relief": {
+    "largeur": 1082,
+    "hauteur": 1082,
+    "largeurs": [
+      480,
+      960,
+      1082
+    ],
+    "transparent": false,
+    "ecartProportion": 0,
+    "pixelsParCm": 10.8
+  },
+  "l-eclipse": {
+    "largeur": 1100,
+    "hauteur": 1100,
+    "largeurs": [
+      480,
+      960,
+      1100
+    ],
+    "transparent": false,
+    "ecartProportion": 0,
+    "pixelsParCm": 11
+  }
+}
