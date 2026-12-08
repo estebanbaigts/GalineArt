@@ -104,11 +104,23 @@ partagé — à reprendre en phase 4 pour le contact.
 
 ## Avancement
 
-- [x] Phase 1 — audit des ressources, extraction, données structurées.
+- [x] Phase 1 — audit des ressources, extraction, données structurées
+      (`docs/audit-ressources.md`).
 - [x] Phase 2 — trois pistes présentées, piste A retenue.
-- [ ] Phase 3 — prototype : hero, présentation d'une œuvre, zoom (avec
-      lumière Three.js + repli CSS), transition vers la galerie.
-      **Faire valider le rendu par l'utilisateur avant la phase 4.**
+- [x] Phase 3 — prototype construit, **en attente de validation** :
+      - `components/accueil/Ouverture.tsx` : intro (fente de lumière,
+        GALINE, signature) puis transition épinglée (GSAP ScrollTrigger,
+        écran ≥ 900 px) où l'œuvre glisse au centre avec son cartel ;
+      - `app/page.tsx` : ouverture + liste des œuvres (provisoire, la vraie
+        galerie est en phase 4) ;
+      - `app/oeuvres/[slug]/page.tsx` : page d'une œuvre (12 pages
+        statiques), cartel complet, précédente/suivante (+ flèches du
+        clavier), préchargement de la suivante, apparition à la lumière ;
+      - `components/visionneuse/` : exploration plein écran (dialog natif),
+        zoom plafonné à la résolution de la photo, lumière qui suit le
+        pointeur puis dérive au repos ; Three.js (shader, facteur 1 dans le
+        faisceau = pixels intacts) avec repli CSS sans WebGL.
+      Ne pas développer la phase 4 avant le retour de l'utilisateur.
 - [ ] Phase 4 — galerie complète (12 salles, échelle relative), pages
       détaillées, l'artiste (section éditoriale vide à compléter, aucune bio
       inventée), créations sur mesure (« Une œuvre pensée pour votre
@@ -117,6 +129,19 @@ partagé — à reprendre en phase 4 pour le contact.
       intérieure ; champs : nom, e-mail, objet, œuvre, dimensions, message).
 - [ ] Phase 5 — validation : fidélité, proportions, responsive,
       performances, accessibilité, interactions, formulaire.
+
+## Pièges connus
+
+- `npm run oeuvres` vide puis réécrit `public/oeuvres/` : ne pas lancer de
+  build ou de test d'affichage pendant qu'il tourne. `RAPIDE=1` pour un
+  essai en quelques secondes (ne pas committer ces images-là).
+- Extraction des PDF (`pdfimages`) : la page 7 de la fiche définitive
+  contient deux images, la numérotation des fichiers est décalée ensuite.
+- Le commit « Pose le socle technique… » (f6cdebc) affirme à tort que
+  Cormorant Garamond n'existe pas en police variable chez Google Fonts :
+  affirmation non vérifiée, la vraie raison est d'éviter un service tiers.
+  Réécriture refusée (branche déjà poussée) ; laissé tel quel.
+- Règle react-hooks/refs : ne jamais lire `ref.current` pendant le rendu.
 
 ## Commandes
 
