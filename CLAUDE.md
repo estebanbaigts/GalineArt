@@ -170,8 +170,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             publiée le 8 décembre 2026 ; vérifiée en ligne (10 salles,
             12 images, exploration WebGL, aucune requête en échec).
 - [x] Phase 4 — rubriques restantes (« ok top avance sur le reste »),
-      sur la branche `refonte/experience-immersive`, **pas encore dans
-      `main`** (fusion = publication : demander l'accord) :
+      fusionnée dans `main` à la demande de l'utilisateur (avance rapide
+      jusqu'à a69961e) et publiée le 8 décembre 2026 ; vérifiée en ligne
+      (5 pages en 200, rubrique active correcte, formulaire fermé avec son
+      avis, aucune requête en échec) :
       - navigation (`components/site/Nav.tsx`) : Accueil, Galerie,
         L'artiste, Sur mesure, Contact ; rubrique en cours en
         `aria-current` + filet (l'accueil passe à « Galerie » quand la
