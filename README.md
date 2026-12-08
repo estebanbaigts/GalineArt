@@ -19,6 +19,17 @@ npm run typecheck
 npm run oeuvres    # régénère les images des œuvres (plusieurs minutes)
 ```
 
+## Publication
+
+Le site est publié sur GitHub Pages par GitHub Actions
+(`.github/workflows/deploy.yml`) à chaque push sur `main` :
+https://estebanbaigts.github.io/GalineArt/
+
+Prérequis, une seule fois : *Settings › Pages › Build and deployment ›
+Source : GitHub Actions*. Le workflow vérifie le code (lint, types), exporte
+le site sous le sous-chemin `/GalineArt` puis le publie. Pour un nom de
+domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
+
 ## Contenu
 
 - **Œuvres** : `content/oeuvres.ts`, textes repris de la fiche définitive

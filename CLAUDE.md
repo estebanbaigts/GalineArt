@@ -21,10 +21,24 @@ nouvelle session : contexte, décisions validées, état d'avancement, suite.
 - Français soigné : apostrophe typographique ’, espaces insécables avant
   : ; ? ! (` `), « guillemets » avec espaces insécables.
 
+## Publication
+
+- GitHub Pages via `.github/workflows/deploy.yml`, à chaque push sur `main` :
+  https://estebanbaigts.github.io/GalineArt/ (dépôt public).
+- Le site est servi sous `/GalineArt` : `NEXT_PUBLIC_BASE_PATH` (fourni par
+  `actions/configure-pages`) alimente `basePath` (next.config.ts) et le
+  préfixe des images (`lib/photos.ts`). Tout chemin d'image ou de fichier
+  écrit à la main doit passer par ce préfixe ; les `<Link>` et `router.push`
+  l'ajoutent seuls.
+- La source Pages doit être « GitHub Actions » (réglage du dépôt, non
+  modifiable depuis la session : l'API Pages est bloquée par le proxy).
+
 ## Git
 
 - Dépôt : `estebanbaigts/GalineArt`. Branche de travail :
-  `refonte/experience-immersive` (ne pas pousser sur `main` sans accord).
+  `refonte/experience-immersive`, fusionnée dans `main` à la demande de
+  l'utilisateur pour la publication. Pousser sur `main` publie le site :
+  continuer à travailler sur la branche et ne fusionner qu'avec son accord.
 - Commits **au nom de l'utilisateur**, sans mention de Claude :
   `git config user.name "estebanbaigts"` et
   `git config user.email "91676362+estebanbaigts@users.noreply.github.com"`.
