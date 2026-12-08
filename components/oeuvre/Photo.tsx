@@ -12,6 +12,8 @@ type Props = {
   priorite?: boolean;
   /** Texte alternatif vide quand le titre et la description sont juste à côté. */
   decorative?: boolean;
+  /** Image secondaire (vignette) : ne doit pas retarder l'image principale. */
+  secondaire?: boolean;
 };
 
 /**
@@ -19,7 +21,7 @@ type Props = {
  * Largeur et hauteur réelles : le navigateur réserve la place exacte,
  * aux proportions de la photographie, sans jamais l'étirer.
  */
-export function Photo({ oeuvre, sizes, className, imgClassName, style, priorite, decorative }: Props) {
+export function Photo({ oeuvre, sizes, className, imgClassName, style, priorite, decorative, secondaire }: Props) {
   const p = photo(oeuvre);
   return (
     <picture className={className}>
@@ -31,7 +33,7 @@ export function Photo({ oeuvre, sizes, className, imgClassName, style, priorite,
         width={p.largeur}
         height={p.hauteur}
         loading={priorite ? 'eager' : 'lazy'}
-        fetchPriority={priorite ? 'high' : undefined}
+        fetchPriority={priorite ? 'high' : secondaire ? 'low' : undefined}
         decoding="async"
         draggable={false}
         className={imgClassName}

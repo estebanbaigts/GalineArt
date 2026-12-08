@@ -110,8 +110,10 @@ function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
             {o.description}
           </p>
         )}
+        {/* Doublon visuel du titre, qui est le lien accessible : un seul arrêt
+            de tabulation par œuvre. */}
         <p className="mt-4">
-          <Link href={lien} className="lien text-sm" aria-describedby={id}>
+          <Link href={lien} className="lien text-sm" tabIndex={-1} aria-hidden="true">
             Voir l’œuvre <span aria-hidden="true">→</span>
           </Link>
         </p>

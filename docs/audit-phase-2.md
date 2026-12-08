@@ -187,3 +187,29 @@ faisceau doux et plus court.
 4. **validation du rendu** → 5. galerie-musée → 6. pages éditoriales →
 7. exploration de la matière (lumière adoucie) → 8. performances et
 responsive.
+
+## Résultats après la refonte (étape 8)
+
+Mesures sur le build local, mobile bridé (Pixel 7, processeur × 4,
+~1,1 Mo/s, 150 ms). Le serveur local ne compresse pas le JavaScript : en
+ligne (GitHub Pages, gzip), les chiffres seront au moins aussi bons.
+
+| Page | FCP | LCP (élément) | CLS | Blocage |
+|---|---|---|---|---|
+| Accueil | 0,57 s | 0,65 s (photo de l'ouverture) | 0 | < 100 ms |
+| *Feu intérieur* | 0,56 s | 1,42 s (photo, 338 Ko) | 0 | < 60 ms |
+| *L'Éclipse* | 0,57 s | 0,81 s (photo) | 0 | < 65 ms |
+
+- LCP de l'accueil : 3,8 s → 0,65 s (c'est désormais la photo).
+- CLS nul, y compris en parcourant toute la galerie.
+- Chargement différé : 2 images au premier affichage de l'accueil ; les 11
+  autres arrivent au fil du défilement. Les vignettes des œuvres voisines
+  sont demandées en priorité basse.
+- Accessibilité (axe-core, WCAG 2.1 A/AA et bonnes pratiques) : aucune
+  violation sur l'accueil, deux pages d'œuvres et la fenêtre
+  d'exploration.
+- Clavier : un seul arrêt de tabulation par œuvre dans la galerie ;
+  flèches gauche/droite entre les œuvres ; exploration entièrement
+  pilotable (+ − 0, flèches, L).
+- Responsive vérifié à 360, 768, 844 × 390 (paysage), 1024, 1440, 1920
+  et 2560 px : aucun débordement horizontal.

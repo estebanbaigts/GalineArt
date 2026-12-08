@@ -131,7 +131,7 @@ function Voisine({ oeuvre: o, sens }: { oeuvre: Oeuvre; sens: 'prev' | 'next' })
   const suivante = sens === 'next';
   return (
     <Link href={`/oeuvres/${o.slug}/`} rel={sens} className={`voisine group ${suivante ? 'voisine--suivante' : ''}`}>
-      <Photo oeuvre={o} decorative sizes="(min-width: 640px) 240px, 40vw" imgClassName="voisine-photo" />
+      <Photo oeuvre={o} decorative secondaire sizes="(min-width: 640px) 240px, 40vw" imgClassName="voisine-photo" />
       <span className="mt-6 block">
         <span className="rubrique">
           {!suivante && <span aria-hidden="true">← </span>}

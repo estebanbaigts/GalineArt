@@ -163,7 +163,11 @@ partagé — à reprendre en phase 4 pour le contact.
             (vignette + cadre, clic/glissé pour se déplacer) dès qu'on
             zoome ; ouverture en fondu. Les originaux HD passeront par
             `npm run oeuvres` sans changement de code ;
-      - [ ] 8. performances, responsive, accessibilité (tests finaux).
+      - [x] 8. tests finaux (`docs/audit-phase-2.md`, fin) : LCP accueil
+            0,65 s, CLS 0, axe sans violation, un arrêt de tabulation par
+            œuvre, vignettes voisines en priorité basse.
+      - [ ] **Fusion dans `main` (= publication) : attendre l'accord de
+            l'utilisateur.**
 - [ ] Phase 4 — galerie complète (12 salles, échelle relative), pages
       détaillées, l'artiste (section éditoriale vide à compléter, aucune bio
       inventée), créations sur mesure (« Une œuvre pensée pour votre
