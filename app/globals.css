@@ -730,6 +730,126 @@
 }
 
 /*
+  Page « Sur mesure » : un mur clair et minéral, comme un intérieur
+  lumineux. Contrastes WCAG sur craie #E7E2D9 : encre 14,7:1 ; schiste 5,5:1.
+*/
+.mineral {
+  --mineral-doux: var(--color-schiste);
+  background: var(--color-craie);
+  color: var(--color-encre);
+}
+
+.mineral .rubrique {
+  color: var(--color-schiste);
+}
+
+.mineral .lien {
+  color: var(--color-encre);
+}
+
+.mineral .lien::after {
+  background: var(--color-encre);
+}
+
+.mineral :focus-visible {
+  outline-color: var(--color-encre);
+}
+
+.mineral ::selection {
+  background: rgb(26 23 20 / 0.15);
+  color: var(--color-encre);
+}
+
+.mesure-entete {
+  display: grid;
+  gap: 4rem;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 8rem 1.25rem 0;
+}
+
+.mesure-figure {
+  width: min(80vw, 26rem);
+  justify-self: center;
+}
+
+.mesure-section {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 20svh 1.25rem 0;
+}
+
+.mesure-section-tete {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgb(26 23 20 / 0.16);
+}
+
+.mesure-fin {
+  padding-bottom: 20svh;
+}
+
+/* Formats à l'échelle : 1 cm = --k. */
+.formats {
+  --k: min(2.4px, calc((100vw - 4rem) / 250));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 3rem clamp(1.5rem, 3vw, 3.5rem);
+  margin-top: 4rem;
+}
+
+.format-trace {
+  display: block;
+  width: calc(var(--l) * var(--k));
+  height: calc(var(--h) * var(--k));
+  border: 1px solid rgb(26 23 20 / 0.55);
+}
+
+.reperes {
+  display: grid;
+  gap: 3rem 2rem;
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .reperes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .mesure-entete {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: 100svh;
+    padding: 7rem clamp(1.25rem, 3vw, 3rem) 4rem;
+  }
+
+  .mesure-figure {
+    width: min(34vw, calc(100svh - 14rem));
+  }
+
+  .mesure-section {
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .mesure-section-tete {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .reperes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .formats {
+    --k: min(2.4px, calc((100vw - 12rem) / 620));
+  }
+}
+
+/*
   Ouverture : états de départ de l'intro, posés en CSS pour éviter que le
   contenu s'affiche une fraction de seconde avant l'animation.
   Uniquement avec JavaScript (classe .js) et sans « mouvement réduit ».
