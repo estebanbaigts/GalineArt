@@ -97,6 +97,11 @@ Problèmes rencontrés et résolus :
   fond noir) : un tondo photographié n'est pas une ellipse parfaite. Dans une
   bande de 8 px le long du bord, les pixels de la couleur du fond sont rendus
   transparents ; l'intérieur de l'œuvre n'est pas touché ;
+- *fin liseré gris autour des tondos noirs*, visible dans le prototype : le
+  tout dernier pixel du bord mêle l'œuvre et le fond blanc (gris moyen) et
+  passait le filtre de couleur. Le masque est érodé d'un pixel dans la bande
+  du bord, puis adouci (moyenne 3 × 3, jamais plus opaque que le masque
+  érodé) pour garder un contour sans escalier ;
 - *filet de fond sur le bord d'une toile* : le recadrage s'arrête désormais
   aux lignes et colonnes occupées par l'œuvre sur au moins 97 % de leur
   longueur, et plus seulement à la moitié.

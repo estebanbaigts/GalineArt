@@ -98,11 +98,14 @@ const BANDE = 8;
  * Masque elliptique inscrit dans l'image, bord adouci sur un pixel.
  * Un tondo photographié n'est jamais une ellipse parfaite : dans une bande de
  * quelques pixels le long du bord, les pixels qui ont la couleur du fond de
- * prise de vue (blanc ou noir) sont aussi rendus transparents. L'intérieur de
- * l'œuvre n'est jamais touché.
+ * prise de vue (blanc ou noir) sont aussi rendus transparents. Enfin, le
+ * masque est érodé d'un pixel dans cette bande : le tout dernier pixel du
+ * bord, mélange de l'œuvre et du fond, dessinerait sinon un fin liseré gris
+ * autour des tondos noirs. L'intérieur de l'œuvre n'est jamais touché.
  */
 function detourageRond(rgb: Buffer, w: number, h: number, fond: 'blanc' | 'noir'): Buffer {
   const rgba = Buffer.alloc(w * h * 4);
+  const bande = new Uint8Array(w * h);
   const cx = w / 2, cy = h / 2, rx = w / 2, ry = h / 2;
   const rayon = Math.min(rx, ry);
   for (let y = 0; y < h; y++) {
@@ -122,6 +125,41 @@ function detourageRond(rgb: Buffer, w: number, h: number, fond: 'blanc' | 'noir'
       rgba[j + 1] = rgb[i + 1]!;
       rgba[j + 2] = rgb[i + 2]!;
       rgba[j + 3] = Math.round(a * 255);
+      bande[y * w + x] = dist < BANDE + 1 ? 1 : 0;
+    }
+  }
+  // Érosion d'un pixel (minimum sur le voisinage 3 × 3), limitée à la bande du bord.
+  const alpha = Uint8Array.from({ length: w * h }, (_, k) => rgba[k * 4 + 3]!);
+  const erode = Uint8Array.from(alpha);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (!bande[y * w + x]) continue;
+      let m = 255;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const yy = y + dy, xx = x + dx;
+          m = yy < 0 || yy >= h || xx < 0 || xx >= w ? 0 : Math.min(m, alpha[yy * w + xx]!);
+          if (m === 0) break;
+        }
+        if (m === 0) break;
+      }
+      erode[y * w + x] = m;
+    }
+  }
+  // Adoucissement du bord érodé (moyenne 3 × 3), pour garder un contour net
+  // mais sans escalier.
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (!bande[y * w + x]) continue;
+      let somme = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const yy = y + dy, xx = x + dx;
+          somme += yy < 0 || yy >= h || xx < 0 || xx >= w ? 0 : erode[yy * w + xx]!;
+        }
+      }
+      // Jamais plus opaque que le masque érodé : le liseré ne revient pas.
+      rgba[(y * w + x) * 4 + 3] = Math.min(erode[y * w + x]!, Math.round(somme / 9));
     }
   }
   return rgba;
