@@ -30,3 +30,9 @@ coverage/
 .nyc_output/
 .vercel/
 .netlify/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo

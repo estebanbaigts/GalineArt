@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/*
+  Galine Art Concept — « La salle privée ».
+  Fond noir chaud, textes ivoire, gris minéral pour les informations.
+  L'or vient des œuvres : dans l'interface, le champagne ne sert qu'aux filets
+  et à l'indicateur de focus.
+
+  Contrastes WCAG sur nuit #0C0B0A :
+    ivoire  #ECE7DE  16,1:1
+    pierre  #8B877F   5,4:1  (textes courants et petits textes)
+    champagne #CDB68A 10,0:1
+*/
+@theme {
+  --color-nuit: #0c0b0a;
+  --color-ombre: #16130f;
+  --color-ivoire: #ece7de;
+  --color-pierre: #8b877f;
+  --color-champagne: #cdb68a;
+  --color-trait: rgb(236 231 222 / 0.14);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-lent: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-nuit);
+  }
+
+  body {
+    background: var(--color-nuit);
+    color: var(--color-ivoire);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgb(205 182 138 / 0.35);
+    color: var(--color-ivoire);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-champagne);
+    outline-offset: 4px;
+  }
+
+  img,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Petites capitales espacées : rubriques, mentions, navigation. */
+  .rubrique {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-pierre);
+  }
+
+  /* Titre d'œuvre : serif italique, comme sur les fiches de l'artiste. */
+  .titre-oeuvre {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Lien discret souligné d'un filet qui se trace au survol. */
+  .lien {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 44px;
+    color: var(--color-ivoire);
+    text-decoration: none;
+  }
+
+  .lien::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    height: 1px;
+    background: var(--color-champagne);
+    transform: scaleX(0.25);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-lent);
+  }
+
+  .lien:hover::after,
+  .lien:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Bouton fantôme, filet fin. */
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 44px;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--color-trait);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-ivoire);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+      border-color 0.4s var(--ease-lent),
+      background-color 0.4s var(--ease-lent);
+  }
+
+  .bouton:hover {
+    border-color: rgb(205 182 138 / 0.6);
+    background: rgb(236 231 222 / 0.04);
+  }
+
+  .bouton[aria-pressed="true"] {
+    border-color: var(--color-champagne);
+  }
+
+  .bouton:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+/*
+  Ouverture : états de départ de l'intro, posés en CSS pour éviter que le
+  contenu s'affiche une fraction de seconde avant l'animation.
+  Uniquement avec JavaScript (classe .js) et sans « mouvement réduit ».
+  Si le script de l'intro ne démarre pas, .intro-off rend tout visible
+  (voir le script de démarrage dans app/layout.tsx).
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.intro-off) .ouverture [data-intro="fente"] {
+    clip-path: inset(50% 45% 50% 51%);
+  }
+
+  html.js:not(.intro-off) .ouverture [data-intro="voile"] {
+    opacity: 1;
+  }
+
+  /* Page d'une œuvre : la photo attend sous son voile que la lumière monte. */
+  html.js:not(.intro-off) [data-voile] {
+    opacity: 1;
+  }
+
+  html.js:not(.intro-off) .ouverture [data-lettre],
+  html.js:not(.intro-off) .ouverture [data-intro="texte"] {
+    opacity: 0;
+  }
+}
+
+/* Écran large : le cartel de la première salle attend, à droite de l'œuvre,
+   que l'œuvre ait glissé au centre. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 560px) {
+  html.js:not(.intro-off) .ouverture [data-salle="cartel"] {
+    /* Repère : toute la grille, centrée sur l'écran comme l'œuvre une fois au
+       centre. Sans placement explicite : un élément absolu placé dans une
+       colonne prendrait cette colonne pour repère. */
+    grid-column: auto;
+    position: absolute;
+    top: calc(50% + 1rem); /* compense pt-24 / pb-16 de la grille */
+    left: calc(50% + var(--tondo) / 2 + min(5vw, 4.5rem));
+    width: 17rem;
+    translate: 0 -50%;
+    opacity: 0;
+  }
+}
