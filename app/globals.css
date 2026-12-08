@@ -150,19 +150,130 @@
 }
 
 /*
+  Ouverture « La cimaise ».
+
+  Téléphone et écran en hauteur : l'œuvre en haut, grande, puis le nom, le
+  cartel et l'invitation, alignés sur le bord gauche de l'œuvre.
+  Écran en largeur (dès 5:4, téléphone à l'horizontale compris) : l'œuvre au
+  centre du mur, le nom dans la marge gauche, le cartel à droite, à hauteur
+  de lecture (bas de l'œuvre), l'invitation sous l'œuvre.
+  --oeuvre : largeur de l'œuvre ; la taille du nom en découle pour qu'il
+  tienne toujours dans sa marge.
+*/
+.cimaise {
+  --oeuvre: min(86vw, 54svh);
+  display: grid;
+  grid-template-columns: min(100%, max(var(--oeuvre), 19rem));
+  justify-content: center;
+  align-content: start;
+  row-gap: 2.25rem;
+  min-height: 100svh;
+  padding: 5.5rem 1.25rem 3rem;
+}
+
+.cimaise-oeuvre {
+  width: var(--oeuvre);
+  justify-self: center;
+}
+
+.cimaise-nom h1 {
+  font-size: clamp(3rem, 14vw, 6rem);
+}
+
+.cimaise-signature {
+  font-size: clamp(1.3rem, 5.4vw, 1.9rem);
+}
+
+.cimaise-cartel {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-trait);
+}
+
+.ouverture-mur {
+  background: radial-gradient(ellipse 70% 48% at 50% 34%, rgb(236 231 222 / 0.05), transparent 72%);
+}
+
+@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
+  .cimaise {
+    --oeuvre: min(72svh, 40vw, calc(100svh - 9rem));
+    --marge: calc((100vw - var(--oeuvre)) / 2);
+    grid-template-columns: minmax(0, 1fr) var(--oeuvre) minmax(0, 1fr);
+    grid-template-rows: minmax(4.5rem, 1fr) auto minmax(4rem, 1fr);
+    justify-content: stretch;
+    align-content: stretch;
+    column-gap: clamp(1.5rem, 4vw, 4.5rem);
+    row-gap: 0;
+    height: 100svh;
+    padding: 0 clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .cimaise-oeuvre {
+    grid-area: 2 / 2;
+  }
+
+  .cimaise-nom {
+    grid-area: 2 / 1;
+    align-self: center;
+    translate: 0 -6%;
+  }
+
+  .cimaise-nom h1 {
+    font-size: clamp(2.2rem, calc(var(--marge) / 6.4), 7rem);
+  }
+
+  .cimaise-signature {
+    font-size: clamp(1.05rem, calc(var(--marge) / 19), 1.9rem);
+  }
+
+  .cimaise-cartel {
+    grid-area: 2 / 3;
+    align-self: end;
+    max-width: 17rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .cimaise-entrer {
+    grid-area: 3 / 2;
+    align-self: end;
+    justify-self: center;
+    padding-bottom: clamp(0.5rem, 3svh, 2rem);
+  }
+
+  .ouverture-mur {
+    background: radial-gradient(ellipse calc(var(--oeuvre) * 1.05) calc(var(--oeuvre) * 0.8) at 50% 44%, rgb(236 231 222 / 0.05), transparent);
+  }
+}
+
+/* Écran large mais bas (téléphone à l'horizontale) : moins de texte dans la marge. */
+@media (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .cimaise-nom p:last-child,
+  .cimaise-cartel .lien {
+    display: none;
+  }
+}
+
+/*
   Ouverture : états de départ de l'intro, posés en CSS pour éviter que le
   contenu s'affiche une fraction de seconde avant l'animation.
   Uniquement avec JavaScript (classe .js) et sans « mouvement réduit ».
   Si le script de l'intro ne démarre pas, .intro-off rend tout visible
   (voir le script de démarrage dans app/layout.tsx).
+
+  Le faisceau : un masque radial venu du haut de l'œuvre. À l'intérieur,
+  opacité 1 (la photo telle quelle) ; au-delà, l'obscurité du fond.
+  --faisceau va de 0 % à 170 % (Ouverture.tsx) : alors le cœur opaque, à
+  55 % du rayon, couvre toute l'œuvre et le masque est retiré.
 */
 @media (prefers-reduced-motion: no-preference) {
-  html.js:not(.intro-off) .ouverture [data-intro="fente"] {
-    clip-path: inset(50% 45% 50% 51%);
+  html.js:not(.intro-off) .ouverture [data-faisceau] {
+    --faisceau: 0%;
+    -webkit-mask-image: radial-gradient(ellipse var(--faisceau) calc(var(--faisceau) * 1.15) at 50% 30%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse var(--faisceau) calc(var(--faisceau) * 1.15) at 50% 30%, #000 55%, transparent 100%);
   }
 
-  html.js:not(.intro-off) .ouverture [data-intro="voile"] {
-    opacity: 1;
+  html.js:not(.intro-off) .ouverture [data-intro="mur"] {
+    opacity: 0;
   }
 
   /* Page d'une œuvre : la photo attend sous son voile que la lumière monte. */
@@ -170,25 +281,8 @@
     opacity: 1;
   }
 
-  html.js:not(.intro-off) .ouverture [data-lettre],
+  html.js:not(.intro-off) .ouverture [data-intro="nom"],
   html.js:not(.intro-off) .ouverture [data-intro="texte"] {
-    opacity: 0;
-  }
-}
-
-/* Écran large : le cartel de la première salle attend, à droite de l'œuvre,
-   que l'œuvre ait glissé au centre. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 560px) {
-  html.js:not(.intro-off) .ouverture [data-salle="cartel"] {
-    /* Repère : toute la grille, centrée sur l'écran comme l'œuvre une fois au
-       centre. Sans placement explicite : un élément absolu placé dans une
-       colonne prendrait cette colonne pour repère. */
-    grid-column: auto;
-    position: absolute;
-    top: calc(50% + 1rem); /* compense pt-24 / pb-16 de la grille */
-    left: calc(50% + var(--tondo) / 2 + min(5vw, 4.5rem));
-    width: 17rem;
-    translate: 0 -50%;
     opacity: 0;
   }
 }

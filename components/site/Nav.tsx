@@ -15,7 +15,7 @@ export function Nav() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
       {/* Fondu vers le noir derrière la navigation : elle reste lisible au-dessus
           du contenu qui défile, sans barre opaque. */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-nuit via-nuit/70 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-nuit via-nuit/85 to-transparent" />
       <nav
         aria-label="Navigation principale"
         className="pointer-events-auto relative flex items-center justify-between gap-6 px-5 py-4 sm:px-8"
