@@ -76,7 +76,11 @@ function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
   const rond = o.format.type === 'tondo';
 
   return (
-    <article aria-labelledby={id} className="accroche" style={{ '--l': largeurCm(o, p) } as React.CSSProperties}>
+    <article
+      aria-labelledby={id}
+      className="accroche"
+      style={{ '--l': largeurCm(o, p), '--px': p.largeur } as React.CSSProperties}
+    >
       <figure className="accroche-oeuvre">
         <div data-eclairage="halo" aria-hidden="true" className="accroche-halo" />
         {/* L'image mène aussi à l'œuvre ; le lien accessible est le titre. */}

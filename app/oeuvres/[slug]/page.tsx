@@ -6,7 +6,7 @@ import { NavigationClavier } from '@/components/oeuvre/NavigationClavier';
 import { Photo } from '@/components/oeuvre/Photo';
 import { PrechargerSuivante } from '@/components/oeuvre/PrechargerSuivante';
 import { Visionneuse } from '@/components/visionneuse/Visionneuse';
-import { dimensions, oeuvreParSlug, oeuvres, voisines, type Oeuvre } from '@/content/oeuvres';
+import { dimensions, ligneDimensions, oeuvreParAncienSlug, oeuvreParSlug, oeuvres, prix, voisines, type Oeuvre } from '@/content/oeuvres';
 import { site } from '@/content/site';
 import { photo } from '@/lib/photos';
 
@@ -14,16 +14,18 @@ type Params = { slug: string };
 
 export const dynamicParams = false;
 
+/** Les adresses des titres précédents (ex. /oeuvres/l-eclipse/) mènent à l'œuvre renommée. */
 export function generateStaticParams(): Params[] {
-  return oeuvres.map((o) => ({ slug: o.slug }));
+  return oeuvres.flatMap((o) => [o.slug, ...(o.anciensSlugs ?? [])]).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const o = oeuvreParSlug((await params).slug);
-  if (!o) return {};
+  const { slug } = await params;
+  const o = oeuvreParSlug(slug);
+  if (!o) return oeuvreParAncienSlug(slug) ? { robots: { index: false } } : {};
   return {
     title: o.titre,
-    description: o.description,
+    description: o.description || `${o.titre}, ${o.presentation.toLowerCase()} de Galine. ${dimensions(o.format)}.`,
     alternates: { canonical: `/oeuvres/${o.slug}/` },
   };
 }
@@ -40,8 +42,13 @@ const numero = (o: Oeuvre) => String(o.numero).padStart(2, '0');
  * 3. les œuvres voisines, avec leur photo.
  */
 export default async function PageOeuvre({ params }: { params: Promise<Params> }) {
-  const o = oeuvreParSlug((await params).slug);
-  if (!o) notFound();
+  const { slug } = await params;
+  const o = oeuvreParSlug(slug);
+  if (!o) {
+    const renommee = oeuvreParAncienSlug(slug);
+    if (renommee) return <Redirection oeuvre={renommee} />;
+    notFound();
+  }
   const { precedente, suivante } = voisines(o.slug);
   const p = photo(o);
   const f = o.format;
@@ -50,8 +57,9 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
     ['Présentation', o.presentation],
     ['Composition', o.composition],
     ['Palette', o.palette],
-    [f.type === 'tondo' ? 'Diamètre' : 'Dimensions', f.type === 'tondo' ? `${f.diametre} cm` : `${f.hauteur} × ${f.largeur} cm`],
+    ligneDimensions(f),
     ['Matériaux', o.materiaux],
+    ...(site.afficherPrix ? [['Prix', prix(o)] as [string, string]] : []),
   ];
 
   return (
@@ -98,7 +106,8 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
         <h2 id="notice-titre" className="rubrique">
           Notice
         </h2>
-        <p className="fiche-description">{o.description}</p>
+        {o.description && <p className="fiche-description">{o.description}</p>}
+        {o.mention && <p className="fiche-description">{o.mention}</p>}
         <div className="fiche-technique">
           <dl className="grid grid-cols-[8rem_1fr] gap-x-6 text-sm">
             {caracteristiques.map(([terme, valeur]) => (
@@ -109,7 +118,7 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
             ))}
           </dl>
           <p className="mt-8 text-sm leading-relaxed text-pierre">
-            {site.mentionTarif}.
+            {site.mentionDisponibilite}.
             <br />
             {site.mentionCertificat}
           </p>
@@ -149,5 +158,28 @@ function Voisine({ oeuvre: o, sens }: { oeuvre: Oeuvre; sens: 'prev' | 'next' })
         </span>
       </span>
     </Link>
+  );
+}
+
+/**
+ * Ancienne adresse d'une œuvre renommée. L'export statique n'a pas de
+ * redirection côté serveur : une balise meta « refresh » (hissée dans
+ * l'en-tête par React) renvoie vers la nouvelle adresse, avec un lien pour
+ * qui l'aurait désactivée.
+ */
+function Redirection({ oeuvre: o }: { oeuvre: Oeuvre }) {
+  const cible = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/oeuvres/${o.slug}/`;
+  return (
+    <div className="mx-auto max-w-xl px-5 py-40">
+      <meta httpEquiv="refresh" content={`0; url=${cible}`} />
+      <p className="rubrique">Œuvre renommée</p>
+      <p className="mt-6 font-serif text-2xl">
+        Cette œuvre s’intitule désormais{' '}
+        <Link href={`/oeuvres/${o.slug}/`} className="lien titre-oeuvre">
+          {o.titre}
+        </Link>
+        .
+      </p>
+    </div>
   );
 }

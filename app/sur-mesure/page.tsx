@@ -16,6 +16,12 @@ const OEUVRE = 'tondo-dore-aux-arcs-stries';
 
 const publics = ['Architectes d’intérieur', 'Décorateurs', 'Professionnels de l’aménagement', 'Particuliers'];
 
+function forme(f: Format) {
+  if (f.type === 'tondo') return 'Tondo (cercle)';
+  if (f.type === 'diptyque') return 'Diptyque';
+  return f.hauteur === f.largeur ? 'Carré' : 'Rectangle';
+}
+
 /** Valeurs distinctes, dans l'ordre des œuvres. */
 const distinct = (valeurs: string[]) => [...new Set(valeurs)];
 
@@ -40,7 +46,7 @@ function formats() {
 export default function PageSurMesure() {
   const o = oeuvreParSlug(OEUVRE)!;
   const reperes: [string, string[]][] = [
-    ['Formes', distinct(oeuvres.map((x) => (x.format.type === 'tondo' ? 'Tondo (cercle)' : x.format.hauteur === x.format.largeur ? 'Carré' : 'Rectangle')))],
+    ['Formes', distinct(oeuvres.map((x) => forme(x.format)))],
     ['Palettes', distinct(oeuvres.map((x) => x.palette))],
     ['Matières', matieres.map((m) => m.nom)],
     ['Compositions', distinct(oeuvres.map((x) => x.composition))],
@@ -56,7 +62,7 @@ export default function PageSurMesure() {
               Une œuvre pensée pour votre espace.
             </h1>
             <p className="mt-10 max-w-[44ch] text-[17px] leading-relaxed">
-              {site.mentionSurMesure}, les décorateurs, les professionnels de l’aménagement et les particuliers.
+              {site.mentionSurMesure} {site.texteSurMesure}
             </p>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2" aria-label="Pour qui">
               {publics.map((p) => (

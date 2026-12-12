@@ -25,7 +25,7 @@ export const artiste = {
 const MATIERES: { nom: string; motif: RegExp }[] = [
   { nom: 'Feuille d’or', motif: /feuille d’or/i },
   { nom: 'Cire végétale', motif: /cire végétale/i },
-  { nom: 'Matière naturelle', motif: /matière naturelle/i },
+  { nom: 'Matière naturelle', motif: /matières? naturelles?/i },
   { nom: 'Matière végétale', motif: /matière végétale/i },
   { nom: 'Matière en relief', motif: /matière en relief/i },
   { nom: 'Texture béton', motif: /texture béton/i },

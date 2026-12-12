@@ -13,7 +13,7 @@ const valide = {
   objet: 'disponibilite',
   nom: 'Camille Martin',
   email: 'camille@example.com',
-  oeuvre: 'feu-interieur',
+  oeuvre: 'feu-d-interieur',
   dimensions: '',
   message: 'Bonjour, cette œuvre est-elle encore disponible ?',
   site_web: '',
@@ -58,8 +58,8 @@ describe('handleContact', () => {
     expect(to).toBe('artiste@exemple.test');
     const { head, text } = decoder(raw);
     expect(head).toContain('Reply-To: camille@example.com');
-    expect(head).toContain(`Subject: ${encodeWord('Disponibilité d’une œuvre : Feu intérieur · Camille Martin')}`);
-    expect(text).toContain('Œuvre concernée : Feu intérieur');
+    expect(head).toContain(`Subject: ${encodeWord('Disponibilité d’une œuvre : Feu d’intérieur · Camille Martin')}`);
+    expect(text).toContain('Œuvre concernée : Feu d’intérieur');
     expect(text).toContain('Bonjour, cette œuvre est-elle encore disponible ?');
   });
 

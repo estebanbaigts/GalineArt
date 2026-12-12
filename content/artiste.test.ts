@@ -5,17 +5,17 @@ const numeros = (nom: string) => matieres.find((m) => m.nom === nom)?.oeuvres.ma
 
 describe('matières', () => {
   it('reprend les matériaux des fiches, œuvre par œuvre', () => {
-    expect(numeros('Feuille d’or')).toEqual([2, 3, 4, 6, 7, 10]);
-    expect(numeros('Cire végétale')).toEqual([1, 2, 8, 9]);
-    expect(numeros('Matière naturelle')).toEqual([4, 5, 6, 7, 10]);
+    expect(numeros('Feuille d’or')).toEqual([2, 3, 4, 6, 7, 10, 14, 16]);
+    expect(numeros('Cire végétale')).toEqual([1, 2, 8, 9, 14]);
+    expect(numeros('Matière naturelle')).toEqual([4, 5, 6, 7, 10, 13, 14, 15, 16]);
     expect(numeros('Texture béton')).toEqual([3]);
     expect(numeros('Matière végétale')).toEqual([11]);
     expect(numeros('Matière en relief')).toEqual([12]);
-    expect(numeros('Peinture acrylique')).toEqual([1, 2, 3, 5, 6, 8, 9, 10, 11, 12]);
+    expect(numeros('Peinture acrylique')).toEqual([1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 15]);
   });
 
   it('rattache chaque œuvre à au moins une matière', () => {
     const vues = new Set(matieres.flatMap((m) => m.oeuvres.map((o) => o.numero)));
-    expect(vues.size).toBe(12);
+    expect(vues.size).toBe(16);
   });
 });

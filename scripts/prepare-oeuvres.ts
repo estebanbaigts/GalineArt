@@ -6,6 +6,8 @@
 //   2. trouve le bord de l'œuvre sur le fond de prise de vue (blanc ou noir) ;
 //   3. retire ce fond : recadrage pour les toiles, masque elliptique ajusté
 //      au bord pour les tondos (le fond devient transparent) ;
+//   Diptyque : les deux photographies sont posées côte à côte, séparées
+//   d'un intervalle transparent.
 //   4. écrit public/oeuvres/<slug>-<largeur>.{avif,webp} et
 //      content/photos.json (taille, variantes, proportion mesurée).
 //
@@ -14,7 +16,7 @@
 
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import sharp, { type Sharp } from 'sharp';
-import { grandCote, oeuvres, type Oeuvre } from '../content/oeuvres.ts';
+import { oeuvres, type Oeuvre } from '../content/oeuvres.ts';
 
 const SRC = 'assets/oeuvres/source';
 const OUT = 'public/oeuvres';
@@ -165,37 +167,92 @@ function detourageRond(rgb: Buffer, w: number, h: number, fond: 'blanc' | 'noir'
   return rgba;
 }
 
+/**
+ * Intervalle entre les deux toiles d'un diptyque, en part de la largeur d'une
+ * toile. Choix de présentation (les fiches montrent les toiles séparées d'un
+ * intervalle de cet ordre) : l'accrochage réel n'est pas documenté.
+ */
+const INTERVALLE_DIPTYQUE = 0.06;
+
+/** Lit une photographie en RVB, rognée de `n` pixels sur chaque bord. */
+async function lire(fichier: string, n = 0) {
+  let img = sharp(`${SRC}/${fichier}`).removeAlpha().toColourspace('srgb');
+  if (n > 0) {
+    const m = await sharp(`${SRC}/${fichier}`).metadata();
+    img = img.extract({ left: n, top: n, width: m.width - 2 * n, height: m.height - 2 * n });
+  }
+  const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
+  return { data, w: info.width, h: info.height };
+}
+
+/**
+ * Diptyque : les deux photographies côte à côte, à la même hauteur (la plus
+ * petite des deux : jamais d'agrandissement), séparées par un intervalle
+ * transparent. Chaque toile garde ses proportions et ses pixels.
+ */
+async function diptyque(sources: [string, string], n: number) {
+  const [a, b] = await Promise.all(sources.map((f) => lire(f, n)));
+  const h = Math.min(a!.h, b!.h);
+  const toiles = await Promise.all(
+    [a!, b!].map(async (t) => {
+      const img = sharp(t.data, { raw: { width: t.w, height: t.h, channels: 3 } });
+      const r = t.h === h ? img : img.resize({ height: h });
+      const { data, info } = await r.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      return { data, w: info.width };
+    }),
+  );
+  const [g, d] = toiles as [{ data: Buffer; w: number }, { data: Buffer; w: number }];
+  const ecart = Math.round(((g.w + d.w) / 2) * INTERVALLE_DIPTYQUE);
+  const w = g.w + ecart + d.w;
+  const image = sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([
+    { input: g.data, raw: { width: g.w, height: h, channels: 4 }, left: 0, top: 0 },
+    { input: d.data, raw: { width: d.w, height: h, channels: 4 }, left: g.w + ecart, top: 0 },
+  ]);
+  // Une seule toile par image intermédiaire : on repart d'un tampon brut.
+  const { data } = await image.raw().toBuffer({ resolveWithObject: true });
+  return { image: sharp(data, { raw: { width: w, height: h, channels: 4 } }), w, h, toile: (g.w + d.w) / 2 };
+}
+
 async function preparer(o: Oeuvre) {
-  const input = sharp(`${SRC}/${o.photo.source}`).removeAlpha().toColourspace('srgb');
-  const { data, info } = await input.raw().toBuffer({ resolveWithObject: true });
-  const { width: W, height: H } = info;
-
   let image: Sharp;
-  let w = W, h = H;
+  let w: number, h: number;
   let transparent = false;
+  /** Largeur, en pixels, d'une toile (diptyque) ou de l'œuvre. */
+  let largeurToile: number;
 
-  if (o.photo.traitement === 'aucun' || o.photo.fond === 'aucun') {
-    image = sharp(data, { raw: { width: W, height: H, channels: 3 } });
+  if (Array.isArray(o.photo.source)) {
+    const d = await diptyque(o.photo.source, o.photo.rogner ?? 0);
+    ({ image, w, h } = d);
+    largeurToile = d.toile;
+    transparent = true;
   } else {
-    const rond = o.photo.traitement === 'detourage-rond';
-    const exterieur = cadre(data, W, H, o.photo.fond, rond ? 0.02 : 0.5);
-    const c = rond ? exterieur : retrait(cadreInterieur(data, W, o.photo.fond, exterieur), RETRAIT);
-    if (!rond) {
-      const perte = Math.max(c.x - exterieur.x, c.y - exterieur.y, exterieur.x + exterieur.w - c.x - c.w, exterieur.y + exterieur.h - c.y - c.h);
-      if (perte > 12) console.warn(`  ⚠ ${o.slug} : ${perte} px retirés sur un bord, à vérifier`);
-    }
-    w = c.w;
-    h = c.h;
-    const recadre = await sharp(data, { raw: { width: W, height: H, channels: 3 } })
-      .extract({ left: c.x, top: c.y, width: c.w, height: c.h })
-      .raw()
-      .toBuffer();
-    if (rond) {
-      image = sharp(detourageRond(recadre, w, h, o.photo.fond), { raw: { width: w, height: h, channels: 4 } });
-      transparent = true;
+    const { data, w: W, h: H } = await lire(o.photo.source, o.photo.rogner ?? 0);
+    w = W;
+    h = H;
+    if (o.photo.traitement === 'aucun' || o.photo.fond === 'aucun') {
+      image = sharp(data, { raw: { width: W, height: H, channels: 3 } });
     } else {
-      image = sharp(recadre, { raw: { width: w, height: h, channels: 3 } });
+      const rond = o.photo.traitement === 'detourage-rond';
+      const exterieur = cadre(data, W, H, o.photo.fond, rond ? 0.02 : 0.5);
+      const c = rond ? exterieur : retrait(cadreInterieur(data, W, o.photo.fond, exterieur), RETRAIT);
+      if (!rond) {
+        const perte = Math.max(c.x - exterieur.x, c.y - exterieur.y, exterieur.x + exterieur.w - c.x - c.w, exterieur.y + exterieur.h - c.y - c.h);
+        if (perte > 12) console.warn(`  ⚠ ${o.slug} : ${perte} px retirés sur un bord, à vérifier`);
+      }
+      w = c.w;
+      h = c.h;
+      const recadre = await sharp(data, { raw: { width: W, height: H, channels: 3 } })
+        .extract({ left: c.x, top: c.y, width: c.w, height: c.h })
+        .raw()
+        .toBuffer();
+      if (rond) {
+        image = sharp(detourageRond(recadre, w, h, o.photo.fond), { raw: { width: w, height: h, channels: 4 } });
+        transparent = true;
+      } else {
+        image = sharp(recadre, { raw: { width: w, height: h, channels: 3 } });
+      }
     }
+    largeurToile = w;
   }
 
   const largeurs = [...LARGEURS.filter((l) => l < w * 0.9), w];
@@ -207,8 +264,9 @@ async function preparer(o: Oeuvre) {
 
   // Proportion mesurée sur la photographie, comparée aux dimensions déclarées.
   const f = o.format;
+  // Diptyque : proportion d'une toile.
   const declaree = f.type === 'tondo' ? 1 : f.hauteur / f.largeur;
-  const mesuree = h / w;
+  const mesuree = h / largeurToile;
   const ecart = (mesuree / declaree - 1) * 100;
   console.log(
     `${String(o.numero).padStart(2, '0')} ${o.slug.padEnd(28)} ${w}×${h}  h/l mesurée ${mesuree.toFixed(3)}  déclarée ${declaree.toFixed(3)}  écart ${ecart >= 0 ? '+' : ''}${ecart.toFixed(1)} %`,
@@ -221,7 +279,7 @@ async function preparer(o: Oeuvre) {
     transparent,
     ecartProportion: Math.round(ecart * 10) / 10,
     /** Pixels de la photographie par centimètre d'œuvre : limite utile du zoom. */
-    pixelsParCm: Math.round((Math.max(w, h) / grandCote(f)) * 10) / 10,
+    pixelsParCm: Math.round(((f.type === 'tondo' ? w / f.diametre : h / f.hauteur)) * 10) / 10,
   };
 }
 

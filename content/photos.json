@@ -1,5 +1,5 @@
 {
-  "eclat-d-or": {
+  "eclat": {
     "largeur": 830,
     "hauteur": 1317,
     "largeurs": [
@@ -10,7 +10,7 @@
     "ecartProportion": 5.8,
     "pixelsParCm": 8.8
   },
-  "feu-interieur": {
+  "feu-d-interieur": {
     "largeur": 959,
     "hauteur": 1324,
     "largeurs": [
@@ -42,7 +42,7 @@
     ],
     "transparent": true,
     "ecartProportion": 1.1,
-    "pixelsParCm": 11.2
+    "pixelsParCm": 11.1
   },
   "tondo-noir-en-bas-relief": {
     "largeur": 1113,
@@ -54,7 +54,7 @@
     ],
     "transparent": true,
     "ecartProportion": 1.3,
-    "pixelsParCm": 14.1
+    "pixelsParCm": 13.9
   },
   "tondo-dore-aux-arcs-stries": {
     "largeur": 1105,
@@ -66,7 +66,7 @@
     ],
     "transparent": true,
     "ecartProportion": 1.4,
-    "pixelsParCm": 14
+    "pixelsParCm": 13.8
   },
   "tondo-dore-strie": {
     "largeur": 1109,
@@ -78,7 +78,7 @@
     ],
     "transparent": true,
     "ecartProportion": 1.4,
-    "pixelsParCm": 11.2
+    "pixelsParCm": 11.1
   },
   "nuit-sombre": {
     "largeur": 947,
@@ -112,7 +112,7 @@
     ],
     "transparent": true,
     "ecartProportion": 1.1,
-    "pixelsParCm": 11.6
+    "pixelsParCm": 11.5
   },
   "cercle-bas-relief": {
     "largeur": 1082,
@@ -126,7 +126,7 @@
     "ecartProportion": 0,
     "pixelsParCm": 10.8
   },
-  "l-eclipse": {
+  "soleil-noir": {
     "largeur": 1100,
     "hauteur": 1100,
     "largeurs": [
@@ -137,5 +137,46 @@
     "transparent": false,
     "ecartProportion": 0,
     "pixelsParCm": 11
+  },
+  "resonance": {
+    "largeur": 469,
+    "hauteur": 249,
+    "largeurs": [
+      469
+    ],
+    "transparent": true,
+    "ecartProportion": 9.5,
+    "pixelsParCm": 2.5
+  },
+  "boule-de-feu": {
+    "largeur": 473,
+    "hauteur": 338,
+    "largeurs": [
+      473
+    ],
+    "transparent": true,
+    "ecartProportion": -1.8,
+    "pixelsParCm": 2.3
+  },
+  "eclat-nocturne": {
+    "largeur": 465,
+    "hauteur": 338,
+    "largeurs": [
+      465
+    ],
+    "transparent": true,
+    "ecartProportion": -0.1,
+    "pixelsParCm": 2.3
+  },
+  "visage-dans-l-invisible": {
+    "largeur": 984,
+    "hauteur": 643,
+    "largeurs": [
+      480,
+      984
+    ],
+    "transparent": false,
+    "ecartProportion": -7.5,
+    "pixelsParCm": 7.2
   }
 }

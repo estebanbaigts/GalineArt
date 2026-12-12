@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Coordonnees } from '@/components/site/Coordonnees';
 import { site } from '@/content/site';
 
 /**
@@ -14,7 +15,7 @@ export function Pied() {
           <p className="mt-4 font-serif text-2xl font-light">
             {site.artiste} <span className="italic">— {site.signatureArtiste}</span>
           </p>
-          <p className="mt-3 text-sm text-pierre">{site.mentionTarif}.</p>
+          <Coordonnees className="mt-4 text-sm text-pierre" />
         </div>
         <nav aria-label="Pied de page">
           <ul className="flex flex-wrap gap-x-7 gap-y-2">

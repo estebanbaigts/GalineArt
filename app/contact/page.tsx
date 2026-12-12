@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Formulaire } from '@/components/contact/Formulaire';
+import { Coordonnees } from '@/components/site/Coordonnees';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -9,8 +10,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * Contact. L'adresse e-mail de l'artiste n'apparaît que lorsqu'elle est
- * confirmée (site.contactEmail) ; aucune coordonnée n'est inventée.
+ * Contact. Téléphone et Instagram viennent des fiches de l'artiste ;
+ * l'adresse e-mail n'apparaît que lorsqu'elle est confirmée
+ * (site.contactEmail). Aucune coordonnée n'est inventée.
  */
 export default function PageContact() {
   return (
@@ -24,16 +26,10 @@ export default function PageContact() {
           <li>Une information sur une œuvre ou sa disponibilité.</li>
           <li>Un projet de création sur mesure ou d’architecture intérieure.</li>
         </ul>
+        <Coordonnees className="mt-10 text-lg text-ivoire" />
         <div className="mt-10 grid gap-2 text-sm text-pierre">
-          <p>{site.mentionTarif}.</p>
+          <p>{site.mentionDisponibilite}.</p>
           <p>{site.mentionCertificat}</p>
-          {site.contactEmail && (
-            <p className="mt-4">
-              <a href={`mailto:${site.contactEmail}`} className="lien text-ivoire">
-                {site.contactEmail}
-              </a>
-            </p>
-          )}
         </div>
       </header>
       <div className="contact-formulaire">

@@ -401,8 +401,10 @@
     width: auto;
   }
 
+  /* À l'échelle, sauf si la photographie est trop petite : jamais plus de
+     1,5 pixel d'écran par pixel de photo (diptyques en basse définition). */
   .accroche-oeuvre {
-    width: calc(var(--cm) * var(--l));
+    width: min(calc(var(--cm) * var(--l)), calc(var(--px, 99999) * 1.5px));
   }
 
   /* L'œuvre seule au milieu du mur, le cartel à droite, au bas de l'œuvre. */
