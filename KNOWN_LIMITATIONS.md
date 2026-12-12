@@ -14,8 +14,9 @@
   l'artiste ne les a pas validés (page L'artiste réduite aux matières).
 - **Adresse e-mail et domaine Cloudflare** : formulaire en mode « fermé »
   (avis explicite) ; téléphone et Instagram sont affichés.
-- **Photographies d'œuvres installées** (scène 04) : aucune ; la scène
-  n'est pas construite (voir `ROADMAP.md`).
+- **Photographies d'œuvres installées** (scène 04) : aucune. La scène est
+  une visualisation d'ambiance (pièce dessinée), présentée comme telle ;
+  des photos réelles passeraient avant.
 - **Disponibilité** des œuvres : non indiquée sur les fiches (« sur
   demande »).
 
@@ -28,6 +29,28 @@
   suit la fiche ; à confirmer.
 - Diptyques : rendu très lissé, peut-être retouché ; on ne sait pas si leurs
   toiles sont les œuvres seules du même style (à confirmer).
+
+## Visualisation d'ambiance (`/architecture/`)
+
+- La pièce est **dessinée** : ses mesures sont des conventions affichées au
+  visiteur (mur de 5,20 m, plafond à 2,60 m, porte de 2,04 m, centre de
+  l'œuvre à 1,45 m), pas un lieu réel. Le sol, la fenêtre et la lumière du
+  jour sont neutres et identiques pour toutes les couleurs de mur.
+- Les **couleurs** dépendent de l'écran du visiteur (le texte d'aide le
+  dit) ; une couleur choisie à l'écran ne garantit pas une teinte de
+  peinture.
+- L'œuvre est à l'échelle d'après la hauteur déclarée et la proportion de
+  la photographie : les écarts de proportion des photos (voir plus bas) se
+  retrouvent donc ici.
+- Les dégradés de lumière sont posés à plat sur chaque face (ils ne suivent
+  pas exactement la perspective) : un choix de simplicité, invisible à
+  cette douceur.
+- Sur téléphone, la pièce est cadrée sur l'œuvre et la porte : les murs
+  latéraux sortent du cadre. La parallaxe ne répond qu'à la souris.
+- Diptyques : l'intervalle entre les deux toiles est celui de la photo
+  composée (6 % de la largeur d'une toile, choix de présentation), pas
+  l'écart réel d'un accrochage. Sur la page « Sur mesure », il est dessiné
+  à 6 cm.
 
 ## Technique
 
@@ -47,6 +70,15 @@
 - **Scène fixe de l'accueil** : environ 3,5 écrans de défilement avant la
   galerie (ouverture + matière). Le lien « Galerie » de la navigation (et,
   sur écran large, « Entrer dans la galerie ») permet de passer.
+- **Galerie, salles claires** : la navigation passe en clair au milieu du
+  fondu, calculé sur 12 % de la hauteur de la fenêtre ; sur un téléphone
+  dont la barre d'adresse se replie, ce point peut glisser de quelques
+  pixels.
+- **Passage entre œuvres voisines** : le sens est noté dans le stockage de
+  session ; s'il est indisponible (navigation privée stricte), l'œuvre
+  apparaît sans direction, comme avant.
+- **Navigation** : six rubriques ; le menu plein écran est utilisé jusqu'à
+  1023 px de large.
 - **Gros plans de la matière** : à × 2, les photos actuelles sont un peu
   douces sur écran Retina.
 - **Lettres gravées** : dessinées avec la police du site ; si elle n'est pas

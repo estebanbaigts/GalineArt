@@ -18,6 +18,7 @@
 app/                     pages (App Router) et styles
   page.tsx               accueil : <Entree> (scènes 01-02) puis <Galerie>
   oeuvres/[slug]/        page d'une œuvre (+ redirection des anciens titres)
+  architecture/          scène 04 : visualisation d'ambiance
   artiste/ sur-mesure/ contact/
   globals.css            jetons, puis un bloc par scène ou composant
 components/
@@ -32,11 +33,12 @@ components/
       Matiere.tsx        scène 02 (DOM), lisible sans JavaScript
       moteur.ts          caméra sur la surface, lumière, révélation, plan de situation
   galerie/               salles de la galerie, éclairage au défilement
+  ambiance/              pièce dessinée de « L'art dans l'architecture »
   oeuvre/                photo, cartel, apparition, navigation entre œuvres
   visionneuse/           exploration plein écran (WebGL + repli DOM)
   site/                  navigation, pied de page, coordonnées
   contact/               formulaire
-content/                 données : œuvres, accrochage, matière, artiste, site
+content/                 données : œuvres, accrochage, matière, ambiance, artiste, site
 lib/                     photos (srcset, échelle), schéma du formulaire
 scripts/prepare-oeuvres.ts   images des œuvres
 worker/                  Worker Cloudflare du formulaire
@@ -82,6 +84,41 @@ docs/                    audits
   échoue (`.intro-off`) ou en mouvement réduit, ils se chargent normalement
   (chargement différé du navigateur).
 
+## L'art dans l'architecture (`/architecture/`)
+
+- `content/ambiance.ts` : mesures de la pièce (conventions affichées au
+  visiteur : mur de 5,20 m, plafond à 2,60 m, porte de 2,04 m, centre de
+  l'œuvre à 1,45 m du sol), couleurs de mur proposées, taille de l'œuvre
+  sur le mur (`tailleSurMur`, d'après `largeurCm` et la proportion de la
+  photo), cadrage (`largeurVue`). Testé : chaque œuvre tient sur le mur
+  sans toucher la porte.
+- `components/ambiance/Ambiance.tsx` : choix de l'œuvre (liste,
+  précédente / suivante) et du mur (huit pastilles, sélecteur de couleur),
+  gardés dans l'adresse (`?oeuvre=…&mur=rrggbb`) ; parallaxe à la souris.
+- **Perspective calculée en CSS**, pas par le moteur 3D du navigateur :
+  chaque face (plafond, sol, murs latéraux, fenêtre) est un calque de la
+  taille du cadre, découpé en trapèze par `clip-path` ; ses sommets sont
+  la projection des coins de la pièce (bloc « L'art dans l'architecture »
+  de `globals.css`). Le mur du fond est un simple rectangle à l'échelle
+  `--k` : la photographie n'y subit aucune perspective ni composition 3D.
+  Raison : les plans CSS 3D tournés à 90° étaient omis ou rognés par
+  Chromium (`BUGS_AND_FIXES.md`, n° 18). Tout se calcule sans JavaScript ;
+  le script ne fait que changer `--mur`, `--dx`, `--dy` et l'œuvre.
+- Three.js n'est pas utilisé ici : une pièce frontale n'en a pas besoin, et
+  la page reste lisible sans WebGL.
+
+## Galerie : salles claires, passage entre voisines
+
+- `content/galerie.ts` : `clair` sur une salle ; `sequences()` regroupe les
+  salles claires consécutives dans un bloc `.galerie-clair` (fondu de
+  24 svh à l'entrée et à la sortie, voile de la couleur du mur). La
+  navigation (`useSousClair`, `Nav.tsx`) passe en clair quand elle survole
+  le milieu du fondu.
+- `NavigationClavier.tsx` note le sens du passage (flèches, liens
+  `rel="next"` / `rel="prev"`) dans `sessionStorage`, avec l'heure ;
+  `Apparition.tsx` le lit une fois (moins de 5 s) et efface le voile par
+  un bord doux (`mask-image`, `--balayage`) venu de ce côté.
+
 ## Règle de lumière, côté code
 
 - `scene-3d.ts` : texture lue sans conversion (`NoColorSpace`), couleur
@@ -89,6 +126,9 @@ docs/                    audits
   du mur ailleurs. L'œuvre est dessinée en dernier (`depthTest: false`),
   par-dessus le faisceau additif.
 - `moteur.ts` et `visionneuse/` : un voile sombre transparent au centre.
+- `ambiance/` : rien n'est posé sur la photographie ; seules les faces de
+  la pièce portent la lumière du jour (dégradés), et l'ombre portée de
+  l'œuvre tombe sur le mur (`drop-shadow`, hors de l'image).
 
 ## Images
 
@@ -102,5 +142,6 @@ présentation). Jamais d'agrandissement ni de retouche.
 
 `npm test` (vitest) : schéma et Worker du formulaire, matières de
 l'artiste, cadrages (`cadrage.test.ts`), scène Matière fidèle aux fiches
-(`matiere.test.ts`). Les rendus sont vérifiés à la main dans Chromium
+(`matiere.test.ts`), prix, accrochage de la galerie (`galerie.test.ts`),
+pièce de la visualisation d'ambiance (`ambiance.test.ts`). Les rendus sont vérifiés à la main dans Chromium
 (Playwright) : voir `DEVELOPMENT_LOG.md`.

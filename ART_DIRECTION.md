@@ -128,21 +128,33 @@ nom de la matière en grand italique, l'œuvre d'où vient le détail, et un
   champs « Matériaux » des fiches.
 - Sortie : la lumière baisse, la première salle de la galerie s'éclaire.
 
-### Scène 03 — Les œuvres (galerie, existante, enrichie en phase 4)
+### Scène 03 — Les œuvres (galerie, enrichie en phase 4)
 
 Salles successives à l'échelle (centre, gauche, droite, duo) ; les
-diptyques accrochés seuls. Phase 4 : salles claires pour certaines œuvres
-dorées, comparaison de détails, salle « diptyque ». Au clic : page de
-l'œuvre (photo, dimensions, matériaux, description, prix, contact).
+diptyques accrochés seuls. Phase 4 : les trois salles des tondos ont un
+**mur clair** (craie) : on passe du noir au jour par un fondu, et l'on
+revient au noir après ; le voile qui attend la lumière prend la couleur du
+mur, la navigation s'inverse au-dessus. Au clic : page de l'œuvre (photo,
+dimensions, matériaux, description, prix, contact) ; d'une œuvre à sa
+voisine, **la lumière entre du côté où l'on avance**. Non faits : salle
+« diptyque » à deux toiles séparées (photo unique, écart réel inconnu),
+comparaison de détails.
 
 ### Scène 04 — L'art dans l'architecture (phase 4)
 
-Aucune photo d'intérieur réel n'a été fournie. Proposition : une
-**visualisation d'ambiance** dessinée en 3D simple (mur, sol, lumière du
-jour) où l'œuvre réelle est accrochée **à l'échelle** (repère : hauteur
-d'une porte), mur de la couleur choisie par le visiteur — en écho à « dans
-la couleur de votre intérieur ». Libellée partout « Visualisation
-d'ambiance, non contractuelle — pas une installation réalisée ».
+Aucune photo d'intérieur réel n'a été fournie. À la place, une
+**visualisation d'ambiance** : une pièce claire et minérale dessinée en
+perspective (mur, sol, plafond, fenêtre à gauche, lumière du jour qui
+éclaire le mur d'en face et assombrit celui de la fenêtre), où la
+photographie réelle de l'œuvre est accrochée **à l'échelle**, centre à
+1,45 m du sol, à côté d'une porte de 2,04 m (repère d'échelle). Le mur est
+de la couleur choisie par le visiteur — en écho à « dans la couleur de
+votre intérieur » — parmi huit teintes ou librement. Le mur du fond reste
+face au regard : l'œuvre n'est jamais vue de biais. Au survol, c'est le
+regard qui bouge (± 34 cm) : les murs fuient autrement, l'œuvre reste de
+face. Libellée partout « Visualisation d'ambiance, non contractuelle » ;
+la légende donne les mesures de la pièce et précise qu'il ne s'agit pas
+d'une installation réalisée.
 
 ### Scène 05 — L'artiste (existante)
 
@@ -155,8 +167,10 @@ fournis.
 Espace clair et minéral (la lumière est sortie de la galerie). Texte exact
 des fiches : « Création sur mesure pour les acheteurs. Possibilité de
 commander des toiles uniques sur mesure, dans la couleur de votre intérieur
-et de votre choix. » Publics nommés, formats à l'échelle, formulaire,
-téléphone, Instagram.
+et de votre choix. » Publics nommés, chacun menant au formulaire avec
+l'objet qui lui correspond ; formats à l'échelle, les diptyques dessinés en
+deux toiles ; lien vers la visualisation d'ambiance ; téléphone,
+Instagram.
 
 ## Interactions et transitions (résumé)
 
@@ -166,6 +180,9 @@ téléphone, Instagram.
 | Pointeur | parallaxe de caméra (ouverture), lumière sur la matière |
 | Défilement | caméra qui avance (passage), exploration (matière), salles qui s'éclairent (galerie) |
 | Clic sur une œuvre | page de l'œuvre ; clic sur la photo : exploration plein écran |
+| Œuvre voisine | la lumière entre par la droite (suivante) ou par la gauche (précédente) |
+| Salles claires | fondu du noir au jour sur 24 svh, et retour |
+| Visualisation d'ambiance | pointeur : le regard se déplace, la pièce fuit autrement, l'œuvre reste de face |
 | Clavier | tous les liens, flèches entre œuvres, exploration complète |
 
 Durées : 0,6 à 1,6 s pour une révélation, 3,6 s pour l'ouverture complète ;

@@ -115,3 +115,41 @@ Ce journal couvre le brief « Refonte complète de l'expérience digitale ».
 - Vérifié : lint, types, 22 tests, build ; captures de toutes les rubriques
   (1440 et 390 px), aucune erreur, aucun débordement ; axe sans violation.
 
+
+## 12 décembre 2026 — phase 4 (« vasy continue »)
+
+- **Scène 04, L'art dans l'architecture** (`/architecture/`) : aucune
+  photo d'œuvre installée n'existe ; visualisation d'ambiance libellée
+  comme telle. Pièce de 5,20 × 2,60 m, porte de 2,04 m comme repère,
+  œuvre accrochée à l'échelle (centre à 1,45 m), huit couleurs de mur ou
+  celle du visiteur, choix gardé dans l'adresse, parallaxe à la souris.
+  Liens depuis chaque page d'œuvre et depuis Sur mesure ; rubrique
+  « Architecture » dans la navigation et le pied de page.
+- Problème principal : la première version, en CSS 3D, s'affichait mal
+  dans Chromium (mur du fond rogné sur téléphone, mur de gauche absent,
+  puis celui de droite après inversion de la rotation). Une première piste
+  (le halo de la fenêtre qui débordait de son mur) ne corrigeait qu'un
+  cas. Solution retenue : calculer la perspective en CSS et découper
+  chaque face en trapèze (`clip-path`) ; plus aucun contexte 3D, et
+  l'œuvre n'est plus qu'une image mise à l'échelle.
+- **Sur mesure** : publics nommés devenus des entrées vers le formulaire
+  pré-rempli (particuliers : création sur mesure ; architectes
+  d'intérieur, décorateurs, professionnels de l'aménagement : projet
+  d'architecture intérieure) ; diptyques dessinés en deux toiles ; lien
+  vers la visualisation. Lien raccourci : sur deux lignes, son filet
+  barrait le texte.
+- **Galerie** : séquence de salles claires (les trois salles des tondos)
+  avec fondu de lumière ; navigation inversée au-dessus. Le voile des
+  salles prend la couleur du mur.
+- **Page d'une œuvre** : la lumière entre du côté où l'on avance. En
+  vérifiant, défaut ancien corrigé : les bords de la photo, agrandie de
+  3,5 % au départ, dépassaient du voile.
+- Navigation : six rubriques ne tenaient plus sur une ligne à 900 px ;
+  menu plein écran jusqu'à 1023 px.
+- Typographie : un parcours de tout le HTML construit a trouvé des espaces
+  ordinaires avant « : » (neuf dans des textes déjà publiés, deux dans
+  les nouveaux), remplacées par des espaces insécables
+  (`BUGS_AND_FIXES.md`, n° 22).
+- Non faits, expliqués dans `ROADMAP.md` : salle « diptyque » à deux
+  toiles séparées, comparaison de détails.
+- Vérifié : voir `PROJECT_REVIEW.md`, « Phase 4 — contrôles ».

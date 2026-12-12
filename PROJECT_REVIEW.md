@@ -12,8 +12,8 @@ l'utilisateur et de l'artiste.
 | 1. Audit | fait : `docs/audit-16-fiches.md` (16 fiches, 22 images comparées aux sources) |
 | 2. Conception | fait : `ART_DIRECTION.md`, `ARCHITECTURE.md` |
 | 3. Prototype | fait, **validé** le 12 décembre 2026 (police changée : Instrument) |
-| 4. Développement complet | prochaine étape (`ROADMAP.md`) |
-| 5. Validation | non commencée ; les contrôles ci-dessous portent sur le prototype |
+| 4. Développement complet | développé le 12 décembre 2026, **en attente du retour de l'utilisateur** (`ROADMAP.md`) |
+| 5. Validation | non commencée ; contrôles de la phase 4 ci-dessous |
 
 Les données des 16 fiches (titres, prix, diptyques, coordonnées) sont
 intégrées dans tout le site existant, pas seulement dans le prototype.
@@ -24,10 +24,10 @@ intégrées dans tout le site existant, pas seulement dans le prototype.
 |---|---|---|
 | 01 L'entrée | prototype | lumière qui traverse une salle 3D, GALINE gravé sur le mur, caméra qui pivote, révélation de *L'origine du cercle* ; repli CSS et rendu statique |
 | 02 La matière | prototype | quatre gros plans réels (× 2 au plus), lumière au pointeur, plan de situation, révélation circulaire |
-| 03 Les œuvres | existante, mise à jour | 16 œuvres à l'échelle, diptyques ; pages d'œuvre avec prix et mentions des fiches |
-| 04 L'art dans l'architecture | **absente** | aucune photo d'intérieur fournie ; proposition de visualisation d'ambiance dans `ROADMAP.md` |
+| 03 Les œuvres | enrichie (phase 4) | 16 œuvres à l'échelle, diptyques ; séquence de salles claires (tondos) ; pages d'œuvre avec prix et mentions des fiches, lumière qui entre du côté où l'on avance. Non faits : salle « diptyque » à deux toiles séparées, comparaison de détails |
+| 04 L'art dans l'architecture | **visualisation d'ambiance** (phase 4) | aucune photo d'intérieur fournie : pièce dessinée, œuvre réelle à l'échelle près d'une porte de 2,04 m, mur de la couleur choisie ; « non contractuelle » sur l'image, la légende et l'en-tête |
 | 05 L'artiste | existante | matières tirées des fiches ; biographie et portrait absents (non fournis) |
-| 06 Le sur-mesure | existante, mise à jour | texte exact des fiches, téléphone, Instagram ; formulaire en mode « fermé » faute d'adresse |
+| 06 Le sur-mesure | enrichie (phase 4) | texte exact des fiches ; entrée par public vers le formulaire pré-rempli ; diptyques dessinés à deux toiles ; lien vers la visualisation ; formulaire en mode « fermé » faute d'adresse |
 
 ## Respect des contraintes
 
@@ -110,8 +110,10 @@ valeurs données sont les extrêmes observés.
    d'entrée de gamme. À vérifier sur appareils réels avant publication.
 4. **Données à confirmer** : affichage des prix, version noir et blanc de
    *Soleil noir*, toiles des diptyques (`docs/audit-16-fiches.md`, § 7).
-5. **Scène 04 absente** et **page L'artiste réduite** : elles dépendent
-   de contenus que seule l'artiste peut fournir.
+5. **Scène 04 sans photo réelle** et **page L'artiste réduite** : elles
+   dépendent de contenus que seule l'artiste peut fournir. La
+   visualisation d'ambiance est honnête (libellée, mesures affichées) mais
+   reste un dessin ; une photo d'œuvre installée la vaudrait mieux.
 
 ## Validation
 
@@ -124,3 +126,34 @@ valeurs données sont les extrêmes observés.
   les quatre pages ; aucune erreur console.
 - Reste à confirmer : l'affichage des prix (notice de chaque œuvre, jamais
   dans la galerie), le téléphone, *Soleil noir*, les diptyques.
+
+## Phase 4 — contrôles (12 décembre 2026)
+
+Mêmes conditions que plus haut (un ou deux passages).
+
+- Lint et types sans erreur ; `npm test` : 29 tests (dont la pièce de la
+  visualisation : chaque œuvre tient sur le mur sans toucher la porte,
+  proportions de la photo, couleurs reçues dans l'adresse ; et
+  l'accrochage de la galerie) ; build de 26 pages.
+- Accueil (deux passages) : LCP 1,3 à 1,4 s au bureau, 2,9 s sur mobile
+  bridé ; CLS 0 ; rendu 3D dans les deux cas. À 6 s, 2,0 Mo chargés au bureau, dont 1,1 Mo de
+  gros plans de la matière demandés en arrière-plan après l'intro
+  (comportement de la phase 3, inchangé) ; 0,9 Mo sur mobile bridé.
+- `/architecture/` : 0,4 Mo ; LCP 0,9 à 1,1 s sur mobile bridé (la photo
+  de l'œuvre), CLS 0.
+- axe-core : aucune violation sur l'accueil, *Résonance*, Contact, Sur
+  mesure et L'art dans l'architecture, au bureau comme sur mobile.
+- Console : aucune erreur ni requête en échec, sur toutes les rubriques
+  (1440 et 390 px), aucun débordement horizontal.
+- Visualisation : rendue de 390 à 1440 px, murs clairs et sombres, avec la
+  parallaxe à gauche et à droite ; clavier complet (précédente, liste,
+  suivante, deux liens, pastilles parcourues aux flèches, sélecteur de
+  couleur), adresse mise à jour ; mouvement réduit : ni parallaxe ni
+  fondu ; sans JavaScript : l'œuvre d'arrivée et la pièce s'affichent, les
+  réglages sont masqués.
+- Sous le chemin `/GalineArt` (comme GitHub Pages) : images et adresse de
+  la visualisation correctes, aucune erreur.
+- Galerie : séquence claire contrôlée en six arrêts (bureau et
+  téléphone) ; navigation en clair au-dessus. Passage entre voisines :
+  lumière par la droite (lien « suivante »), par la gauche (flèche
+  gauche), sans bord parasite.

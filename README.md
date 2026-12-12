@@ -35,15 +35,23 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
 ## Pages
 
 - **Accueil** (`/`) : l'entrée dans la galerie (scène 3D, repli CSS), la
-  matière (quatre gros plans), puis la galerie (`/#galerie`).
+  matière (quatre gros plans), puis la galerie (`/#galerie`), dont une
+  séquence de salles claires.
 - **Œuvres** (`/oeuvres/<slug>/`) : une page par œuvre, exploration plein
-  écran, lien vers le formulaire avec l'œuvre déjà choisie.
+  écran, lien vers le formulaire avec l'œuvre déjà choisie et vers la
+  visualisation d'ambiance.
+- **L'art dans l'architecture** (`/architecture/`) : visualisation
+  d'ambiance, non contractuelle. Une pièce dessinée en perspective où la
+  photographie de l'œuvre choisie est accrochée à l'échelle, sur un mur de
+  la couleur choisie. `?oeuvre=<slug>&mur=<rrggbb>` présélectionne.
 - **L'artiste** (`/artiste/`) : nom, signature, matières tirées des fiches
   des œuvres. La biographie et le portrait s'affichent dès qu'ils sont
   renseignés dans `content/artiste.ts` (vides pour l'instant : rien n'est
   inventé).
-- **Créations sur mesure** (`/sur-mesure/`) : formats à l'échelle, formes,
-  palettes, matières et compositions, tous tirés des œuvres existantes.
+- **Créations sur mesure** (`/sur-mesure/`) : entrée par public (vers le
+  formulaire pré-rempli), formats à l'échelle (diptyques à deux toiles),
+  formes, palettes, matières et compositions, tous tirés des œuvres
+  existantes.
 - **Contact** (`/contact/`) : formulaire (voir ci-dessous). Les liens
   `?objet=information|disponibilite|sur-mesure|architecture&oeuvre=<slug>`
   le pré-remplissent.

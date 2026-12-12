@@ -130,6 +130,9 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - `content/oeuvres.ts` : les 16 œuvres (textes exacts des 16 fiches),
   format (rectangle, tondo, diptyque), prix, traitement photo, voisines.
 - `content/matiere.ts` : les gros plans de la scène « La matière ».
+- `content/ambiance.ts` + `components/ambiance/Ambiance.tsx` : la pièce de
+  « L'art dans l'architecture » (mesures, couleurs, cadrage ; testé).
+- `content/galerie.ts` : accrochage, salles claires (`clair`, `sequences`).
 - `components/scenes/` : scènes de l'accueil (voir `ARCHITECTURE.md`).
 - `assets/oeuvres/source/` : photos extraites des PDF, **non retouchées**
   (11 découpée de sa page aplatie ; 12 = photo telle quelle).
@@ -197,8 +200,8 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
         L'artiste, Sur mesure, Contact ; rubrique en cours en
         `aria-current` + filet (l'accueil passe à « Galerie » quand la
         galerie croise le milieu de l'écran, les pages d'œuvre = Galerie) ;
-        menu plein écran (dialog) sous 900 px ; couleurs inversées sur
-        Sur mesure. Pied de page `Pied.tsx`, fondu d'entrée `app/template.tsx` ;
+        menu plein écran (dialog) sous 900 px (1024 px depuis la phase 4,
+        six rubriques) ; couleurs inversées sur Sur mesure. Pied de page `Pied.tsx`, fondu d'entrée `app/template.tsx` ;
       - L'artiste (`app/artiste/`, `content/artiste.ts`) : biographie et
         portrait **vides** (sections masquées) en attendant un texte
         validé ; matières dérivées des fiches (`matieres`, testé) ;
@@ -234,7 +237,20 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             ligne ; vérifié en ligne (3D au bureau et sur mobile, aucune
             erreur). **Validé** par l'utilisateur le même jour ; police
             changée pour Instrument Serif + Instrument Sans, publiée.
-      - [ ] phase 4 — développement complet (`ROADMAP.md`).
+      - [x] phase 4 — développée le 12 décembre 2026 (« vasy continue »),
+            **en attente du retour de l'utilisateur** ; pas publiée :
+            - scène 04 `/architecture/` : visualisation d'ambiance (pièce
+              dessinée, perspective calculée en CSS par `clip-path`, œuvre
+              à l'échelle près d'une porte de 2,04 m, mur au choix),
+              libellée « non contractuelle » partout ;
+            - Sur mesure : entrée par public vers le formulaire, diptyques
+              à deux toiles, lien vers la visualisation ;
+            - galerie : séquence de salles claires (tondos), navigation en
+              clair au-dessus ; page d'œuvre : lumière qui entre du côté
+              où l'on avance ;
+            - non faits (expliqués dans `ROADMAP.md`) : salle « diptyque »
+              à deux toiles séparées, comparaison de détails.
+      - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
 
@@ -251,6 +267,8 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - Noms de classes CSS globaux : `.entree` (template), `.matiere` (page
   L'artiste) existaient déjà ; les scènes utilisent `.scenes-accueil`,
   `.scene-matiere`. Chercher un nom dans globals.css avant de le créer.
+- Les deux scènes Three.js sont l'ouverture et la visionneuse ; la
+  visualisation d'ambiance n'en a pas besoin (voir ARCHITECTURE.md).
 - Captures de la scène 3D en headless : lancer Chromium avec
   `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.
 - Mesures de performance : `python3 -m http.server` ne compresse pas
@@ -276,6 +294,14 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   Le bouton fermé est `aria-disabled` : `click({ force: true })`.
 - `worker/` est exclu du tsconfig du site (types Workers séparés,
   `worker/tsconfig.json`) ; `npm run typecheck` vérifie les deux.
+- **Pas de CSS 3D pour des plans tournés à 90°** (`preserve-3d`) :
+  Chromium rognait ou omettait des faces de la pièce selon leur position
+  et leur sens de rotation. La visualisation calcule la perspective et
+  découpe les faces par `clip-path` (voir BUGS_AND_FIXES n° 18).
+- Navigation : six rubriques, menu plein écran sous 1024 px. Toute
+  rubrique ajoutée : vérifier qu'elles tiennent sur une ligne à 1024 px.
+- `.lien` est fait pour une ligne : sur deux lignes, son filet barre le
+  texte. Garder ces liens courts.
 
 ## Commandes
 
