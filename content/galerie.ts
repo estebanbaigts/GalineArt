@@ -10,18 +10,22 @@
  *
  * Les diptyques (deux toiles vendues ensemble) sont une seule œuvre : une
  * seule photographie composée des deux toiles, accrochée seule.
+ *
+ * `clair` : salle au mur clair, comme une pièce où entre le jour. Les salles
+ * claires qui se suivent forment une seule séquence ; on y entre et on en
+ * sort par un fondu de lumière.
  */
 export type Mise = 'centre' | 'gauche' | 'droite' | 'duo';
 
-export type Salle = { mise: Mise; oeuvres: [string] | [string, string] };
+export type Salle = { mise: Mise; oeuvres: [string] | [string, string]; clair?: true };
 
 export const accrochage: Salle[] = [
   { mise: 'centre', oeuvres: ['eclat'] },
   { mise: 'gauche', oeuvres: ['feu-d-interieur'] },
   { mise: 'droite', oeuvres: ['horizon-d-or'] },
-  { mise: 'centre', oeuvres: ['tondo-bas-relief-dore'] },
-  { mise: 'duo', oeuvres: ['tondo-noir-en-bas-relief', 'tondo-dore-aux-arcs-stries'] },
-  { mise: 'gauche', oeuvres: ['tondo-dore-strie'] },
+  { mise: 'centre', oeuvres: ['tondo-bas-relief-dore'], clair: true },
+  { mise: 'duo', oeuvres: ['tondo-noir-en-bas-relief', 'tondo-dore-aux-arcs-stries'], clair: true },
+  { mise: 'gauche', oeuvres: ['tondo-dore-strie'], clair: true },
   { mise: 'centre', oeuvres: ['nuit-sombre'] },
   { mise: 'droite', oeuvres: ['nuit-d-hiver'] },
   { mise: 'gauche', oeuvres: ['l-origine-du-cercle'] },
@@ -31,3 +35,15 @@ export const accrochage: Salle[] = [
   { mise: 'centre', oeuvres: ['eclat-nocturne'] },
   { mise: 'gauche', oeuvres: ['visage-dans-l-invisible'] },
 ];
+
+/** Salles regroupées en séquences de même fond (claires ou sombres), dans l'ordre. */
+export function sequences(salles: Salle[] = accrochage) {
+  const out: { clair: boolean; salles: Salle[] }[] = [];
+  for (const salle of salles) {
+    const clair = Boolean(salle.clair);
+    const derniere = out[out.length - 1];
+    if (derniere && derniere.clair === clair) derniere.salles.push(salle);
+    else out.push({ clair, salles: [salle] });
+  }
+  return out;
+}

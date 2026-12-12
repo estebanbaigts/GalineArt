@@ -1,7 +1,8 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { Eclairage } from '@/components/galerie/Eclairage';
 import { Photo } from '@/components/oeuvre/Photo';
-import { accrochage, type Mise } from '@/content/galerie';
+import { sequences, type Mise } from '@/content/galerie';
 import { dimensions, oeuvreParSlug, oeuvres, type Oeuvre } from '@/content/oeuvres';
 import { largeurCm, photo } from '@/lib/photos';
 
@@ -18,6 +19,8 @@ const numero = (o: Oeuvre) => String(o.numero).padStart(2, '0');
  *
  * Chaque salle s'éclaire à l'approche du visiteur (Eclairage). Sans
  * JavaScript ou avec « mouvement réduit », tout est éclairé d'emblée.
+ * Quelques salles ont un mur clair (content/galerie.ts) : on y passe par un
+ * fondu, comme d'une pièce sombre à une pièce où entre le jour.
  */
 export function Galerie() {
   return (
@@ -33,14 +36,21 @@ export function Galerie() {
       </header>
 
       <Eclairage>
-        {accrochage.map((salle) => {
-          const liste = salle.oeuvres.map((slug) => oeuvreParSlug(slug)!);
-          return (
+        {sequences().map((sequence) => {
+          const salles = sequence.salles.map((salle) => (
             <div key={salle.oeuvres.join('+')} className={`salle salle--${salle.mise}`} data-salle>
-              {liste.map((o) => (
+              {salle.oeuvres.map((slug) => oeuvreParSlug(slug)!).map((o) => (
                 <Accroche key={o.slug} oeuvre={o} mise={salle.mise} />
               ))}
             </div>
+          ));
+          // Une séquence claire : le jour entre, puis se retire (fondus du bloc Galerie de globals.css).
+          return sequence.clair ? (
+            <div key={sequence.salles[0]!.oeuvres[0]} className="galerie-clair" data-fond="clair">
+              {salles}
+            </div>
+          ) : (
+            <Fragment key={sequence.salles[0]!.oeuvres[0]}>{salles}</Fragment>
           );
         })}
       </Eclairage>

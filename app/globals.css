@@ -628,6 +628,71 @@
   background: radial-gradient(closest-side, rgb(236 231 222 / 0.045), transparent);
 }
 
+/*
+  Séquence claire : le jour entre dans la galerie. Le mur passe du noir à la
+  craie à l'entrée et revient au noir à la sortie (24 svh de fondu) ; le
+  voile qui attend la lumière prend la couleur du mur. Contrastes : ceux de
+  la page « Sur mesure » (encre 14,7:1, schiste 5,5:1 sur craie).
+*/
+.galerie-clair {
+  position: relative;
+  isolation: isolate;
+  margin-top: 12svh;
+  padding-bottom: 26svh;
+  color: var(--color-encre);
+}
+
+.galerie-clair::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgb(231 226 217 / 0),
+    var(--color-craie) 24svh,
+    var(--color-craie) calc(100% - 24svh),
+    rgb(231 226 217 / 0)
+  );
+}
+
+.galerie-clair [data-eclairage="voile"] {
+  background-color: var(--color-craie);
+}
+
+.galerie-clair .accroche-halo {
+  display: none;
+}
+
+.galerie-clair .accroche-cartel :is(.rubrique, .text-pierre) {
+  color: var(--color-schiste);
+}
+
+.galerie-clair .accroche-cartel [class*="text-ivoire"] {
+  color: rgb(26 23 20 / 0.85);
+}
+
+.galerie-clair .accroche-cartel a:hover {
+  color: var(--color-schiste);
+}
+
+.galerie-clair .lien {
+  color: var(--color-encre);
+}
+
+.galerie-clair .lien::after {
+  background: var(--color-encre);
+}
+
+.galerie-clair :focus-visible {
+  outline-color: var(--color-encre);
+}
+
+.galerie-clair ::selection {
+  background: rgb(26 23 20 / 0.15);
+  color: var(--color-encre);
+}
+
 @media (min-aspect-ratio: 5/4) and (min-width: 640px) {
   .galerie {
     --cm: min(0.587svh, 0.4vw);
@@ -1720,6 +1785,21 @@ textarea.formulaire-champ {
   html.js:not(.intro-off) .ouverture [data-intro="texte"] {
     opacity: 0;
   }
+}
+
+/*
+  Passage d'une œuvre à sa voisine : le voile (opacité 1) s'efface derrière
+  un bord doux de 45 % qui traverse l'œuvre depuis le côté où l'on avance.
+  --balayage est animé par Apparition.tsx.
+*/
+[data-voile][data-sens="suivante"] {
+  -webkit-mask-image: linear-gradient(to left, transparent var(--balayage), #000 calc(var(--balayage) + 45%));
+  mask-image: linear-gradient(to left, transparent var(--balayage), #000 calc(var(--balayage) + 45%));
+}
+
+[data-voile][data-sens="precedente"] {
+  -webkit-mask-image: linear-gradient(to right, transparent var(--balayage), #000 calc(var(--balayage) + 45%));
+  mask-image: linear-gradient(to right, transparent var(--balayage), #000 calc(var(--balayage) + 45%));
 }
 
 /*

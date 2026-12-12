@@ -16,6 +16,43 @@ const rubriques: Rubrique[] = [
   { href: '/contact/', label: 'Contact', cle: 'contact' },
 ];
 
+/**
+ * Sur l'accueil, vrai quand la navigation passe au-dessus d'une séquence
+ * claire de la galerie ([data-fond="clair"]), au milieu de son fondu.
+ */
+function useSousClair(chemin: string) {
+  const [clair, setClair] = useState(false);
+
+  useEffect(() => {
+    if (chemin !== '/') return;
+    const zones = [...document.querySelectorAll<HTMLElement>('[data-fond="clair"]')];
+    if (!zones.length) return;
+    let raf = 0;
+    const mesurer = () => {
+      raf = 0;
+      const ligne = 32; // milieu de la barre de navigation
+      const fondu = window.innerHeight * 0.12; // moitié du fondu de 24 svh
+      setClair(zones.some((z) => {
+        const r = z.getBoundingClientRect();
+        return r.top + fondu < ligne && r.bottom - fondu > ligne;
+      }));
+    };
+    const demander = () => {
+      if (!raf) raf = requestAnimationFrame(mesurer);
+    };
+    mesurer();
+    window.addEventListener('scroll', demander, { passive: true });
+    window.addEventListener('resize', demander);
+    return () => {
+      window.removeEventListener('scroll', demander);
+      window.removeEventListener('resize', demander);
+      cancelAnimationFrame(raf);
+    };
+  }, [chemin]);
+
+  return chemin === '/' && clair;
+}
+
 /** Rubrique de la page affichée ; sur l'accueil, « galerie » dès que la galerie occupe l'écran. */
 function useRubrique(): Cle {
   const chemin = (usePathname() ?? '/').replace(/\/$/, '') || '/';
@@ -46,12 +83,13 @@ function useRubrique(): Cle {
  * Navigation discrète : le nom à gauche, les six rubriques à droite, la
  * rubrique en cours soulignée d'un filet. Sous 1024 px, un bouton « Menu »
  * ouvre les rubriques en plein écran (dialog natif : focus piégé, Échap).
- * Sur les pages au fond clair (« Architecture », « Sur mesure »), les
- * couleurs s'inversent.
+ * Sur les pages au fond clair (« Architecture », « Sur mesure ») et au-dessus
+ * des salles claires de la galerie, les couleurs s'inversent.
  */
 export function Nav() {
   const actuelle = useRubrique();
-  const clair = actuelle === 'sur-mesure' || actuelle === 'architecture';
+  const sousClair = useSousClair((usePathname() ?? '/').replace(/\/$/, '') || '/');
+  const clair = actuelle === 'sur-mesure' || actuelle === 'architecture' || sousClair;
   const menu = useRef<HTMLDialogElement>(null);
   const [ouvert, setOuvert] = useState(false);
 
