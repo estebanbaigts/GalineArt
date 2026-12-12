@@ -185,8 +185,8 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             publiée le 8 décembre 2026 ; vérifiée en ligne (10 salles,
             12 images, exploration WebGL, aucune requête en échec).
 - [x] Phase 4 — rubriques restantes (« ok top avance sur le reste »),
-      sur la branche `refonte/experience-immersive`, **pas encore dans
-      `main`** (fusion = publication : demander l'accord) :
+      sur la branche `refonte/experience-immersive`, publiée depuis dans
+      `main` (a69961e) :
       - navigation (`components/site/Nav.tsx`) : Accueil, Galerie,
         L'artiste, Sur mesure, Contact ; rubrique en cours en
         `aria-current` + filet (l'accueil passe à « Galerie » quand la
@@ -223,6 +223,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             validation** : ne pas développer la phase 4 avant le retour de
             l'utilisateur (`ROADMAP.md`). Point à trancher avec lui : LCP
             mobile 3,4–3,6 s (le nom paraît avec la lumière).
+            **Publié** le 12 décembre 2026 (avance rapide de `main` jusqu'à
+            1f04238), à la demande de l'utilisateur, pour le juger en
+            ligne ; vérifié en ligne (3D au bureau et sur mobile, aucune
+            erreur). La validation reste à recevoir.
 
 ## Pièges connus
 
