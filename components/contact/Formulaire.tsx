@@ -311,7 +311,7 @@ export function Formulaire() {
           {envoi ? 'Envoi en cours…' : ENDPOINT ? 'Envoyer' : EMAIL ? 'Préparer l’e-mail' : 'Envoyer'}
         </button>
         <p className="text-sm text-pierre md:max-w-[38ch] md:text-right">
-          Vos réponses servent uniquement à vous répondre : elles sont transmises par e-mail, sans être conservées
+          Vos réponses servent uniquement à vous répondre : elles sont transmises par e-mail, sans être conservées
           sur le site.
         </p>
       </div>

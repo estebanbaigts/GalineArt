@@ -78,7 +78,7 @@ export function Matiere() {
                   </Link>
                 </p>
                 <p className="mt-2 max-w-[34ch] text-xs leading-relaxed text-pierre">
-                  {d.source === 'materiaux' ? d.o.materiaux : `Palette : ${d.o.palette}`}
+                  {d.source === 'materiaux' ? d.o.materiaux : `Palette : ${d.o.palette}`}
                 </p>
                 <figure className="matiere-plan" aria-hidden="true">
                   <Photo oeuvre={d.o} decorative secondaire sizes="96px" imgClassName="h-auto w-full" />

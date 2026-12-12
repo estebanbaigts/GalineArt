@@ -267,7 +267,7 @@ export const oeuvres: Oeuvre[] = [
     description: '',
     mention: 'Œuvres uniques – vendues en diptyque.',
     prix: 2350,
-    alt: 'Diptyque de deux toiles carrées noires : à gauche un relief qui rayonne depuis le centre, à droite des arcs striés en relief.',
+    alt: 'Diptyque de deux toiles carrées noires : à gauche un relief qui rayonne depuis le centre, à droite des arcs striés en relief.',
     photo: { source: ['13-resonance-1.png', '13-resonance-2.png'], fond: 'aucun', traitement: 'aucun', rogner: 1 },
   },
   {
@@ -282,7 +282,7 @@ export const oeuvres: Oeuvre[] = [
     description: '',
     mention: 'Œuvres uniques – vendues en diptyque.',
     prix: 2500,
-    alt: 'Diptyque de deux toiles verticales : à gauche le noir cède à l’or par une bordure irrégulière, à droite une surface entièrement dorée, plus claire en son centre.',
+    alt: 'Diptyque de deux toiles verticales : à gauche le noir cède à l’or par une bordure irrégulière, à droite une surface entièrement dorée, plus claire en son centre.',
     photo: { source: ['14-boule-de-feu-1.png', '14-boule-de-feu-2.png'], fond: 'aucun', traitement: 'aucun', rogner: 1 },
   },
   {
@@ -297,7 +297,7 @@ export const oeuvres: Oeuvre[] = [
     description: '',
     mention: 'Œuvres uniques – vendues en diptyque.',
     prix: 2600,
-    alt: 'Diptyque de deux toiles verticales : à gauche une matière grise et noire éclaircie de blanc et de bleu vers le bas, à droite un fond noir d’où monte un bleu intense.',
+    alt: 'Diptyque de deux toiles verticales : à gauche une matière grise et noire éclaircie de blanc et de bleu vers le bas, à droite un fond noir d’où monte un bleu intense.',
     photo: { source: ['15-eclat-nocturne-1.png', '15-eclat-nocturne-2.png'], fond: 'aucun', traitement: 'aucun', rogner: 1 },
   },
   {
@@ -312,7 +312,7 @@ export const oeuvres: Oeuvre[] = [
     materiaux: 'Matières naturelles, texture, feuille d’or',
     description: '',
     prix: 1250,
-    alt: 'Toile horizontale noire : un profil de visage tourné vers la droite, formé d’éclats de feuille d’or.',
+    alt: 'Toile horizontale noire : un profil de visage tourné vers la droite, formé d’éclats de feuille d’or.',
     photo: { source: '16-visage-dans-l-invisible.jpg', fond: 'blanc', traitement: 'recadrage' },
   },
 ];

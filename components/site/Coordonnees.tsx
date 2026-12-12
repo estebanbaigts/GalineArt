@@ -9,13 +9,13 @@ export function Coordonnees({ className = '' }: { className?: string }) {
     <ul className={`grid gap-1 ${className}`}>
       <li>
         <a href={site.telephone.lien} className="lien">
-          <span className="sr-only">Téléphone : </span>
+          <span className="sr-only">Téléphone : </span>
           {site.telephone.affiche}
         </a>
       </li>
       <li>
         <a href={site.instagram.lien} className="lien" rel="noopener" target="_blank">
-          <span className="sr-only">Instagram : </span>
+          <span className="sr-only">Instagram : </span>
           {site.instagram.compte}
           <span className="sr-only"> (nouvel onglet)</span>
         </a>

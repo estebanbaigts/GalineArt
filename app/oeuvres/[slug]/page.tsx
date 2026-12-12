@@ -138,7 +138,7 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
         <Voisine oeuvre={suivante} sens="next" />
       </nav>
       <p className="mt-10 hidden text-center text-xs text-pierre sm:block">
-        Flèches gauche et droite du clavier : œuvre précédente ou suivante.
+        Flèches gauche et droite du clavier : œuvre précédente ou suivante.
       </p>
     </article>
   );
