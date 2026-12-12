@@ -19,7 +19,7 @@
   --color-champagne: #cdb68a;
   --color-trait: rgb(236 231 222 / 0.14);
 
-  /* Fond clair et minéral de la page « Sur mesure ». */
+  /* Fond clair et minéral des pages « Architecture » et « Sur mesure ». */
   --color-craie: #e7e2d9;
   --color-encre: #1a1714;
   --color-schiste: #5e5a53;
@@ -156,7 +156,7 @@
 
 /*
   Navigation. La rubrique en cours est soulignée d'un filet champagne.
-  data-clair : page au fond clair (« Sur mesure »), couleurs inversées.
+  data-clair : page au fond clair (« Architecture », « Sur mesure »), couleurs inversées.
 */
 .nav {
   --nav-fond: var(--color-nuit);
@@ -1096,6 +1096,389 @@
 
   .formats {
     --k: min(2.4px, calc((100vw - 12rem) / 620));
+  }
+}
+
+/*
+  Page « L'art dans l'architecture » (scène 04) : visualisation d'ambiance.
+  Une pièce dessinée en perspective CSS ; 1 cm = --k. Le mur du fond est le
+  plan de l'écran (z = 0) : l'œuvre y est seulement mise à l'échelle, jamais
+  déformée. Les murs latéraux, le sol et le plafond partent vers le regard.
+  Mesures (cm) passées par Ambiance.tsx depuis content/ambiance.ts.
+  La lumière du jour vient de la fenêtre de gauche ; elle ne touche que la
+  pièce, jamais l'œuvre (aucun calque posé sur la photographie).
+*/
+.architecture {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 5.5rem 1.25rem 0;
+}
+
+.architecture-entete {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 1.75rem;
+}
+
+/*
+  La perspective est calculée ici, pas confiée au moteur 3D du navigateur :
+  avec des plans tournés à 90° (CSS 3D), Chromium omettait de dessiner un mur
+  latéral selon son sens de rotation (voir BUGS_AND_FIXES). Chaque face est
+  un calque de la taille du cadre, découpé (clip-path) en trapèze.
+
+  Projection d'un point de la pièce (x depuis l'angle gauche, y depuis le
+  sol, z depuis le mur du fond vers le regard), regard en (--cx, --cy) :
+    X = 50cqw + (x − cx) · k · s    Y = oeil-y + (cy − y) · k · s
+  avec s = recul / (recul − z) : 1 sur le mur du fond, --sn au bord proche.
+*/
+.ambiance {
+  --k: min(calc(60cqh / var(--ph)), calc(94cqw / var(--vue)));
+  --oeil-y: 41cqh;
+  /* Regard : centré sur le mur, déplacé au survol (--dx, --dy en cm). */
+  --cx: calc(var(--pl) / 2 + var(--dx, 0));
+  --cy: calc(var(--oeil) + var(--dy, 0));
+  --sn: calc(var(--recul) / (var(--recul) - var(--pp)));
+  /* Arêtes : g/d = murs gauche/droit, h/b = plafond/sol ; 1 = mur du fond, n = bord proche. */
+  --g1: calc(50cqw - var(--cx) * var(--k));
+  --d1: calc(50cqw + (var(--pl) - var(--cx)) * var(--k));
+  --h1: calc(var(--oeil-y) - (var(--ph) - var(--cy)) * var(--k));
+  --b1: calc(var(--oeil-y) + var(--cy) * var(--k));
+  --gn: calc(50cqw - var(--cx) * var(--k) * var(--sn));
+  --dn: calc(50cqw + (var(--pl) - var(--cx)) * var(--k) * var(--sn));
+  --hn: calc(var(--oeil-y) - (var(--ph) - var(--cy)) * var(--k) * var(--sn));
+  --bn: calc(var(--oeil-y) + var(--cy) * var(--k) * var(--sn));
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  /* Visible seulement entre deux faces (antialiasing) : une arête d'angle. */
+  background: color-mix(in srgb, var(--mur) 82%, #000);
+  margin-inline: -1.25rem;
+}
+
+.ambiance > div {
+  position: absolute;
+  background-color: var(--mur);
+  transition: background-color 0.6s var(--ease-lent);
+}
+
+.ambiance-plafond,
+.ambiance-sol,
+.ambiance-gauche,
+.ambiance-droite,
+.ambiance-fenetre,
+.ambiance-vitre {
+  inset: 0;
+}
+
+.ambiance > .ambiance-plafond {
+  clip-path: polygon(var(--g1) var(--h1), var(--d1) var(--h1), var(--dn) var(--hn), var(--gn) var(--hn));
+  background-color: #efebe4;
+  background-image: linear-gradient(to top, rgb(0 0 0 / 0.09) var(--h1), transparent calc(var(--h1) - 18cqh));
+}
+
+/* Sol minéral neutre, indépendant du mur ; plus sombre au pied du mur, le jour entre par la gauche. */
+.ambiance > .ambiance-sol {
+  clip-path: polygon(var(--g1) var(--b1), var(--d1) var(--b1), var(--dn) var(--bn), var(--gn) var(--bn));
+  background-color: #cfc8bc;
+  background-image:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.12) var(--b1), transparent calc(var(--b1) + 16cqh)),
+    linear-gradient(to right, rgb(255 252 246 / 0.32), transparent 55%);
+}
+
+/* Le mur de la fenêtre, à contre-jour ; plinthe le long du sol. */
+.ambiance-gauche {
+  clip-path: polygon(var(--g1) var(--h1), var(--gn) var(--hn), var(--gn) var(--bn), var(--g1) var(--b1));
+  background-image: linear-gradient(to right, rgb(0 0 0 / 0.17), rgb(0 0 0 / 0.1) var(--g1));
+}
+
+/* Le mur qui fait face à la fenêtre : le plus éclairé. */
+.ambiance-droite {
+  clip-path: polygon(var(--d1) var(--h1), var(--dn) var(--hn), var(--dn) var(--bn), var(--d1) var(--b1));
+  background-image: linear-gradient(to right, rgb(0 0 0 / 0.03) var(--d1), rgb(255 251 243 / 0.1));
+}
+
+/* Fenêtre du mur de gauche : chambranle, vitre, meneau (profondeurs --f-de à --f-a). */
+.ambiance-fenetre,
+.ambiance-vitre {
+  --s1: calc(var(--recul) / (var(--recul) - var(--f-de) - var(--e)));
+  --s2: calc(var(--recul) / (var(--recul) - var(--f-a) + var(--e)));
+  --haut: calc(var(--f-haut) - var(--e));
+  --bas: calc(var(--f-bas) + var(--e));
+  clip-path: polygon(
+    calc(50cqw - var(--cx) * var(--k) * var(--s1)) calc(var(--oeil-y) + (var(--cy) - var(--haut)) * var(--k) * var(--s1)),
+    calc(50cqw - var(--cx) * var(--k) * var(--s2)) calc(var(--oeil-y) + (var(--cy) - var(--haut)) * var(--k) * var(--s2)),
+    calc(50cqw - var(--cx) * var(--k) * var(--s2)) calc(var(--oeil-y) + (var(--cy) - var(--bas)) * var(--k) * var(--s2)),
+    calc(50cqw - var(--cx) * var(--k) * var(--s1)) calc(var(--oeil-y) + (var(--cy) - var(--bas)) * var(--k) * var(--s1))
+  );
+}
+
+.ambiance > .ambiance-fenetre {
+  --e: 0;
+  background: #f1eee8;
+}
+
+.ambiance > .ambiance-vitre {
+  --e: 5;
+  /* Meneau au milieu de la profondeur : la projection d'une profondeur z est en 50cqw − cx·k·s(z). */
+  --sm: calc(var(--recul) / (var(--recul) - (var(--f-de) + var(--f-a)) / 2));
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50cqw - var(--cx) * var(--k) * var(--sm) - var(--k) * 4 * var(--sm)),
+      #f1eee8 0 calc(50cqw - var(--cx) * var(--k) * var(--sm) + var(--k) * 4 * var(--sm)),
+      transparent 0
+    ),
+    linear-gradient(to bottom, #fcfbf8, #eeece6);
+}
+
+/* Mur du fond (s = 1) : plus clair du côté de la fenêtre, ombre douce aux angles, plinthe. */
+.ambiance > .ambiance-fond {
+  left: var(--g1);
+  top: var(--h1);
+  width: calc(var(--k) * var(--pl));
+  height: calc(var(--k) * var(--ph));
+  background-image:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.07), transparent 14%, transparent calc(100% - var(--k) * var(--plinthe)), rgb(0 0 0 / 0.1) 0),
+    linear-gradient(to right, rgb(255 251 243 / 0.12), transparent 50%, rgb(0 0 0 / 0.07));
+}
+
+/* Porte de référence : panneau à peine plus sombre que le mur, chambranle plus clair. */
+.ambiance-porte {
+  position: absolute;
+  left: calc(var(--k) * var(--porte-x));
+  bottom: 0;
+  width: calc(var(--k) * var(--porte-l));
+  height: calc(var(--k) * var(--porte-h));
+  border: calc(var(--k) * 5) solid color-mix(in srgb, var(--mur) 90%, #fff);
+  border-bottom: 0;
+  background-color: color-mix(in srgb, var(--mur) 93%, #000);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  transition: background-color 0.6s var(--ease-lent), border-color 0.6s var(--ease-lent);
+}
+
+.ambiance-porte::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--k) * 7);
+  bottom: calc(var(--k) * 100);
+  width: calc(var(--k) * 12);
+  height: calc(var(--k) * 2.4);
+  border-radius: 999px;
+  background: rgb(40 36 32 / 0.55);
+}
+
+.ambiance[data-sombre] .ambiance-porte {
+  border-color: color-mix(in srgb, var(--mur) 78%, #fff);
+  background-color: color-mix(in srgb, var(--mur) 90%, #fff);
+}
+
+.ambiance[data-sombre] .ambiance-porte::after {
+  background: rgb(236 231 222 / 0.5);
+}
+
+/* L'œuvre : sa photographie, à l'échelle, centre à --ay du sol. Seule l'ombre portée est sur le mur. */
+.ambiance-oeuvre {
+  position: absolute;
+  display: block;
+  left: calc(var(--k) * (var(--ax) - var(--l) / 2));
+  top: calc(var(--k) * (var(--ph) - var(--ay) - var(--h) / 2));
+  width: calc(var(--k) * var(--l));
+  filter: drop-shadow(calc(var(--k) * 2) calc(var(--k) * 3) calc(var(--k) * 4) rgb(24 19 14 / 0.3));
+}
+
+.ambiance-mention {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.3rem 0.6rem;
+  background: rgb(236 232 225 / 0.9);
+  color: var(--color-encre);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.ambiance-legende {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 1rem;
+}
+
+.ambiance-reglages {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgb(26 23 20 / 0.16);
+}
+
+.ambiance-reglage {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.ambiance-select {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 0;
+  border-bottom: 1px solid rgb(26 23 20 / 0.4);
+  background: transparent;
+  color: inherit;
+  font-size: 1.45rem;
+  padding: 0 0.25rem;
+}
+
+.ambiance-fleche {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid rgb(26 23 20 / 0.25);
+  border-radius: 999px;
+  transition: border-color 0.3s var(--ease-lent);
+}
+
+.ambiance-fleche:hover {
+  border-color: var(--color-encre);
+}
+
+.ambiance-nom-couleur {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.ambiance-pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.ambiance-pastille {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ambiance-teinte {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(26 23 20 / 0.2);
+}
+
+.ambiance-pastille:has(:checked) {
+  box-shadow: 0 0 0 1px var(--color-encre);
+}
+
+.ambiance-pastille:has(:focus-visible) {
+  outline: 2px solid var(--color-encre);
+  outline-offset: 2px;
+}
+
+.ambiance-couleur {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: conic-gradient(#b06f57, #c9b27c, #99a291, #6f8fa6, #8a7aa0, #b06f57);
+  cursor: pointer;
+}
+
+.ambiance-couleur::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.ambiance-couleur::-webkit-color-swatch {
+  border: 0;
+  border-radius: 999px;
+  opacity: 0;
+}
+
+.ambiance-couleur::-moz-color-swatch {
+  border: 0;
+  border-radius: 999px;
+  opacity: 0;
+}
+
+.ambiance-couleur:focus-visible {
+  outline: none;
+}
+
+.architecture-fin {
+  padding: 16svh 0 18svh;
+}
+
+/* Sans JavaScript, la visualisation montre l'œuvre d'arrivée ; les réglages ne servent à rien. */
+html:not(.js) .ambiance-reglages {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .ambiance {
+    aspect-ratio: 4 / 3;
+    margin-inline: 0;
+  }
+
+  .ambiance-reglages {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .architecture {
+    padding: 6rem clamp(1.25rem, 3vw, 3rem) 0;
+  }
+
+  .architecture-entete {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 3rem;
+  }
+
+  .ambiance {
+    aspect-ratio: auto;
+    height: max(26rem, min(calc(100svh - 19rem), 56vw));
+  }
+
+  .ambiance {
+    --k: min(calc(72cqh / var(--ph)), calc(80cqw / var(--pl)));
+  }
+
+  .ambiance-legende {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambiance-oeuvre {
+    animation: ambiance-accroche 0.7s var(--ease-lent) both;
+  }
+}
+
+@keyframes ambiance-accroche {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambiance > div,
+  .ambiance-porte {
+    transition: none;
   }
 }
 

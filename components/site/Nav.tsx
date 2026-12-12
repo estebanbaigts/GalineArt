@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 type Rubrique = { href: string; label: string; cle: Cle };
-type Cle = 'accueil' | 'galerie' | 'artiste' | 'sur-mesure' | 'contact';
+type Cle = 'accueil' | 'galerie' | 'architecture' | 'artiste' | 'sur-mesure' | 'contact';
 
 const rubriques: Rubrique[] = [
   { href: '/', label: 'Accueil', cle: 'accueil' },
   { href: '/#galerie', label: 'Galerie', cle: 'galerie' },
+  { href: '/architecture/', label: 'Architecture', cle: 'architecture' },
   { href: '/artiste/', label: 'L’artiste', cle: 'artiste' },
   { href: '/sur-mesure/', label: 'Sur mesure', cle: 'sur-mesure' },
   { href: '/contact/', label: 'Contact', cle: 'contact' },
@@ -34,6 +35,7 @@ function useRubrique(): Cle {
 
   if (chemin === '/') return dansGalerie ? 'galerie' : 'accueil';
   if (chemin.startsWith('/oeuvres')) return 'galerie';
+  if (chemin.startsWith('/architecture')) return 'architecture';
   if (chemin.startsWith('/artiste')) return 'artiste';
   if (chemin.startsWith('/sur-mesure')) return 'sur-mesure';
   if (chemin.startsWith('/contact')) return 'contact';
@@ -41,14 +43,15 @@ function useRubrique(): Cle {
 }
 
 /**
- * Navigation discrète : le nom à gauche, les cinq rubriques à droite, la
- * rubrique en cours soulignée d'un filet. Sur téléphone, un bouton « Menu »
+ * Navigation discrète : le nom à gauche, les six rubriques à droite, la
+ * rubrique en cours soulignée d'un filet. Sous 1024 px, un bouton « Menu »
  * ouvre les rubriques en plein écran (dialog natif : focus piégé, Échap).
- * Sur la page « Sur mesure », au fond clair, les couleurs s'inversent.
+ * Sur les pages au fond clair (« Architecture », « Sur mesure »), les
+ * couleurs s'inversent.
  */
 export function Nav() {
   const actuelle = useRubrique();
-  const clair = actuelle === 'sur-mesure';
+  const clair = actuelle === 'sur-mesure' || actuelle === 'architecture';
   const menu = useRef<HTMLDialogElement>(null);
   const [ouvert, setOuvert] = useState(false);
 
@@ -81,7 +84,7 @@ export function Nav() {
           Galine Art Concept
         </Link>
 
-        <ul className="hidden items-center gap-7 min-[900px]:flex">
+        <ul className="hidden items-center gap-7 min-[1024px]:flex">
           {rubriques.map((r) => (
             <li key={r.cle}>
               <Link href={r.href} aria-current={courant(r)} className="nav-lien rubrique">
@@ -93,7 +96,7 @@ export function Nav() {
 
         <button
           type="button"
-          className="nav-lien rubrique min-h-11 min-[900px]:hidden"
+          className="nav-lien rubrique min-h-11 min-[1024px]:hidden"
           aria-haspopup="dialog"
           aria-expanded={ouvert}
           onClick={ouvrir}

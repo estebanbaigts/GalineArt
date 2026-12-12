@@ -21,6 +21,7 @@ export function Pied() {
           <ul className="flex flex-wrap gap-x-7 gap-y-2">
             {[
               ['/#galerie', 'Galerie'],
+              ['/architecture/', 'Architecture'],
               ['/artiste/', 'L’artiste'],
               ['/sur-mesure/', 'Sur mesure'],
               ['/contact/', 'Contact'],

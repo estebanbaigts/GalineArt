@@ -122,9 +122,12 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
             <br />
             {site.mentionCertificat}
           </p>
-          <p className="mt-6">
+          <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
             <Link href={`/contact/?objet=information&oeuvre=${o.slug}`} className="lien text-sm">
               Demander une information sur cette œuvre <span aria-hidden="true">→</span>
+            </Link>
+            <Link href={`/architecture/?oeuvre=${o.slug}`} className="lien text-sm">
+              Voir à l’échelle dans une pièce <span aria-hidden="true">→</span>
             </Link>
           </p>
         </div>
