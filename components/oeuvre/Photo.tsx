@@ -12,7 +12,7 @@ type Props = {
   priorite?: boolean;
   /** Texte alternatif vide quand le titre et la description sont juste à côté. */
   decorative?: boolean;
-  /** Image secondaire (vignette) : ne doit pas retarder l'image principale. */
+  /** Image secondaire (vignette, gros plan pas encore visible) : ne doit pas retarder l’image principale. */
   secondaire?: boolean;
 };
 
