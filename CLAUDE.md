@@ -35,10 +35,13 @@ nouvelle session : contexte, décisions validées, état d'avancement, suite.
 
 ## Git
 
-- Dépôt : `estebanbaigts/GalineArt`. Branche de travail :
-  `refonte/experience-immersive`, fusionnée dans `main` à la demande de
-  l'utilisateur pour la publication. Pousser sur `main` publie le site :
-  continuer à travailler sur la branche et ne fusionner qu'avec son accord.
+- Dépôt : `estebanbaigts/GalineArt`. Branches de travail successives :
+  `refonte/experience-immersive` (phases 1 à 4 du premier brief), puis
+  `claude/inspiring-clarke-ux6tvv` (brief « Refonte complète de
+  l'expérience digitale », partie de `a69961e`). Pousser sur `main` publie
+  le site : ne fusionner qu'avec l'accord de l'utilisateur.
+- La configuration globale de la machine peut porter une autre identité :
+  vérifier `git config user.name` **dans le dépôt** avant chaque commit.
 - Commits **au nom de l'utilisateur**, sans mention de Claude :
   `git config user.name "estebanbaigts"` et
   `git config user.email "91676362+estebanbaigts@users.noreply.github.com"`.
@@ -53,17 +56,27 @@ Fournies par l'artiste (PDF, hors dépôt) :
 
 1. *Galine_Fiches_de_presentation_10_visuels.pdf* : 10 fiches, titres
    descriptifs. Ses photos sont les meilleures disponibles (fichiers séparés).
-2. *12. Fiche définitive (PDF)* : **source de vérité retenue** pour les titres
-   et la liste (12 œuvres). Chaque page est une image aplatie ; titres avec
+2. *12. Fiche définitive (PDF)* : ancienne source de vérité (12 œuvres),
+   remplacée par la fiche 4. Chaque page est une image aplatie ; titres avec
    « d·or » mal encodé (→ « d’or »). Signée « Galine ».
 3. Certificat d'authenticité et de vente (modèle vierge pour *L'origine du
    cercle*) : l'utilisateur confirme qu'on peut mentionner qu'un certificat
    d'authenticité accompagne les œuvres.
+4. *Galine_16_fiches_nouveaux_tarifs.pdf* (décembre 2026) : **source de
+   vérité actuelle** : 16 œuvres, prix (« · » = €), Instagram
+   @galine_artconcept, téléphone, texte « sur mesure ». Pages aplaties ;
+   sous l'image, des calques de texte d'anciennes versions à **ignorer**.
+   Inventaire et décisions : `docs/audit-16-fiches.md`.
 
 ## Décisions validées par l'utilisateur
 
-- Titres et liste : **fiche définitive**, 12 œuvres (dont *Cercle
-  bas-relief* et *L'Éclipse*).
+- Titres et liste : **16 fiches** (décembre 2026). *Éclat d'or* → *Éclat*,
+  *Feu intérieur* → *Feu d'intérieur*, *L'Éclipse* → *Soleil noir* (même
+  photo, version noir et blanc de la fiche) ; nouvelles : *Résonance*,
+  *Boule de feu*, *Éclat nocturne* (diptyques), *Visage dans l'invisible*.
+  Les anciennes adresses redirigent (`anciensSlugs`).
+- Prix affichés dans la notice de chaque œuvre (`site.afficherPrix`),
+  jamais dans la galerie ; **à faire confirmer** (voir audit, § 7).
 - *L'Éclipse* : pas de meilleure photo pour l'instant (photo au téléphone,
   avec cadre). Photos haute résolution d'origine : l'artiste essaiera d'en
   obtenir ; le site doit les accepter sans refonte (déposer dans
@@ -108,8 +121,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 
 ## Fichiers clés
 
-- `content/oeuvres.ts` : les 12 œuvres (textes exacts de la fiche
-  définitive), format, traitement photo, voisines, dimensions.
+- `content/oeuvres.ts` : les 16 œuvres (textes exacts des 16 fiches),
+  format (rectangle, tondo, diptyque), prix, traitement photo, voisines.
+- `content/matiere.ts` : les gros plans de la scène « La matière ».
+- `components/scenes/` : scènes de l'accueil (voir `ARCHITECTURE.md`).
 - `assets/oeuvres/source/` : photos extraites des PDF, **non retouchées**
   (11 découpée de sa page aplatie ; 12 = photo telle quelle).
 - `scripts/prepare-oeuvres.ts` (`npm run oeuvres`) : détecte le bord de
@@ -196,6 +211,18 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
       Cloudflare, biographie, portrait.
 - [ ] Phase 5 — validation : fidélité, proportions, responsive,
       performances, accessibilité, interactions, formulaire.
+- [ ] **Brief « Refonte complète de l'expérience digitale »** (6 scènes,
+      méthode en 5 phases, 8 documents à la racine) :
+      - [x] phase 1 — audit : `docs/audit-16-fiches.md` ; données des 16
+            fiches intégrées (prix, diptyques, coordonnées) ;
+      - [x] phase 2 — conception : `ART_DIRECTION.md` (« La lumière
+            traverse », storyboard des 6 scènes), `ARCHITECTURE.md` ;
+      - [x] phase 3 — prototype : `components/scenes/` (ouverture 3D +
+            repli CSS, passage, scène « La matière ») ; vérifié et mesuré
+            (`PROJECT_REVIEW.md`, `DEVELOPMENT_LOG.md`) ; **en attente de
+            validation** : ne pas développer la phase 4 avant le retour de
+            l'utilisateur (`ROADMAP.md`). Point à trancher avec lui : LCP
+            mobile 3,4–3,6 s (le nom paraît avec la lumière).
 
 ## Pièges connus
 
@@ -209,6 +236,24 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   affirmation non vérifiée, la vraie raison est d'éviter un service tiers.
   Réécriture refusée (branche déjà poussée) ; laissé tel quel.
 - Règle react-hooks/refs : ne jamais lire `ref.current` pendant le rendu.
+- Noms de classes CSS globaux : `.entree` (template), `.matiere` (page
+  L'artiste) existaient déjà ; les scènes utilisent `.scenes-accueil`,
+  `.scene-matiere`. Chercher un nom dans globals.css avant de le créer.
+- Captures de la scène 3D en headless : lancer Chromium avec
+  `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.
+- Mesures de performance : `python3 -m http.server` ne compresse pas
+  (Three.js pèse alors 726 Ko au lieu de 183) ; servir `out/` avec gzip
+  pour des chiffres proches de GitHub Pages.
+- Scène de l'accueil superposée : tout ce qu'elle contient est « dans
+  l'écran », le chargement différé des images ne joue pas (d'où
+  `data-proche`), et une ancre vers la matière ne fait pas défiler.
+- Ne pas masquer un contenu avec `visibility: hidden` pour l'animer : il
+  sort du clavier et des lecteurs d'écran. Effacer (opacité, `clip-path`).
+  Pour lever un style en ligne qui contredit une règle CSS, écrire la
+  valeur (`'none'`), pas `''`.
+- Texture Three.js d'une image déjà dans la page : pas de `TextureLoader`
+  (requête CORS = second téléchargement) ; `new Image()` sans
+  `crossOrigin` puis `new THREE.Texture(image)`.
 - Tests Playwright : Next ajoute son propre `role="alert"` (annonce des
   changements de page) ; cibler `.formulaire-alerte`. Les pastilles
   d'objet sont des radios invisibles : `getByRole('radio').check()`.

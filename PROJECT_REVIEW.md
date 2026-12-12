@@ -1,0 +1,123 @@
+# Revue du projet
+
+État au 12 décembre 2026, brief « Refonte complète de l'expérience
+digitale ». Cette revue dit ce qui est fait, ce qui ne l'est pas, ce qui a
+été mesuré et ce qui reste fragile. Elle ne remplace pas la validation de
+l'utilisateur et de l'artiste.
+
+## Où en est-on
+
+| Phase du brief | État |
+|---|---|
+| 1. Audit | fait : `docs/audit-16-fiches.md` (16 fiches, 22 images comparées aux sources) |
+| 2. Conception | fait : `ART_DIRECTION.md`, `ARCHITECTURE.md` |
+| 3. Prototype | fait, **en attente de validation** |
+| 4. Développement complet | **non commencé**, volontairement (méthode du brief) |
+| 5. Validation | non commencée ; les contrôles ci-dessous portent sur le prototype |
+
+Les données des 16 fiches (titres, prix, diptyques, coordonnées) sont
+intégrées dans tout le site existant, pas seulement dans le prototype.
+
+## Les six scènes
+
+| Scène | État | Commentaire |
+|---|---|---|
+| 01 L'entrée | prototype | lumière qui traverse une salle 3D, GALINE gravé sur le mur, caméra qui pivote, révélation de *L'origine du cercle* ; repli CSS et rendu statique |
+| 02 La matière | prototype | quatre gros plans réels (× 2 au plus), lumière au pointeur, plan de situation, révélation circulaire |
+| 03 Les œuvres | existante, mise à jour | 16 œuvres à l'échelle, diptyques ; pages d'œuvre avec prix et mentions des fiches |
+| 04 L'art dans l'architecture | **absente** | aucune photo d'intérieur fournie ; proposition de visualisation d'ambiance dans `ROADMAP.md` |
+| 05 L'artiste | existante | matières tirées des fiches ; biographie et portrait absents (non fournis) |
+| 06 Le sur-mesure | existante, mise à jour | texte exact des fiches, téléphone, Instagram ; formulaire en mode « fermé » faute d'adresse |
+
+## Respect des contraintes
+
+- **Rien d'inventé** : chaque texte publié vient d'une fiche ou d'une
+  décision de l'utilisateur. Les quatre nouvelles œuvres sans description
+  n'en ont pas sur le site. Les noms des gros plans de la matière sont
+  vérifiés contre les champs des fiches par un test
+  (`content/matiere.test.ts`).
+- **Photographies** : aucune retouche, aucun étirement, aucune image
+  générée, aucun relief simulé. Dans la lumière, les pixels sont rendus
+  tels quels (3D : facteur 1 sans conversion de couleur ; CSS : voile
+  transparent au centre). Les écarts de proportion des photos sont
+  mesurés et signalés, pas corrigés.
+- **Échelle** : gros plans plafonnés à 2 pixels d'écran par pixel de
+  photo ; diptyques (225 à 234 px par toile) plafonnés à 1,5 × dans la
+  galerie.
+- **Git** : identité du propriétaire en configuration locale, aucune
+  réécriture d'historique, aucun force push, aucune fusion dans `main`.
+
+## Résultats mesurés
+
+Conditions : export statique servi en local avec compression gzip (comme
+GitHub Pages), Chromium sans interface, **WebGL en rendu logiciel**
+(SwiftShader, pas de carte graphique). Bureau : 1440 × 900, sans bridage.
+Mobile : 390 × 844, processeur ralenti × 4, ~1 Mo/s, 150 ms de latence
+(mêmes conditions que `docs/audit-phase-2.md`). Plusieurs passages : les
+valeurs données sont les extrêmes observés.
+
+| Accueil | Bureau | Mobile bridé |
+|---|---|---|
+| Premier affichage (FCP) | 0,10 à 0,11 s | 0,76 à 0,79 s |
+| Plus grand élément (LCP) | 1,4 à 2,0 s | 3,4 à 3,6 s |
+| Élément retenu | le nom GALINE | le nom GALINE |
+| Décalages de mise en page (CLS) | 0 | 0 |
+| Rendu de l'ouverture | 3D | 3D (Three.js prêt vers 2,1 s) |
+| Chargé au premier affichage | ≈ 0,9 Mo | ≈ 0,75 Mo |
+
+- Three.js : 183 Ko compressés, chargé à la demande. Les trois gros plans
+  suivants (≈ 1,2 Mo) arrivent après l'intro, en priorité basse.
+- **LCP en recul** par rapport à « La cimaise » validée (0,65 s sur mobile
+  bridé, où la photo s'affichait tout de suite) : l'ouverture commence
+  désormais dans le noir et le nom n'apparaît qu'avec la lumière (0,9 s
+  après le départ de l'intro, qui attend le JavaScript). Sur mobile bridé,
+  3,4 à 3,6 s dépasse le seuil « bon » de Google (2,5 s). C'est la
+  contrepartie de la mise en scène ; leviers possibles si l'utilisateur le
+  souhaite : faire paraître le nom plus tôt, ou lancer l'intro sans
+  attendre la 3D.
+- Images par seconde pendant le défilement : 12 à 13 en rendu logiciel. Ce
+  chiffre ne dit rien d'un appareil réel (aucune carte graphique) ; il
+  montre seulement que la boucle ne se bloque pas.
+- Accessibilité (axe-core) : aucune violation sur l'accueil, *Résonance*,
+  Contact et Sur mesure, au bureau comme sur mobile.
+- Console : aucune erreur, aucune requête en échec sur ces pages.
+- Clavier, accueil : 14 arrêts de tabulation avant la galerie (navigation,
+  cartel, invitation, quatre détails de la matière, sortie), dans l'ordre,
+  tous amenés à l'écran, contour de focus visible.
+- Mise en page de l'ouverture : tient dans l'écran de 360 × 640 à
+  1920 × 1080 (sept tailles contrôlées, dont tablette et téléphone à
+  l'horizontale).
+- Rendus vérifiés en captures : 3D, sans WebGL (CSS), mouvement réduit et
+  sans JavaScript (statiques, quatre gros plans chargés et lisibles).
+- `npm test` : 20 tests (formulaire, Worker, matières, cadrages, scène
+  Matière fidèle aux fiches) ; lint et types sans erreur ; build de
+  25 pages.
+
+## Points faibles et risques
+
+1. **Résolution des photos.** C'est la limite qui pèse le plus sur
+   l'expérience : la scène « La matière » et l'exploration plein écran
+   promettent la surface des œuvres, et les photos actuelles (830 à
+   1150 px, 225 px par toile pour les diptyques) ne la donnent qu'à
+   moitié. Les originaux passeront sans changement de code.
+2. **Défilement de l'accueil.** La scène fixe demande environ 3,5 écrans
+   de défilement avant la galerie. C'est le prix de l'immersion ; si
+   l'utilisateur la trouve longue, on peut passer à trois détails ou
+   raccourcir chaque étape (deux constantes dans `Entree.tsx`).
+3. **Performance réelle inconnue.** Les mesures ont été faites dans
+   Chromium sans carte graphique (rendu logiciel) : elles disent que le
+   code ne bloque pas, pas comment la 3D se comporte sur un téléphone
+   d'entrée de gamme. À vérifier sur appareils réels avant publication.
+4. **Données à confirmer** : affichage des prix, version noir et blanc de
+   *Soleil noir*, toiles des diptyques (`docs/audit-16-fiches.md`, § 7).
+5. **Scène 04 absente** et **page L'artiste réduite** : elles dépendent
+   de contenus que seule l'artiste peut fournir.
+
+## Ce que l'utilisateur doit valider
+
+- L'ouverture 3D (lumière, lettres gravées, pivot de la caméra, durée).
+- Le passage vers la matière et la scène « La matière » (choix des quatre
+  détails, rythme, pénombre).
+- La décision d'afficher les prix (notice de chaque œuvre, jamais dans la
+  galerie).
+- La suite : phase 4 telle que décrite dans `ROADMAP.md`.

@@ -3,10 +3,11 @@
 Site de l'artiste Martine Galhaut, dite Galine : œuvres originales et
 créations texturées, créations sur mesure pour l'architecture intérieure.
 
-Une galerie numérique sombre et contemplative : chaque œuvre est présentée
-seule, comme dans une salle d'exposition privée, et peut être explorée en
-plein écran, avec un zoom sur la matière et une lumière qui révèle la
-surface.
+Une galerie numérique sombre et contemplative : une lumière traverse une
+salle obscure et révèle une œuvre, s'approche jusqu'à la matière, puis
+éclaire les salles une à une. Chaque œuvre peut être explorée en plein
+écran. Direction artistique : `ART_DIRECTION.md` ; architecture :
+`ARCHITECTURE.md`.
 
 ## Commandes
 
@@ -16,7 +17,7 @@ npm run dev        # développement sur http://localhost:3000
 npm run build      # export statique dans out/
 npm run lint
 npm run typecheck  # site + Worker du formulaire
-npm test           # schéma du formulaire, Worker, matières de l'artiste
+npm test           # formulaire, Worker, matières, cadrages, scène Matière
 npm run oeuvres    # régénère les images des œuvres (plusieurs minutes)
 ```
 
@@ -33,7 +34,8 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
 
 ## Pages
 
-- **Accueil** (`/`) : l'ouverture, puis la galerie (`/#galerie`).
+- **Accueil** (`/`) : l'entrée dans la galerie (scène 3D, repli CSS), la
+  matière (quatre gros plans), puis la galerie (`/#galerie`).
 - **Œuvres** (`/oeuvres/<slug>/`) : une page par œuvre, exploration plein
   écran, lien vers le formulaire avec l'œuvre déjà choisie.
 - **L'artiste** (`/artiste/`) : nom, signature, matières tirées des fiches
@@ -48,9 +50,11 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
 
 ## Formulaire de contact
 
-Aucune adresse ni numéro n'est écrit dans le code : tout passe par deux
-variables de dépôt (*Settings › Secrets and variables › Actions ›
-Variables*), lues par le workflow de publication.
+Le téléphone et le compte Instagram viennent des fiches de l'artiste
+(`content/site.ts`) et sont affichés sur la page Contact et en pied de page.
+L'adresse e-mail et l'envoi en ligne passent par deux variables de dépôt
+(*Settings › Secrets and variables › Actions › Variables*), lues par le
+workflow de publication.
 
 | Variable | Effet |
 | --- | --- |
@@ -77,23 +81,32 @@ Mise en service, une fois l'adresse de l'artiste confirmée :
 
 ## Contenu
 
-- **Œuvres** : `content/oeuvres.ts`, textes repris de la fiche définitive
-  fournie par l'artiste. Aucun prix ni disponibilité : sur demande.
+- **Œuvres** : `content/oeuvres.ts`, 16 œuvres, textes et prix repris des
+  fiches « nouveaux tarifs » de l'artiste (décembre 2026). Prix affichés
+  dans la notice de chaque œuvre (`site.afficherPrix`) ; disponibilité sur
+  demande. Les anciennes adresses des œuvres renommées redirigent.
 - **Photographies** : originaux dans `assets/oeuvres/source/`, à remplacer
   par des fichiers de meilleure résolution dès qu'ils seront disponibles
   (même nom de fichier), puis `npm run oeuvres`. Le script recadre ou
   détoure l'œuvre sans jamais retoucher couleurs, contraste ou netteté.
-- **Audit** des ressources : `docs/audit-ressources.md`.
+- **Matière** : `content/matiere.ts`, les quatre gros plans de l'accueil
+  (le nom affiché est vérifié contre la fiche par un test).
+- **Audits** : `docs/audit-ressources.md`, `docs/audit-phase-2.md`,
+  `docs/audit-16-fiches.md`.
+- Suivi : `DEVELOPMENT_LOG.md`, `BUGS_AND_FIXES.md`,
+  `KNOWN_LIMITATIONS.md`, `PROJECT_REVIEW.md`, `ROADMAP.md`.
 
 ## Stack
 
 Next.js 16 (export statique), React 19, TypeScript, Tailwind CSS 4, GSAP,
-Three.js (chargé seulement pour l'exploration plein écran), sharp.
+Three.js (chargé à la demande : ouverture et exploration plein écran),
+sharp. Pas de React Three Fiber ni de Lenis : voir `ARCHITECTURE.md`.
 Polices Cormorant Garamond et Inter auto-hébergées (licence OFL).
 
 ## Accessibilité
 
 Navigation au clavier (flèches entre les œuvres ; + − 0, flèches et L dans
-l'exploration), `prefers-reduced-motion` respecté (aucune animation, lumière
-éteinte au départ), rendu sans WebGL, textes alternatifs décrivant chaque
-œuvre.
+l'exploration), `prefers-reduced-motion` respecté (aucune animation : la
+cimaise puis les gros plans à la suite), rendu sans WebGL, textes
+alternatifs décrivant chaque œuvre ; un lien de la scène qui reçoit le focus
+est amené à l'écran.
