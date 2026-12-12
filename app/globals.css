@@ -1050,6 +1050,40 @@
   margin-top: 4rem;
 }
 
+/* Un diptyque : deux toiles côte à côte, séparées d'un intervalle dessiné. */
+.format-toiles {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--intervalle) * var(--k));
+}
+
+.mesure-publics {
+  display: grid;
+  margin-top: 1rem;
+  border-top: 1px solid rgb(26 23 20 / 0.16);
+}
+
+.mesure-public {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgb(26 23 20 / 0.16);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  transition: padding 0.4s var(--ease-lent);
+}
+
+.mesure-public:hover {
+  padding-left: 0.5rem;
+}
+
+.mesure-public:focus-visible {
+  outline-offset: 4px;
+}
+
 .format-trace {
   display: block;
   width: calc(var(--l) * var(--k));

@@ -14,7 +14,16 @@ export const metadata: Metadata = {
 /** Une œuvre sur le mur clair : à quoi ressemble l'or dans un intérieur lumineux. */
 const OEUVRE = 'tondo-dore-aux-arcs-stries';
 
-const publics = ['Architectes d’intérieur', 'Décorateurs', 'Professionnels de l’aménagement', 'Particuliers'];
+/** Publics nommés par le brief ; chacun mène au formulaire, avec l'objet qui lui correspond. */
+const publics: [string, 'sur-mesure' | 'architecture'][] = [
+  ['Particuliers', 'sur-mesure'],
+  ['Architectes d’intérieur', 'architecture'],
+  ['Décorateurs', 'architecture'],
+  ['Professionnels de l’aménagement', 'architecture'],
+];
+
+/** Intervalle dessiné entre les deux toiles d'un diptyque (dessin seulement : les fiches ne le donnent pas). */
+const INTERVALLE_DIPTYQUE = 6;
 
 function forme(f: Format) {
   if (f.type === 'tondo') return 'Tondo (cercle)';
@@ -64,13 +73,26 @@ export default function PageSurMesure() {
             <p className="mt-10 max-w-[44ch] text-[17px] leading-relaxed">
               {site.mentionSurMesure} {site.texteSurMesure}
             </p>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2" aria-label="Pour qui">
-              {publics.map((p) => (
-                <li key={p} className="rubrique">
-                  {p}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-6">
+              <Link href="/architecture/" className="lien text-sm">
+                Une œuvre sur un mur de votre couleur <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+            <nav aria-labelledby="publics-titre" className="mt-12">
+              <h2 id="publics-titre" className="rubrique">
+                Votre projet
+              </h2>
+              <ul className="mesure-publics">
+                {publics.map(([p, objet]) => (
+                  <li key={p}>
+                    <Link href={`/contact/?objet=${objet}`} className="mesure-public">
+                      <span>{p}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
           <figure className="mesure-figure">
             <Photo oeuvre={o} priorite sizes="(min-width: 900px) 34vw, 80vw" imgClassName="h-auto w-full" />
@@ -96,14 +118,26 @@ export default function PageSurMesure() {
             {formats().map((f) => {
               const l = f.format.type === 'tondo' ? f.format.diametre : f.format.largeur;
               const h = f.format.type === 'tondo' ? f.format.diametre : f.format.hauteur;
+              const toiles = f.format.type === 'diptyque' ? 2 : 1;
               return (
                 <li key={f.libelle} className="format">
                   <span
                     aria-hidden="true"
-                    className={`format-trace ${f.format.type === 'tondo' ? 'rounded-full' : ''}`}
-                    style={{ '--l': l, '--h': h } as React.CSSProperties}
-                  />
-                  <span className="mt-4 block text-sm">{f.libelle}</span>
+                    className="format-toiles"
+                    style={{ '--intervalle': INTERVALLE_DIPTYQUE } as React.CSSProperties}
+                  >
+                    {Array.from({ length: toiles }, (_, i) => (
+                      <span
+                        key={i}
+                        className={`format-trace ${f.format.type === 'tondo' ? 'rounded-full' : ''}`}
+                        style={{ '--l': l, '--h': h } as React.CSSProperties}
+                      />
+                    ))}
+                  </span>
+                  <span className="mt-4 block text-sm">
+                    {toiles > 1 && 'Diptyque, '}
+                    {f.libelle}
+                  </span>
                   <span className="block text-xs text-[var(--mineral-doux)]">
                     {f.nombre} {f.nombre > 1 ? 'œuvres' : 'œuvre'}
                   </span>
