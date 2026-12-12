@@ -348,9 +348,13 @@ export function grandCote(f: Format) {
   return Math.max(f.hauteur, f.largeur);
 }
 
-/** Prix tel qu'il s'écrit en français : « 1 250 € » (espaces insécables). */
+/**
+ * Prix tel qu'il s'écrit en français : « 1 250 € », espaces insécables.
+ * Espace insécable ordinaire et non fine (U+202F, celle d'Intl) : les polices
+ * du site n'ont pas l'espace fine, qui s'affichait sans largeur (« 1250 € »).
+ */
 export function prix(o: Pick<Oeuvre, 'prix'>) {
-  return `${new Intl.NumberFormat('fr-FR').format(o.prix).replace(/\s/g, ' ')} €`;
+  return `${new Intl.NumberFormat('fr-FR').format(o.prix).replace(/\s/g, '\u00a0')}\u00a0€`;
 }
 
 /** Œuvre d'après une adresse d'une version précédente du site. */
