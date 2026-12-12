@@ -91,3 +91,27 @@ Ce journal couvre le brief « Refonte complète de l'expérience digitale ».
 - Rendus sans WebGL, mouvement réduit et sans JavaScript revérifiés : les
   quatre gros plans sont chargés et lisibles dans les deux derniers cas.
 
+## 12 décembre 2026 — mise en ligne, validation, police
+
+- Le prototype est publié à la demande de l'utilisateur (avance rapide de
+  `main`), vérifié en ligne, puis **validé**, avec une demande : changer
+  de police.
+- Page de comparaison privée : l'ouverture, une scène de la matière et une
+  notice avec trois propositions (Instrument, Syne, Archivo) et l'actuelle.
+  **Instrument Serif + Instrument Sans** retenues.
+- Mise en place : fichiers woff2 (sous-ensemble latin, 73 Ko contre
+  125 Ko), `app/layout.tsx`, jetons `--font-serif` / `--font-sans`.
+  GALINE : approche 0,16 em → 0,12 em (cimaise, animation, lettres
+  gravées de la 3D) ; Instrument Serif étant étroite, le nom grandit dans
+  sa marge (`--marge / 6,4` → `/ 5,3`) sans en sortir (vérifié de 1024 à
+  1920 px).
+- Problème trouvé en vérifiant : les prix s'affichaient « 1250 € ». L'espace
+  fine insécable (U+202F) produite par `Intl.NumberFormat` n'existe ni dans
+  Instrument Sans ni dans l'ancienne Inter : elle était déjà rendue sans
+  largeur. `prix()` emploie désormais l'espace insécable ordinaire ; test
+  ajouté (`content/oeuvres.test.ts`). Inventaire des caractères du site
+  contre les polices : il ne manque plus que les flèches, rendues par la
+  police de repli comme avant.
+- Vérifié : lint, types, 22 tests, build ; captures de toutes les rubriques
+  (1440 et 390 px), aucune erreur, aucun débordement ; axe sans violation.
+

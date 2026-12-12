@@ -24,8 +24,8 @@
   --color-encre: #1a1714;
   --color-schiste: #5e5a53;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-lent: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -278,8 +278,9 @@
     translate: 0 -6%;
   }
 
+  /* Instrument Serif est étroite : le nom peut grandir sans sortir de sa marge. */
   .cimaise-nom h1 {
-    font-size: clamp(2.2rem, calc(var(--marge) / 6.4), 7rem);
+    font-size: clamp(2.2rem, calc(var(--marge) / 5.3), 7rem);
   }
 
   .cimaise-signature {

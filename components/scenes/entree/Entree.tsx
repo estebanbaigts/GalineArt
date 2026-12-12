@@ -123,7 +123,7 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
     // Intro : la chorégraphie du texte, commune aux deux rendus.
     const introTexte = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
     introTexte
-      .fromTo(q('[data-intro="nom"]'), { opacity: 0, letterSpacing: '0.3em' }, { opacity: 1, letterSpacing: '0.16em', duration: 1.6 }, 0.9)
+      .fromTo(q('[data-intro="nom"]'), { opacity: 0, letterSpacing: '0.3em' }, { opacity: 1, letterSpacing: '0.12em', duration: 1.6 }, 0.9)
       .fromTo(qa('[data-intro="texte"]'), { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18 }, 2.2);
 
     let intro: gsap.core.Tween | gsap.core.Timeline | null = null;

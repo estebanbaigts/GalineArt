@@ -45,7 +45,7 @@ export function Ouverture({ oeuvre }: { oeuvre: Oeuvre }) {
           <h1
             id="titre-galine"
             data-intro="nom"
-            className="-ml-[0.05em] font-serif leading-[0.9] font-light tracking-[0.16em] whitespace-nowrap"
+            className="-ml-[0.05em] font-serif leading-[0.9] font-light tracking-[0.12em] whitespace-nowrap"
           >
             GALINE
           </h1>

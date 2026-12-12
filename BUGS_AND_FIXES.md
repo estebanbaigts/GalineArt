@@ -22,4 +22,5 @@ connus »).
 | 14 | Clavier et lecteurs d'écran : détails 2 à 4 de la matière inaccessibles | `visibility: hidden` sur les détails pas encore révélés | détails effacés (fenêtre fermée par `clip-path`, texte transparent, `pointer-events: none`) mais présents ; le focus amène le détail à l'écran |
 | 15 | Après la correction 14, un détail révélé montrait le précédent à travers sa fenêtre | `clipPath = ''` retirait le style en ligne et rendait la main à la règle CSS qui ferme la fenêtre | `clipPath = 'none'` |
 | 16 | « Approcher la matière » ne faisait rien | ancre vers une section superposée à l'ouverture : déjà « à l'écran » | le lien fait défiler jusqu'au premier détail |
+| 17 | Prix affichés « 1250 € » au lieu de « 1 250 € » | `Intl.NumberFormat('fr-FR')` sépare les milliers par l'espace fine U+202F, absente des polices du site (Inter puis Instrument Sans) : rendue sans largeur | espace insécable ordinaire dans `prix()`, test dans `content/oeuvres.test.ts` |
 

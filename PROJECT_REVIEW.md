@@ -11,8 +11,8 @@ l'utilisateur et de l'artiste.
 |---|---|
 | 1. Audit | fait : `docs/audit-16-fiches.md` (16 fiches, 22 images comparées aux sources) |
 | 2. Conception | fait : `ART_DIRECTION.md`, `ARCHITECTURE.md` |
-| 3. Prototype | fait, **en attente de validation** |
-| 4. Développement complet | **non commencé**, volontairement (méthode du brief) |
+| 3. Prototype | fait, **validé** le 12 décembre 2026 (police changée : Instrument) |
+| 4. Développement complet | prochaine étape (`ROADMAP.md`) |
 | 5. Validation | non commencée ; les contrôles ci-dessous portent sur le prototype |
 
 Les données des 16 fiches (titres, prix, diptyques, coordonnées) sont
@@ -113,11 +113,14 @@ valeurs données sont les extrêmes observés.
 5. **Scène 04 absente** et **page L'artiste réduite** : elles dépendent
    de contenus que seule l'artiste peut fournir.
 
-## Ce que l'utilisateur doit valider
+## Validation
 
-- L'ouverture 3D (lumière, lettres gravées, pivot de la caméra, durée).
-- Le passage vers la matière et la scène « La matière » (choix des quatre
-  détails, rythme, pénombre).
-- La décision d'afficher les prix (notice de chaque œuvre, jamais dans la
-  galerie).
-- La suite : phase 4 telle que décrite dans `ROADMAP.md`.
+- 12 décembre 2026 : prototype publié à la demande de l'utilisateur, puis
+  **validé** (ouverture, passage, scène « La matière »), avec une demande :
+  une autre police. Trois propositions (Instrument, Syne, Archivo) ;
+  **Instrument Serif et Instrument Sans** retenues et publiées.
+- Après le changement de police (un passage, mêmes conditions) : LCP
+  1,4 s au bureau, 3,0 s sur mobile bridé ; CLS 0 ; axe sans violation sur
+  les quatre pages ; aucune erreur console.
+- Reste à confirmer : l'affichage des prix (notice de chaque œuvre, jamais
+  dans la galerie), le téléphone, *Soleil noir*, les diptyques.

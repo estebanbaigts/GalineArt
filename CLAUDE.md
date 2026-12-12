@@ -89,6 +89,10 @@ Fournies par l'artiste (PDF, hors dépôt) :
   ajoutée sur les couleurs). Emprunts : échelle relative réelle des œuvres
   (piste B), ambiance claire/minérale pour « Sur mesure » ; gros plans
   réservés au zoom (piste C), plafonné à la résolution native.
+- Prototype « La lumière traverse » (ouverture 3D, passage, scène « La
+  matière ») **validé** le 12 décembre 2026, après mise en ligne. Police
+  changée à sa demande : **Instrument Serif + Instrument Sans** (choisie
+  parmi Instrument, Syne et Archivo, page de comparaison privée).
 - Hero (phase 1, remplacé par le prototype « La cimaise », à valider) :
   obscurité → fente de lumière verticale qui révèle la vraie photo de
   *L'origine du cercle* → GALINE → signature et sous-titre → transition vers
@@ -114,7 +118,9 @@ Fournies par l'artiste (PDF, hors dépôt) :
 Next 16 (App Router, `output: 'export'`), React 19, TypeScript strict,
 Tailwind 4 (jetons dans `app/globals.css`), GSAP, Three.js (chargé à la
 demande), sharp pour les images. Polices auto-hébergées (OFL) :
-Cormorant Garamond (titres, italique pour les œuvres) et Inter (textes).
+Instrument Serif (titres, italique pour les œuvres ; une seule graisse) et
+Instrument Sans (textes), choisies le 12 décembre 2026 à la place de
+Cormorant Garamond et Inter (`app/fonts/`, `app/layout.tsx`).
 Architecture inspirée du site du studio (dépôt `estebanbaigts/elixyre`,
 même auteur) : formulaire via Worker Cloudflare, schéma de validation
 partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
@@ -226,7 +232,9 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             **Publié** le 12 décembre 2026 (avance rapide de `main` jusqu'à
             1f04238), à la demande de l'utilisateur, pour le juger en
             ligne ; vérifié en ligne (3D au bureau et sur mobile, aucune
-            erreur). La validation reste à recevoir.
+            erreur). **Validé** par l'utilisateur le même jour ; police
+            changée pour Instrument Serif + Instrument Sans, publiée.
+      - [ ] phase 4 — développement complet (`ROADMAP.md`).
 
 ## Pièges connus
 
@@ -255,6 +263,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   sort du clavier et des lecteurs d'écran. Effacer (opacité, `clip-path`).
   Pour lever un style en ligne qui contredit une règle CSS, écrire la
   valeur (`'none'`), pas `''`.
+- Polices : vérifier qu'elles contiennent les caractères du site.
+  Instrument (comme Inter avant elle) n'a pas l'espace fine U+202F, qui
+  s'affiche alors sans largeur : `prix()` emploie l'espace insécable
+  ordinaire (testé). Les flèches ← → viennent de la police de repli.
 - Texture Three.js d'une image déjà dans la page : pas de `TextureLoader`
   (requête CORS = second téléchargement) ; `new Image()` sans
   `crossOrigin` puis `new THREE.Texture(image)`.

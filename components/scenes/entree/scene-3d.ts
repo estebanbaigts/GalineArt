@@ -180,7 +180,7 @@ async function texteGrave(THREE: typeof T, police: string) {
   canvas.height = 512;
   const ctx = canvas.getContext('2d')!;
   const taille = 330;
-  const font = `300 ${taille}px ${police}`;
+  const font = `400 ${taille}px ${police}`;
   try {
     await document.fonts.load(font, 'GALINE');
   } catch {
@@ -190,7 +190,7 @@ async function texteGrave(THREE: typeof T, police: string) {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#fff';
   const lettres = [...'GALINE'];
-  const approche = taille * 0.16;
+  const approche = taille * 0.12; // même approche que le nom de la cimaise
   const largeurs = lettres.map((l) => ctx.measureText(l).width);
   const total = largeurs.reduce((a, b) => a + b, 0) + approche * (lettres.length - 1);
   let x = (canvas.width - total) / 2;

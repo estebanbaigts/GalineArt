@@ -5,20 +5,23 @@ import { Pied } from '@/components/site/Pied';
 import { site } from '@/content/site';
 import './globals.css';
 
-const cormorant = localFont({
+// Instrument Serif (titres, italique pour les œuvres ; une seule graisse) et
+// Instrument Sans (textes, graisse variable 400 à 700) : licence OFL,
+// hébergées avec le site (app/fonts/OFL.txt).
+const titre = localFont({
   src: [
-    { path: './fonts/cormorant-garamond-latin-wght-normal.woff2', style: 'normal' },
-    { path: './fonts/cormorant-garamond-latin-wght-italic.woff2', style: 'italic' },
+    { path: './fonts/instrument-serif-latin-400-normal.woff2', style: 'normal' },
+    { path: './fonts/instrument-serif-latin-400-italic.woff2', style: 'italic' },
   ],
-  variable: '--font-cormorant',
-  weight: '300 700',
+  variable: '--font-instrument-serif',
+  weight: '400',
   display: 'swap',
 });
 
-const inter = localFont({
-  src: './fonts/inter-latin-wght-normal.woff2',
-  variable: '--font-inter',
-  weight: '100 900',
+const texte = localFont({
+  src: './fonts/instrument-sans-latin-wght-normal.woff2',
+  variable: '--font-instrument-sans',
+  weight: '400 700',
   display: 'swap',
 });
 
@@ -43,7 +46,7 @@ const boot = `(function(d){d.classList.add('js');setTimeout(function(){if(!windo
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${cormorant.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${titre.variable} ${texte.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>

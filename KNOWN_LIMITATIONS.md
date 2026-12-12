@@ -36,8 +36,9 @@
   connexion qui se déclare lente (2G, 3G) ou en économie de données, le
   rendu CSS est choisi d'emblée.
 - **Plus grand élément affiché (LCP)** : c'est le nom GALINE, qui n'apparaît
-  qu'avec la lumière ; 3,4 à 3,6 s sur mobile bridé, contre 0,65 s pour la
-  cimaise validée précédemment (voir `PROJECT_REVIEW.md`).
+  qu'avec la lumière ; 3,0 à 3,6 s sur mobile bridé selon les passages,
+  contre 0,65 s pour la cimaise validée précédemment (voir
+  `PROJECT_REVIEW.md`).
 - **Petits téléphones** : à 360 × 640, l'œuvre de l'ouverture ne fait
   qu'environ 190 px de haut, pour que le nom, la signature et le cartel
   tiennent dans l'écran (la scène est fixe).

@@ -101,7 +101,7 @@ Mise en service, une fois l'adresse de l'artiste confirmée :
 Next.js 16 (export statique), React 19, TypeScript, Tailwind CSS 4, GSAP,
 Three.js (chargé à la demande : ouverture et exploration plein écran),
 sharp. Pas de React Three Fiber ni de Lenis : voir `ARCHITECTURE.md`.
-Polices Cormorant Garamond et Inter auto-hébergées (licence OFL).
+Polices Instrument Serif et Instrument Sans auto-hébergées (licence OFL).
 
 ## Accessibilité
 

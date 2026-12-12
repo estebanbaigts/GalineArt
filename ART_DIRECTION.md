@@ -47,23 +47,27 @@ nocturne*. Aucun dégradé décoratif : les seuls dégradés sont des lumières
 
 ## Typographie
 
-- **Cormorant Garamond** (variable 300–700, romain et italique) : titres et
-  noms d'œuvres. Contraste élevé, empattements fins, dessin de graveur :
-  la même famille que les fiches de l'artiste (titres en romain italique),
-  et une capitale qui tient très grand sans devenir « luxe générique ».
-- **Inter** (variable) : informations, cartels, formulaires. Choisie pour sa
-  lisibilité à 11–14 px en capitales espacées (rubriques) ; elle doit se
+Choisie par l'utilisateur le 12 décembre 2026 parmi trois propositions
+(Instrument, Syne, Archivo), à la place de Cormorant Garamond et Inter.
+
+- **Instrument Serif** (une graisse, romain et italique) : titres et noms
+  d'œuvres. Une serif étroite et contemporaine, à l'italique vive : le nom
+  se dresse comme sur une affiche d'exposition, sans le « luxe générique »
+  des Garamond et des Didot.
+- **Instrument Sans** (variable 400–700) : informations, cartels,
+  formulaires, rubriques en capitales espacées ; même famille, elle doit se
   faire oublier.
-- **GALINE** : Cormorant 300, capitales, approche 0,16 em (au repos). C'est
+- **GALINE** : Instrument Serif, capitales, approche 0,12 em (au repos). C'est
   le seul élément typographique monumental : il est d'abord **gravé sur le
   mur**, très grand, visible seulement là où passe la lumière, puis se pose
   à la taille de la cimaise.
 - Titres d'œuvres en italique (comme sur les fiches) ; rubriques en petites
   capitales espacées 0,28 em.
 - Animations typographiques : apparition à la lumière (opacité), approche
-  qui se resserre (0,3 em → 0,16 em) ; jamais lettre par lettre.
+  qui se resserre (0,3 em → 0,12 em) ; jamais lettre par lettre.
 - Français : apostrophe ’, espaces insécables avant « : ; ? ! », prix
-  « 1 250 € » avec espace fine insécable.
+  « 1 250 € » avec espace insécable ordinaire : les polices du site n'ont
+  pas l'espace fine (U+202F), qui s'afficherait sans largeur.
 
 ## Composition
 

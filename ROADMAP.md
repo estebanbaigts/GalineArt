@@ -3,7 +3,10 @@
 Méthode imposée par le brief : la suite (phase 4) n'est développée
 qu'après validation du prototype de la phase 3.
 
-## Phase 3 — en attente de validation
+## Phase 3 — validée (12 décembre 2026)
+
+Validée par l'utilisateur après mise en ligne, avec une demande : changer
+de police (Instrument Serif et Instrument Sans retenues, appliquées).
 
 - [x] Ouverture 3D « La lumière traverse » (repli CSS, mouvement réduit).
 - [x] Révélation de *L'origine du cercle*.
@@ -11,7 +14,7 @@ qu'après validation du prototype de la phase 3.
       de situation, révélation par la lumière.
 - [x] Passage continu ouverture → matière → galerie.
 
-## Phase 4 — après validation
+## Phase 4 — prochaine étape
 
 1. **Galerie** (scène 03) : salles claires pour certaines œuvres dorées,
    salle « diptyque » mettant face à face les deux toiles, comparaison de
