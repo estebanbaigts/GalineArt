@@ -59,7 +59,7 @@ avaient remplacé Cormorant Garamond et Inter.
   contraste : déliés très fins, pleins appuyés, comme le noir et l'or des
   œuvres. La taille optique s'ajuste seule (`font-optical-sizing`) : déliés
   plus fins en grand, plus solides en petit.
-- **Jost** (variable 100–900, romain seulement) : informations, cartels,
+- **Jost** (variable 100–900 ; seul le romain est embarqué) : informations, cartels,
   formulaires, rubriques en capitales espacées. Une linéale géométrique,
   sobre, qui se fait oublier.
 - **GALINE** : Bodoni Moda, capitales, approche 0,12 em. C'est le seul

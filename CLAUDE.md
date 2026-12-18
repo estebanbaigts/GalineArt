@@ -131,7 +131,7 @@ Next 16 (App Router, `output: 'export'`), React 19, TypeScript strict,
 Tailwind 4 (jetons dans `app/globals.css`), GSAP, Three.js (chargé à la
 demande), sharp pour les images. Polices auto-hébergées (OFL) :
 Bodoni Moda (titres, italique pour les œuvres ; variable graisse 400–900
-et taille optique) et Jost (textes, variable, **sans italique**), depuis
+et taille optique) et Jost (textes, variable, **romain seul embarqué**), depuis
 le 18 décembre 2026 (paquets fontsource, sous-ensemble latin ;
 `app/fonts/`, `app/layout.tsx`). Avant : Instrument, et à l'origine
 Cormorant Garamond et Inter.
@@ -331,6 +331,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   rubrique ajoutée : vérifier qu'elles tiennent sur une ligne à 1024 px.
 - `.lien` est fait pour une ligne : sur deux lignes, son filet barre le
   texte. Garder ces liens courts.
+- Le commit « Remplace Instrument par Bodoni Moda et Jost » (8f52e72)
+  affirme que Jost n'a pas d'italique : faux, elle en a une ; seul le
+  romain est embarqué. Commit déjà poussé : laissé tel quel, corrigé dans
+  les documents.
 - Texte dessiné dans un canvas pour se superposer à du texte HTML : pas
   de `textBaseline = 'middle'` (décalé de la boîte CSS) ; ligne de base
   alphabétique placée avec `fontBoundingBoxAscent/Descent`, et remesurer

@@ -108,8 +108,11 @@
   la création de la scène) ; si elle n'arrive pas, la police de repli est
   utilisée pour la texture et le relais vers le titre HTML se verrait.
 - **Polices** : Bodoni Moda et Jost n'ont ni l'espace fine U+202F ni les
-  flèches ← → ↓ (police de repli). Jost n'a pas d'italique : l'italique
-  n'est employée qu'avec Bodoni Moda (vérifié dans le code).
+  flèches ← → ↓ (police de repli). Seul le romain de Jost est embarqué
+  (son italique existe mais n'est pas chargée) : l'italique n'est
+  employée qu'avec Bodoni Moda (vérifié dans le code). Si un texte en
+  Jost devait passer en italique, ajouter le fichier italique, sans quoi
+  le navigateur la fabriquerait en penchant le romain.
 - Tests automatiques : logique pure (cadrages, données, formulaire). Les
   rendus 3D et CSS sont vérifiés par captures, pas par des tests
   automatisés.
