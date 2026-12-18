@@ -125,23 +125,45 @@ export function Entree() {
     const finirIntro = () => intro?.progress(1);
     for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) ecouter(e, finirIntro, { once: true, passive: true });
 
-    // Rendu CSS : la lumière balaie le nom de gauche à droite (masque
-    // --balayage, bloc Ouverture de globals.css) pendant que les lettres se
-    // resserrent ; puis la signature.
+    // Rendu CSS : la même chorégraphie que la 3D (intro.ts), mesurée en em
+    // du titre ; la tache et le nom suivent les variables --tache-* (bloc
+    // Ouverture de globals.css). Le faisceau ne paraît qu'une fois la tache
+    // posée sur le nom : il est dessiné vers le nom.
+    const centre = q('.ouverture-centre');
+    const mur = q('[data-intro="mur"]');
+    const lumiereCss = (t: number) => {
+      const taille = parseFloat(getComputedStyle(mot).fontSize) || 1;
+      const motEm = (mot.getBoundingClientRect().width - (parseFloat(getComputedStyle(mot).letterSpacing) || 0)) / taille;
+      const e = etatIntro(t, cadrage, { motCm: motEm, corpsCm: 1 });
+      const l = e.lumiere;
+      // Bord compris (voir --tache-rx dans globals.css).
+      centre.style.setProperty('--tache-x', `${l.x.toFixed(4)}em`);
+      centre.style.setProperty('--tache-y', `${l.y.toFixed(4)}em`);
+      centre.style.setProperty('--tache-rx', `${(l.rx + 2.6 * e.flou).toFixed(4)}em`);
+      centre.style.setProperty('--tache-ry', `${(l.ry + e.flou).toFixed(4)}em`);
+      // La lampe qui chauffe : du orangé (236 184 129) à sa lumière établie (236 221 198).
+      centre.style.setProperty('--lampe', `236 ${Math.round(221 - 37 * e.chaleur)} ${Math.round(198 - 69 * e.chaleur)}`);
+      centre.style.setProperty('--faisceau', String(doux(borne((t - 2.2) / 1))));
+      mur.style.opacity = String(e.intensite);
+      nom.style.opacity = String(e.intensite);
+    };
+    // Lumière au repos (fin de l'intro, ou perte du contexte WebGL) : les
+    // valeurs par défaut de la feuille de style, le nom en entier.
+    const lumiereRepos = () => {
+      for (const v of ['--tache-x', '--tache-y', '--tache-rx', '--tache-ry', '--lampe', '--faisceau']) centre.style.removeProperty(v);
+      mur.style.opacity = '1';
+      nom.style.setProperty('-webkit-mask-image', 'none');
+      nom.style.setProperty('mask-image', 'none');
+    };
     const demarrerCss = () => {
       mode = 'css';
       el.dataset.mode = 'css';
-      const approche = approcheEm(nom);
+      const horlogeCss = { t: 0 };
+      lumiereCss(0);
       intro = gsap
-        .timeline({ defaults: { ease: 'power2.out' } })
-        .fromTo(q('[data-intro="mur"]'), { opacity: 0 }, { opacity: 1, duration: 2, ease: 'power1.inOut' }, 0.2)
-        .fromTo(
-          nom,
-          { opacity: 0, letterSpacing: `${approche + 0.18}em`, '--balayage': '0%' },
-          { opacity: 1, letterSpacing: `${approche}em`, '--balayage': '135%', duration: 2.2, ease: 'power2.inOut' },
-          0.3,
-        )
-        .fromTo(textesIntro, { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18 }, 1.9);
+        .timeline({ onComplete: lumiereRepos })
+        .to(horlogeCss, { t: DUREE_INTRO, duration: DUREE_INTRO, ease: 'none', onUpdate: () => lumiereCss(horlogeCss.t) }, 0)
+        .fromTo(textesIntro, { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18, ease: 'power2.out' }, RELAIS + 0.25);
     };
 
     // Gros plans de la matière : à l'arrivée, seul le premier est demandé
@@ -187,6 +209,7 @@ export function Entree() {
             mode = 'css';
             el.dataset.mode = 'css';
             finirIntro();
+            lumiereRepos();
             gsap.set([nom, ...textesIntro], { opacity: 1 });
           }),
         )
@@ -269,12 +292,26 @@ export function Entree() {
     io.observe(el);
     nettoyages.push(() => io.disconnect());
 
-    // Boucle de rendu.
+    // Boucle de rendu. Si l'appareil n'arrive pas à suivre (moins de 40
+    // images par seconde en moyenne), la 3D baisse sa résolution par paliers.
     const debut = performance.now();
+    let echelle = 1;
+    let precedente = 0;
+    const cadence = { cumul: 0, images: 0 };
     const image = (maintenant: number) => {
       raf = requestAnimationFrame(image);
+      const ecart = maintenant - precedente;
+      precedente = maintenant;
       if (!visible || mode === 'attente') return;
       const temps = (maintenant - debut) / 1000;
+      if (mode === '3d' && ecart < 200 && temps > 1) {
+        cadence.cumul += ecart;
+        if (++cadence.images === 40) {
+          if (cadence.cumul / 40 > 25 && echelle > 0.45) echelle *= 0.8;
+          cadence.cumul = 0;
+          cadence.images = 0;
+        }
+      }
 
       position += (defilement - position) * 0.14;
       if (Math.abs(defilement - position) < 0.0005) position = defilement;
@@ -309,15 +346,15 @@ export function Entree() {
           parallaxe.x += (pointeur.nx - parallaxe.x) * 0.04;
           parallaxe.y += (pointeur.ny - parallaxe.y) * 0.04;
         }
-        const e = etatIntro(horloge.t, cadrage, scene3d.motCm);
+        const e = etatIntro(horloge.t, cadrage, scene3d, temps);
         const calme = 1 - passage;
         e.orbite.lacet += parallaxe.x * 0.026 * calme;
         e.orbite.tangage += parallaxe.y * 0.016 * calme;
         // La caméra s'avance vers le mur.
         e.orbite.recul *= 1 - 0.5 * doux(passage);
         e.faisceau *= calme;
-        e.halo *= 1 - passage * 0.6;
-        scene3d.dessiner(e, { ...vue, dpr: Math.min(window.devicePixelRatio || 1, 1.75) });
+        e.intensite *= 1 - passage * 0.6;
+        scene3d.dessiner(e, { ...vue, dpr: Math.max(0.6, Math.min(window.devicePixelRatio || 1, 1.75) * echelle) });
       } else if (mode === '3d') {
         canvas.style.visibility = 'hidden';
       }

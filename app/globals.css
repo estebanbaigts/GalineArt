@@ -223,10 +223,21 @@
 /*
   Ouverture : le nom seul, au centre de la salle (aucune œuvre au
   lancement). La signature et le sous-titre dessous, l'invitation en bas de
-  l'écran. --balayage : bord de la lumière qui découvre le nom en rendu CSS
-  (Entree.tsx l'anime de 0 % à 135 % ; au repos, tout le nom est visible).
+  l'écran.
 */
 .ouverture-centre {
+  /* La tache du projecteur, en em du titre, depuis le centre du nom. Au
+     repos, l'ovale final de la 3D (intro.ts, TACHE_FINALE), bord compris :
+     un dégradé radial adoucit son bord en proportion de sa taille, on
+     l'allonge donc de 2,6 flous sur le grand axe pour retrouver le bord de
+     la 3D (mesuré). L'ouverture CSS les anime (Entree.tsx). */
+  --tache-x: 0em;
+  --tache-y: 0.134em;
+  --tache-rx: 4.39em;
+  --tache-ry: 1.3em;
+  --lampe: 236 221 198;
+  --faisceau: 1;
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -235,8 +246,12 @@
   text-align: center;
 }
 
+/* Les textes passent devant la lumière (même ordre que dans le document). */
+.ouverture-centre > :not(.ouverture-mur) {
+  position: relative;
+}
+
 .ouverture-nom {
-  --balayage: 135%;
   margin: 0;
   /* L'approche s'ajoute aussi après la dernière lettre : on la compense à
      gauche pour que le mot soit centré à l'œil. */
@@ -271,14 +286,63 @@
   text-align: center;
 }
 
+/*
+  La lumière du projecteur sans WebGL (et sans animation) : un très grand
+  calque centré sur la case du nom (grid-area), à la taille du titre (em).
+  L'ovale reprend les couleurs mesurées sur la 3D (centre rgb(64 60 54) sur
+  le noir) ; le faisceau descend du haut à gauche (34°, comme la 3D) et
+  s'éteint avant le nom.
+*/
 .ouverture-mur {
-  background: radial-gradient(ellipse min(60vw, 46rem) min(42svh, 26rem) at 50% 46%, rgb(236 231 222 / 0.06), transparent);
+  position: absolute;
+  /* Lignes de fin explicites : en « auto », la case d'un élément positionné
+     s'étendrait jusqu'au bord du conteneur. */
+  grid-area: 1 / 1 / 2 / 2;
+  inset: -150vh -150vw;
+  font-size: clamp(2.8rem, 13.5vw, 9.2rem);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse var(--tache-rx) var(--tache-ry) at calc(50% + var(--tache-x)) calc(50% - var(--tache-y)),
+    rgb(var(--lampe) / 0.232) 0%,
+    rgb(var(--lampe) / 0.222) 45%,
+    rgb(var(--lampe) / 0.197) 60%,
+    rgb(var(--lampe) / 0.158) 70%,
+    rgb(var(--lampe) / 0.107) 78%,
+    rgb(var(--lampe) / 0.056) 86%,
+    rgb(var(--lampe) / 0.019) 93%,
+    rgb(var(--lampe) / 0) 100%
+  );
 }
 
-/* Rendu CSS animé : la lumière découvre le nom de gauche à droite. */
+.ouverture-mur::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--faisceau);
+  background: conic-gradient(
+    from 117.5deg at calc(50% - 14em) calc(50% - 9.5em),
+    rgb(236 231 222 / 0) 0deg,
+    rgb(236 231 222 / 0.055) 4deg,
+    rgb(236 231 222 / 0.07) 7.5deg,
+    rgb(236 231 222 / 0.05) 10deg,
+    rgb(236 231 222 / 0) 14.5deg
+  );
+  -webkit-mask-image: linear-gradient(124deg, #000 calc(50% - 4em), transparent calc(50% - 1em));
+  mask-image: linear-gradient(124deg, #000 calc(50% - 4em), transparent calc(50% - 1em));
+}
+
+/* Rendu CSS animé : seule la partie du nom sous la tache est visible. */
 .scenes-accueil[data-mode="css"] .ouverture-nom {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--balayage) - 35%), transparent var(--balayage));
-  mask-image: linear-gradient(to right, #000 calc(var(--balayage) - 35%), transparent var(--balayage));
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--tache-rx) var(--tache-ry) at calc(50% + var(--tache-x)) calc(50% - var(--tache-y)),
+    #000 62%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    ellipse var(--tache-rx) var(--tache-ry) at calc(50% + var(--tache-x)) calc(50% - var(--tache-y)),
+    #000 62%,
+    transparent 92%
+  );
 }
 
 /*

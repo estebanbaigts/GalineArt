@@ -13,10 +13,10 @@ import { site } from '@/content/site';
 export function Ouverture() {
   return (
     <div className="ouverture">
-      {/* Halo sur le mur (rendu CSS) : la lumière qui tombe derrière le nom. */}
-      <div data-intro="mur" aria-hidden="true" className="ouverture-mur pointer-events-none absolute inset-0" />
-
       <div className="ouverture-centre" data-texte>
+        {/* La lumière du projecteur (rendu CSS) : l'ovale sur le nom et le
+            faisceau, placés d'après le nom quelle que soit la mise en page. */}
+        <div data-intro="mur" aria-hidden="true" className="ouverture-mur" />
         <h1 id="titre-galine" data-intro="nom" className="ouverture-nom font-serif">
           {/* Le mot seul, mesuré par la scène 3D pour graver les mêmes lettres au même endroit. */}
           <span data-mot>GALINE</span>
