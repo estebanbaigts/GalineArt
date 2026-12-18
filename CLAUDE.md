@@ -109,6 +109,9 @@ Fournies par l'artiste (PDF, hors dépôt) :
   Newsreader et EB Garamond (« aucune des deux »). Plus de grand
   italique : titres et signature droits ; descriptions en Jost léger ;
   titres d'œuvres cités dans une phrase en italique de Jost.
+- **Inspiration des animations et des effets** (18 décembre 2026, donnée
+  par l'utilisateur) : la signature, « La matière prend forme. La lumière
+  lui donne vie. »
 - **Ouverture sans œuvre** (18 décembre 2026, « pas mettre de tableau au
   lancement ») : la lumière révèle GALINE gravé, lettre après lettre, puis
   le titre HTML, la signature et le sous-titre. Ne pas y remettre de
@@ -292,6 +295,16 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             C », réponse à « quelle police mettre en ligne ? ») : avance
             rapide de `main` jusqu'à 87b3a6b ; vérifiée en ligne, bureau
             et mobile, aucune erreur.
+      - [x] projecteur de l'ouverture (18 décembre 2026, « fais un vrai
+            effet de projecteur la c'est cheap ») : `scene-3d.ts` réécrit
+            en un shader plein écran (ovale projeté au bord net, brume dans
+            le faisceau, plâtre, lettres taillées en V, lampe qui chauffe),
+            repli CSS sur la même chorégraphie (`etatIntro` en em), état
+            final = rendu statique ; vérifié (`PROJECT_REVIEW.md`).
+            **Non publié** : en attente de l'avis de l'utilisateur.
+      - [ ] animations du site (même jour) : « on peut faire mieux,
+            surtout pour les toiles en noir sur un fond où l'on voit bien
+            les bords et les reliefs », d'après la signature (ci-dessus).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -311,6 +324,18 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   `.scene-matiere`. Chercher un nom dans globals.css avant de le créer.
 - Les deux scènes Three.js sont l'ouverture et la visionneuse ; la
   visualisation d'ambiance n'en a pas besoin (voir ARCHITECTURE.md).
+- Le projecteur de l'ouverture est **un seul shader plein écran**
+  (`scene-3d.ts`, rien d'autre dans la scène) : son coût suit le nombre
+  de pas de brume (14 à 22) ; ne pas l'augmenter sans mesurer. En rendu
+  logiciel (captures, LCP headless), une image prend 200 à 400 ms.
+- Le relief dessiné (grain du plâtre, lettres taillées) n'existe que dans
+  la salle d'ouverture, sans œuvre : jamais sur une photo.
+- Élément positionné dans une grille (`.ouverture-mur`) : `grid-area`
+  avec ses lignes de fin (`1 / 1 / 2 / 2`) ; en « auto », sa case s'étend
+  jusqu'au bord du conteneur.
+- La chorégraphie de l'ouverture (`intro.ts`) sert la 3D (cm) et le repli
+  CSS (em du titre) : y exprimer toute longueur en fonction de `motCm` ou
+  de `corpsCm`, jamais en cm écrits en dur.
 - Captures de la scène 3D en headless : lancer Chromium avec
   `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.
 - Mesures de performance : `python3 -m http.server` ne compresse pas

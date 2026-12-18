@@ -24,10 +24,21 @@ espacé en capitales**.
 
 La lumière **n'ajoute rien aux œuvres** : dans la zone éclairée, les pixels
 de la photographie sont rendus intacts (facteur 1) ; hors de la zone, ils
-sont assombris. Le seul éclairage additif touche le **mur** (≤ 5 %) et
-**l'air** (le volume du faisceau, ≤ 6 %), jamais une œuvre : dans la scène
-3D, l'œuvre est dessinée en dernier, par-dessus le faisceau. Aucun relief
-n'est simulé (pas de carte de normales, pas de carte de profondeur).
+sont assombris. Le seul éclairage additif touche le **mur**, le **sol** et
+**l'air** de la salle d'ouverture, où il n'y a aucune œuvre. Aucun relief
+n'est simulé sur une œuvre (pas de carte de normales, pas de carte de
+profondeur) ; le seul relief dessiné est celui de cette salle : le grain
+du plâtre et les lettres de GALINE taillées en V.
+
+Le projecteur de l'ouverture (18 décembre 2026, « fais un vrai effet de
+projecteur, là c'est cheap ») : une lampe en haut à gauche, devant le mur,
+dont on voit le faisceau dans une brume légère. Lumière chaude qui
+s'établit en une seconde (le filament chauffe), tache au bord net mais
+adouci, un peu plus lumineuse au centre, entourée d'un halo à peine
+visible. Au repos, la tache sur le nom a une luminance de 0,046 au
+centre (`rgb(64 60 54)`, sur le noir `#0c0b0a`) et de 0,059 au plus clair,
+du côté de la lampe : le nom reste à 7,8:1 au moins, et le sous-titre
+gris, hors de la lumière, à 5,5:1.
 
 ## Palette
 
@@ -35,7 +46,7 @@ n'est simulé (pas de carte de normales, pas de carte de profondeur).
 |---|---|---|
 | Nuit | `#0c0b0a` | fond, salles, faisceau éteint |
 | Ombre | `#16130f` | surfaces secondaires |
-| Ivoire | `#ece7de` | textes, lumière du mur (à 5 %) |
+| Ivoire | `#ece7de` | textes, titres |
 | Pierre | `#8b877f` | informations (5,4:1 sur nuit) |
 | Champagne | `#cdb68a` | filets et focus uniquement : **l'or vient des œuvres** |
 | Craie / encre / schiste | `#e7e2d9` / `#1a1714` / `#5e5a53` | espaces clairs (sur mesure, architecture) |
@@ -43,7 +54,7 @@ n'est simulé (pas de carte de normales, pas de carte de profondeur).
 Le bleu profond et les nuances froides ne sont pas une couleur de
 l'interface : ils arrivent avec *Nuit sombre*, *Nuit d'hiver*, *Éclat
 nocturne*. Aucun dégradé décoratif : les seuls dégradés sont des lumières
-(halo du mur, bord du faisceau).
+(tache du projecteur, faisceau dans la brume, voiles des salles).
 
 ## Typographie
 
@@ -77,7 +88,8 @@ Inter.
   L'artiste), comme le veut l'usage. Rubriques en petites capitales
   espacées 0,28 em.
 - Animations typographiques : apparition à la lumière (opacité) ; en
-  rendu CSS, l'approche se resserre de 0,18 em jusqu'à sa valeur ; jamais
+  rendu CSS, seule la partie du nom sous la tache de lumière est visible
+  (masque qui suit la tache) ; jamais
   lettre par lettre en HTML (en 3D, c'est la lumière qui passe d'une
   lettre à l'autre).
 - Français : apostrophe ’ (Tenor Sans, écartée, la dessinait droite),
@@ -110,26 +122,32 @@ l'utilisateur : « laisser l'animation de chargement du site avec le
 galine écrit ») : la lumière, le nom, la signature.
 
 1. **0 s** — noir. Rien que le mur, invisible.
-2. **0,15 → 2,3 s** — une tache de lumière entre par la gauche et parcourt
-   les lettres gravées : G, A, L, I, N, E apparaissent tour à tour ; on
-   voit le volume du faisceau dans l'air.
-3. **0,3 → 3 s** — la caméra, d'abord de biais (34°) et un peu basse,
+2. **0,08 → 0,5 s** — le projecteur s'allume, à gauche du nom : une petite
+   tache orangée qui blanchit en une seconde (le filament chauffe), et
+   son faisceau dans la brume, venu du haut à gauche.
+3. **0,15 → 2,3 s** — la tache parcourt les lettres taillées dans le
+   plâtre : G, A, L, I, N, E apparaissent tour à tour, la lumière rasante
+   montrant le creux de chaque trait.
+4. **0,3 → 3 s** — la caméra, d'abord de biais (34°) et un peu basse,
    pivote et recule jusqu'à faire face au mur.
-4. **2,1 → 3,1 s** — la tache revient au centre et s'élargit sur tout le
-   nom.
-5. **2,75 → 3,5 s** — le titre HTML (même police, même place, au pixel
+5. **2,1 → 3,1 s** — la tache revient au centre et s'ouvre en un ovale
+   large et doux sur tout le nom (le projecteur ouvert et un peu
+   défocalisé) ; la brume se fait plus légère.
+6. **2,75 → 3,5 s** — le titre HTML (même police, même place, au pixel
    près) remplace les lettres gravées ; la signature (en deux vers) et le
    sous-titre apparaissent dessous, « Approcher la matière » en bas.
-6. **Au repos** — le pointeur déplace légèrement la caméra : le mur et le
-   relief des lettres bougent l'un par rapport à l'autre.
-7. **Défilement (passage)** — le texte s'efface, la caméra s'avance, la
+7. **Au repos** — la brume dérive lentement dans le faisceau ; le pointeur
+   déplace légèrement la caméra.
+8. **Défilement (passage)** — le texte s'efface, la caméra s'avance, la
    salle s'éteint ; le premier détail de la matière (la feuille d'or
    d'*Horizon d'or*) s'ouvre à la lumière. **Le premier geste** (molette,
    touche, toucher) termine l'intro : on n'attend jamais.
 
-Repli : sans WebGL ou sur connexion lente, la lumière balaie le nom en
-CSS (masque en dégradé), puis la signature. Mouvement réduit et sans
-JavaScript : tout est posé d'emblée, pas de passage.
+Repli : sans WebGL ou sur connexion lente, la même chorégraphie en CSS
+(la même fonction, mesurée en em du titre) : la tache parcourt le nom,
+dont seule la partie éclairée est visible, puis s'ouvre en ovale ; le
+faisceau paraît quand elle se pose. Mouvement réduit et sans JavaScript :
+l'état final (ovale et faisceau) est posé d'emblée, pas de passage.
 
 ### Scène 02 — La matière (accueil, une étape par détail)
 

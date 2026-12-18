@@ -107,6 +107,21 @@
 - **Lettres gravées** : dessinées avec la police du site (attendue avant
   la création de la scène) ; si elle n'arrive pas, la police de repli est
   utilisée pour la texture et le relais vers le titre HTML se verrait.
+- **Projecteur** : la brume est calculée pas à pas dans le faisceau
+  (jusqu'à 22 pas par pixel) ; plus coûteux que l'ancien faisceau. Une
+  baisse automatique de résolution protège les appareils lents, sans
+  mesure sur un vrai téléphone bas de gamme. En rendu logiciel
+  (SwiftShader, mesures de ce dépôt), une image prend 200 à 400 ms, ce qui
+  retarde aussi la peinture du titre : LCP mesuré 3,5 s au bureau et
+  5,0 s sur mobile bridé, contre 3,0 et 4,7 s avec l'ancien faisceau.
+- **Repli CSS du projecteur** : un dégradé radial adoucit son bord en
+  proportion de sa taille ; l'ovale est allongé pour retrouver le bord
+  mesuré sur la 3D, sans l'égaler partout. La tache y est symétrique (la
+  3D est un peu plus claire du côté de la lampe), et le faisceau, fixe,
+  ne paraît qu'une fois la tache posée sur le nom.
+- **Anciens Safari** (sans filtre de canvas) : le flou des lettres est
+  calculé en JavaScript, ~150 ms de plus à la création de la scène (plus
+  sur un téléphone lent).
 - **Polices** : Marcellus et Jost n'ont ni l'espace fine U+202F ni les
   flèches ← → ↓ (police de repli). Marcellus n'a ni italique ni autre
   graisse que 400 : aucun texte en Marcellus n'est mis en italique

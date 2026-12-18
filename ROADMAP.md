@@ -60,7 +60,19 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
       visualisation d'ambiance.
 - [x] Ouverture sans œuvre : la lumière révèle GALINE, puis la signature.
 - [ ] À trancher : LCP de l'accueil (3,1 s au bureau, 4,8 s sur mobile
-      bridé) : raccourcir l'intro ou faire paraître le nom plus tôt ?
+      bridé ; 3,5 et 5,0 s en rendu logiciel avec le projecteur) :
+      raccourcir l'intro ou faire paraître le nom plus tôt ?
+
+## Retours du 18 décembre 2026 (suite)
+
+- [x] Ouverture : « un vrai effet de projecteur » (« là c'est cheap ») :
+      projecteur calculé pixel par pixel, faisceau dans la brume, lettres
+      taillées, repli CSS sur la même chorégraphie. Développé et vérifié,
+      **non publié** : en attente de l'avis de l'utilisateur.
+- [ ] Animations du site : « on peut faire mieux, surtout pour les toiles
+      en noir sur un fond où l'on voit bien les bords et les reliefs ».
+      Inspiration donnée par l'utilisateur : la signature, « La matière
+      prend forme. La lumière lui donne vie. »
 
 ## Phase 5 — validation
 

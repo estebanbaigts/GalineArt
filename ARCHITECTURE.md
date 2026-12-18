@@ -26,7 +26,7 @@ components/
     entree/
       Entree.tsx         orchestrateur client : scène fixe, intro, passage, défilement
       Ouverture.tsx      le nom, la signature, le sous-titre (DOM, repos et repli)
-      scene-3d.ts        salle Three.js : mur, sol, lettres gravées, faisceau (aucune œuvre)
+      scene-3d.ts        salle Three.js : un shader plein écran (projecteur, brume, plâtre, lettres taillées ; aucune œuvre)
       intro.ts           chorégraphie de l'ouverture (fonction pure du temps)
       cadrage.ts         caméra de face sur un cadrage mesuré dans la page (testée)
     matiere/
@@ -58,8 +58,13 @@ docs/                    audits
 1. **Montage** : si `prefers-reduced-motion`, rien n'est animé (rendu
    statique). Sinon `data-anime`, puis tentative 3D : WebGL présent, ni
    économie de données ni connexion déclarée lente, `three` et la police
-   du titre prêts en moins de 1,6 s. Sinon rendu CSS : la lumière balaie
-   le nom (`mask-image` en dégradé, `--balayage`).
+   du titre prêts en moins de 1,6 s. Sinon rendu CSS : la même
+   chorégraphie (`etatIntro`, mesurée en em du titre) pilote les variables
+   `--tache-*` de `.ouverture-centre` : un dégradé radial dans un très
+   grand calque centré sur la case du nom (`.ouverture-mur`, `grid-area`
+   aux lignes de fin explicites) et un masque sur le titre qui n'en laisse
+   voir que la partie éclairée ; à la fin, les valeurs par défaut de la
+   feuille de style (l'ovale final), qui sont aussi le rendu statique.
    Les lettres gravées sont dessinées dans une texture avec la police du
    titre, à la même ligne de base que le texte HTML (centre de la boîte de
    la police), et la caméra (`cameraDeFace`) vise le centre du `<span>`
@@ -73,7 +78,10 @@ docs/                    audits
    ouverture en fondu) pendant que la matière paraît et que son premier
    détail s'ouvre à la lumière. Plus d'œuvre à l'ouverture, donc plus de
    raccord de cadrage entre l'œuvre et le premier gros plan.
-4. **Matière** : `placer()` déplace la photo sous la fenêtre, pose la
+4. **Résolution** : si la moyenne de 40 images dépasse 25 ms (moins de
+   40 images par seconde), la 3D baisse sa densité de pixels de 20 %, par
+   paliers, jusqu'à 0,6.
+5. **Matière** : `placer()` déplace la photo sous la fenêtre, pose la
    lumière (dégradé radial qui n'assombrit que l'extérieur) et le cadre du
    plan de situation ; `reveler()` ouvre le détail suivant en cercle depuis
    la lumière. Un détail pas encore révélé est effacé, pas masqué : ses
@@ -134,10 +142,43 @@ docs/                    audits
   `Apparition.tsx` le lit une fois (moins de 5 s) et efface le voile par
   un bord doux (`mask-image`, `--balayage`) venu de ce côté.
 
+## Le projecteur (`scene-3d.ts`)
+
+Un seul maillage, un rectangle plein écran ; tout est calculé pixel par
+pixel dans son shader, comme le ferait la lumière :
+
+- **Rayon de la caméra** (matrice inverse projection × vue) jusqu'au mur
+  (plan z = 0) ou au sol (y = −155 cm).
+- **Le projecteur** (−640, 430, 520 cm) pose un ovale sur le mur : pour
+  un point, on suit le rayon de la lampe qui y passe jusqu'au plan du mur
+  et on mesure la distance signée de ce point au bord de l'ovale
+  (approximation d'Inigo Quilez), en cm ; bord adouci sur `flou` cm,
+  champ un peu plus faible vers le bord, halo de 2,8 % hors de la tache.
+  Éclairement : cosinus d'incidence × 1/d² × albédo.
+- **Plâtre** : relief très faible tiré d'un bruit 3D périodique (texture
+  64³ générée au chargement, poids d'interpolation précalculés par axe :
+  ~10 ms) ; effacé quand son grain deviendrait plus fin que les pixels.
+- **Lettres taillées en V** : la texture des lettres porte le trait net
+  (vert) et le trait flouté (rouge, filtre `blur()` du canvas, ou trois
+  flous en boîte s'il manque) ; le creux vaut 0 au bord du trait et
+  3,2 cm en son cœur, la normale vient de sa pente. Même police, même
+  approche, même ligne de base que le titre HTML.
+- **Brume** : diffusion simple de la lumière vers la caméra, intégrée
+  seulement sur la portion du rayon qui traverse le faisceau (inéquation
+  du second degré contre l'ovale qui contient la tache), 14 à 22 pas au
+  départ tramé, phase de Henyey-Greenstein (g = 0,3), densité tirée du
+  même bruit, qui dérive lentement.
+- **Composition** : noir du site + (1 − e^−lumière), encodage sRGB, tramage
+  de ±0,5/255 contre les paliers dans les dégradés sombres.
+
+La chorégraphie (`intro.ts`) est une fonction pure du temps, dans
+l'unité de la salle : cm pour la 3D, em du titre pour le repli CSS.
+
 ## Règle de lumière, côté code
 
 - `scene-3d.ts` : aucune photo d'œuvre depuis le 18 décembre 2026 ; seuls
-  le mur et les lettres gravées reçoivent la lumière.
+  le mur, le sol et l'air reçoivent la lumière, et le seul relief dessiné
+  (plâtre, lettres taillées) est celui de cette salle.
 - `moteur.ts` et `visionneuse/` : un voile sombre transparent au centre.
   Sur mur clair, l'exploration s'ouvre lumière éteinte : la photo est
   affichée telle quelle sur la craie.

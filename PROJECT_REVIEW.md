@@ -22,7 +22,7 @@ intégrées dans tout le site existant, pas seulement dans le prototype.
 
 | Scène | État | Commentaire |
 |---|---|---|
-| 01 L'entrée | revue le 18 décembre | aucune œuvre : la lumière révèle GALINE gravé sur le mur, lettre après lettre, la caméra pivote, le titre HTML prend le relais au pixel près ; repli CSS (balayage du nom) et rendu statique |
+| 01 L'entrée | revue le 18 décembre (projecteur) | aucune œuvre : un projecteur s'allume, sa tache parcourt GALINE taillé dans le plâtre, lettre après lettre, puis s'ouvre en ovale ; faisceau visible dans la brume ; la caméra pivote, le titre HTML prend le relais au pixel près ; repli CSS (même chorégraphie) et rendu statique (état final) |
 | 02 La matière | prototype | quatre gros plans réels (× 2 au plus), lumière au pointeur, plan de situation, révélation circulaire |
 | 03 Les œuvres | enrichie (phase 4, revue le 18) | 15 œuvres à l'échelle (*L'origine du cercle*, vendue, retirée), diptyques ; murs clairs pour les 10 toiles sombres (règle mesurée), en quatre séquences ; numéros seulement dans l'index ; pages d'œuvre avec prix et mentions des fiches, lumière qui entre du côté où l'on avance. Non faits : salle « diptyque » à deux toiles séparées, comparaison de détails |
 | 04 L'art dans l'architecture | **visualisation d'ambiance** (phase 4) | aucune photo d'intérieur fournie : pièce dessinée, œuvre réelle à l'échelle près d'une porte de 2,04 m, mur de la couleur choisie ; « non contractuelle » sur l'image, la légende et l'en-tête |
@@ -224,3 +224,39 @@ l'utilisateur). Mêmes conditions de mesure que plus haut (un passage).
 - Clavier, mouvement réduit, sans JavaScript : comme avant.
 - Sous le chemin `/GalineArt` : les trois polices et les images
   chargées, redirections correctes, aucune erreur.
+
+## Projecteur de l'ouverture (18 décembre 2026) — contrôles
+
+Demande : « fais un vrai effet de projecteur la c'est cheap ». Mêmes
+conditions de mesure que plus haut (Chromium headless, WebGL logiciel).
+
+- Lint et types sans erreur ; `npm test` : 27 tests, 8 fichiers ; build
+  de 26 pages.
+- Banc d'essai (les vrais modules `scene-3d.ts` et `intro.ts`, images à
+  des instants fixés) : séquences à 1440 × 900 et 390 × 844, relues.
+- Relais : boîtes des lettres taillées (différence entre le mur gravé et
+  le mur lisse) et du titre HTML mesurées sur les pixels : écart de 1 px
+  au plus à 1440 px, et de 1 pixel d'écran au plus à 390 px (densité 2).
+- Contrastes au repos, mesurés sur les captures : sous-titre gris 5,5:1
+  (fond inchangé sous lui, en 3D comme en CSS) ; nom ivoire 7,8:1 au
+  moins sur la partie la plus claire de la tache.
+- Repli CSS (WebGL coupé), images à des instants fixés (horloge de
+  Playwright) : la tache parcourt le nom, seule la partie éclairée est
+  visible, l'ovale final reprend les valeurs de la feuille de style
+  (masque retiré, approche 0,220 em) ; profil comparé à la 3D sur une
+  verticale et une horizontale du nom. Aucune erreur.
+- Mouvement réduit et sans JavaScript : lumière, nom et textes à
+  l'opacité 1 dès 0,3 s ; l'état final (ovale et faisceau) est posé.
+- Site réel en 3D, 1440 et 390 px : intro, repos, passage, matière ; aucune
+  erreur dans la console.
+- Accueil : LCP 3,5 s au bureau, 5,0 s sur mobile bridé (le nom, à la fin
+  de l'intro ; 5,6 s avant d'accélérer la préparation de la scène) ;
+  FCP 0,12 s et 0,54 s ; CLS 0 ; rendu 3D dans les deux cas. En rendu
+  logiciel, une image du nouveau shader prend 200 à 400 ms : la peinture
+  du titre en est retardée, ce qui pèse sur ces chiffres.
+- axe-core : aucune violation sur les sept pages, au bureau et sur
+  mobile.
+- Débordements : aucun sur huit pages, de 320 à 1440 px. Ordre du clavier
+  inchangé.
+- Non fait : mesure sur un appareil réel ; build sous `/GalineArt` (aucun
+  chemin nouveau).

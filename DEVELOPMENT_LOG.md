@@ -248,3 +248,40 @@ italique de la page L'artiste : « casse la tête la typo là ».
   claires, index de 15 œuvres, page d'*Horizon d'or* sur mur clair,
   extraits de la page L'artiste, adresse de *L'origine du cercle*
   renvoyée vers la galerie, aucune erreur ni requête en échec.
+
+## 18 décembre 2026 — un vrai projecteur
+
+Retour de l'utilisateur sur l'ouverture : « fais un vrai effet de
+projecteur la c'est cheap ».
+
+- Diagnostic sur un banc d'essai (les vrais modules de la scène, rendus à
+  des instants fixés) : le faisceau était un cylindre pâle à bord dur qui
+  finissait sur le mur par une tache sombre arrondie ; la tache, un halo
+  gaussien à 5 % d'ivoire ; le reflet du sol dessinait une courbe claire
+  comme un horizon ; les lettres « gravées » étaient plates.
+- Réécriture de `scene-3d.ts` : un seul shader plein écran qui suit chaque
+  rayon de la caméra (voir `ARCHITECTURE.md`, « Le projecteur ») : ovale
+  projeté sur le mur, bord net mais adouci, halo, éclairement en 1/d²,
+  plâtre et lettres taillées en V sous la lumière rasante, brume intégrée
+  dans le faisceau seulement, lampe qui chauffe en s'allumant.
+- Itérations, sur captures : tache d'abord trop claire et uniforme, grain
+  du plâtre comme du papier froissé (atténué, effacé quand il devient plus
+  fin que les pixels) ; au repos, un rectangle de lumière qui cadrait le
+  nom (projecteur à découpe), abandonné : il faisait une étiquette grise
+  derrière le titre. Quatre ovales comparés ; retenu : large et doux, le
+  bas éteint avant le sous-titre.
+- Téléphone : la lampe s'allumait hors de l'écran ; le départ de la tache
+  est limité à 80 % de la distance au bord.
+- Repli CSS refait sur la même chorégraphie (`etatIntro` en em du titre) ;
+  l'état final est aussi le rendu statique (mouvement réduit, sans
+  JavaScript). Baisse automatique de résolution si l'appareil ne suit pas.
+- Problèmes : la lumière CSS tombait sous le nom (case de grille d'un
+  élément positionné), le LCP avait reculé (préparation de la scène trop
+  lente) : `BUGS_AND_FIXES.md`, n° 29 à 32.
+- Vérifié : voir `PROJECT_REVIEW.md`, « Projecteur de l'ouverture ». Non
+  publié : en attente de l'avis de l'utilisateur.
+- Même jour, deux retours pour la suite : « pour tout ce qui est
+  animations dans le site je pense qu'on peut faire mieux, surtout pour
+  les toiles en noir sur un fond où l'on voit bien les bords et les
+  reliefs », puis l'inspiration : « La matière prend forme. La lumière lui
+  donne vie. » (la signature du site).
