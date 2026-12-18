@@ -4,8 +4,9 @@ Site de l'artiste Martine Galhaut, dite Galine : œuvres originales et
 créations texturées, créations sur mesure pour l'architecture intérieure.
 
 Une galerie numérique sombre et contemplative : une lumière traverse une
-salle obscure et révèle une œuvre, s'approche jusqu'à la matière, puis
-éclaire les salles une à une. Chaque œuvre peut être explorée en plein
+salle obscure et révèle le nom GALINE gravé sur le mur, s'approche jusqu'à
+la matière, puis éclaire les salles une à une (murs clairs pour les toiles
+sombres). Chaque œuvre peut être explorée en plein
 écran. Direction artistique : `ART_DIRECTION.md` ; architecture :
 `ARCHITECTURE.md`.
 
@@ -17,7 +18,7 @@ npm run dev        # développement sur http://localhost:3000
 npm run build      # export statique dans out/
 npm run lint
 npm run typecheck  # site + Worker du formulaire
-npm test           # formulaire, Worker, matières, cadrages, scène Matière
+npm test           # formulaire, Worker, matières, murs, cadrage, scène Matière, page L'artiste
 npm run oeuvres    # régénère les images des œuvres (plusieurs minutes)
 ```
 
@@ -34,20 +35,23 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
 
 ## Pages
 
-- **Accueil** (`/`) : l'entrée dans la galerie (scène 3D, repli CSS), la
-  matière (quatre gros plans), puis la galerie (`/#galerie`), dont une
-  séquence de salles claires.
-- **Œuvres** (`/oeuvres/<slug>/`) : une page par œuvre, exploration plein
-  écran, lien vers le formulaire avec l'œuvre déjà choisie et vers la
-  visualisation d'ambiance.
+- **Accueil** (`/`) : l'entrée (le nom GALINE révélé par la lumière, en 3D
+  ou en CSS ; aucune œuvre), la matière (quatre gros plans), puis la
+  galerie (`/#galerie`) : salles à murs clairs pour les toiles sombres,
+  index des œuvres à la fin (seul endroit numéroté).
+- **Œuvres** (`/oeuvres/<slug>/`) : une page par œuvre (claire pour les
+  toiles sombres), exploration plein écran, lien vers le formulaire avec
+  l'œuvre déjà choisie et vers la visualisation d'ambiance. L'adresse d'une
+  œuvre retirée (vendue) mène à la galerie.
 - **L'art dans l'architecture** (`/architecture/`) : visualisation
   d'ambiance, non contractuelle. Une pièce dessinée en perspective où la
   photographie de l'œuvre choisie est accrochée à l'échelle, sur un mur de
   la couleur choisie. `?oeuvre=<slug>&mur=<rrggbb>` présélectionne.
-- **L'artiste** (`/artiste/`) : nom, signature, matières tirées des fiches
-  des œuvres. La biographie et le portrait s'affichent dès qu'ils sont
-  renseignés dans `content/artiste.ts` (vides pour l'instant : rien n'est
-  inventé).
+- **L'artiste** (`/artiste/`) : son travail (matériaux, compositions,
+  palettes, certificat), la signature et trois phrases citées des fiches,
+  les matières, le sur-mesure. Tout vient des fiches : rien n'est inventé.
+  La biographie et le portrait s'affichent dès qu'ils sont renseignés dans
+  `content/artiste.ts` (vides pour l'instant).
 - **Créations sur mesure** (`/sur-mesure/`) : entrée par public (vers le
   formulaire pré-rempli), formats à l'échelle (diptyques à deux toiles),
   formes, palettes, matières et compositions, tous tirés des œuvres
@@ -89,7 +93,8 @@ Mise en service, une fois l'adresse de l'artiste confirmée :
 
 ## Contenu
 
-- **Œuvres** : `content/oeuvres.ts`, 16 œuvres, textes et prix repris des
+- **Œuvres** : `content/oeuvres.ts`, 15 œuvres (16 fiches ; *L'origine du
+  cercle*, vendue, est retirée : `retirees`), textes et prix repris des
   fiches « nouveaux tarifs » de l'artiste (décembre 2026). Prix affichés
   dans la notice de chaque œuvre (`site.afficherPrix`) ; disponibilité sur
   demande. Les anciennes adresses des œuvres renommées redirigent.
@@ -99,6 +104,9 @@ Mise en service, une fois l'adresse de l'artiste confirmée :
   détoure l'œuvre sans jamais retoucher couleurs, contraste ou netteté.
 - **Matière** : `content/matiere.ts`, les quatre gros plans de l'accueil
   (le nom affiché est vérifié contre la fiche par un test).
+- **Murs clairs** : `content/murs.ts`, liste des œuvres accrochées sur un
+  mur clair ; un test la vérifie contre les photos (au moins un tiers de
+  la surface presque noire).
 - **Audits** : `docs/audit-ressources.md`, `docs/audit-phase-2.md`,
   `docs/audit-16-fiches.md`.
 - Suivi : `DEVELOPMENT_LOG.md`, `BUGS_AND_FIXES.md`,
@@ -109,12 +117,12 @@ Mise en service, une fois l'adresse de l'artiste confirmée :
 Next.js 16 (export statique), React 19, TypeScript, Tailwind CSS 4, GSAP,
 Three.js (chargé à la demande : ouverture et exploration plein écran),
 sharp. Pas de React Three Fiber ni de Lenis : voir `ARCHITECTURE.md`.
-Polices Instrument Serif et Instrument Sans auto-hébergées (licence OFL).
+Polices Bodoni Moda et Jost auto-hébergées (licence OFL, `app/fonts/`).
 
 ## Accessibilité
 
 Navigation au clavier (flèches entre les œuvres ; + − 0, flèches et L dans
-l'exploration), `prefers-reduced-motion` respecté (aucune animation : la
-cimaise puis les gros plans à la suite), rendu sans WebGL, textes
+l'exploration), `prefers-reduced-motion` respecté (aucune animation : le
+nom et la signature, puis les gros plans à la suite), rendu sans WebGL, textes
 alternatifs décrivant chaque œuvre ; un lien de la scène qui reçoit le focus
 est amené à l'écran.

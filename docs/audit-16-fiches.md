@@ -128,3 +128,10 @@ formulaire en trois modes sans faux succès, LCP accueil 0,65 s.
 5. Une description pour *Visage dans l'invisible* et les diptyques.
 6. Toujours : adresse e-mail, domaine Cloudflare, biographie, portrait,
    photographies d'œuvres installées chez des clients (scène 04).
+
+## 8. Mise à jour du 18 décembre 2026
+
+L'utilisateur signale que *L'origine du cercle* (fiche n° 10) a été
+vendue : elle est retirée du site (15 œuvres publiées). Les fiches et la
+photo source sont conservées ; les numéros de fiche ne sont plus affichés
+(seul l'index des œuvres numérote, par rang dans la galerie).

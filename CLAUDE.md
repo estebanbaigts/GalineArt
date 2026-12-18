@@ -75,6 +75,16 @@ Fournies par l'artiste (PDF, hors dépôt) :
   photo, version noir et blanc de la fiche) ; nouvelles : *Résonance*,
   *Boule de feu*, *Éclat nocturne* (diptyques), *Visage dans l'invisible*.
   Les anciennes adresses redirigent (`anciensSlugs`).
+- *L'origine du cercle* (fiche 10) **vendue** (18 décembre 2026) : retirée
+  du site, **15 œuvres publiées**. Son adresse renvoie à la galerie, sans
+  mention de la vente (`retirees`, `oeuvreRetiree`). Toute œuvre vendue
+  plus tard suit le même chemin.
+- **Murs clairs** pour les toiles sombres (18 décembre 2026, « on voit pas
+  assez les détails à cause du fond noir ») : règle mesurée, au moins un
+  tiers des pixels de luminance < 0,02 (`content/murs.ts`, testé) ; galerie,
+  page d'œuvre, exploration et navigation suivent.
+- **Numéros** : seulement dans l'index des œuvres (fin de galerie, rang
+  01 à 15). Jamais « N° », « 03 / 16 » ni numéro de détail.
 - Prix affichés dans la notice de chaque œuvre (`site.afficherPrix`),
   jamais dans la galerie ; **à faire confirmer** (voir audit, § 7).
 - *L'Éclipse* : pas de meilleure photo pour l'instant (photo au téléphone,
@@ -91,12 +101,14 @@ Fournies par l'artiste (PDF, hors dépôt) :
   réservés au zoom (piste C), plafonné à la résolution native.
 - Prototype « La lumière traverse » (ouverture 3D, passage, scène « La
   matière ») **validé** le 12 décembre 2026, après mise en ligne. Police
-  changée à sa demande : **Instrument Serif + Instrument Sans** (choisie
-  parmi Instrument, Syne et Archivo, page de comparaison privée).
-- Hero (phase 1, remplacé par le prototype « La cimaise », à valider) :
-  obscurité → fente de lumière verticale qui révèle la vraie photo de
-  *L'origine du cercle* → GALINE → signature et sous-titre → transition vers
-  la première œuvre.
+  changée à sa demande : Instrument Serif + Instrument Sans, puis le
+  18 décembre (« change de police stp ») **Bodoni Moda + Jost**
+  (proposition appliquée ; page de comparaison privée avec Jost seule et
+  Playfair Display + Josefin Sans, **à confirmer** par l'utilisateur).
+- **Ouverture sans œuvre** (18 décembre 2026, « pas mettre de tableau au
+  lancement ») : la lumière révèle GALINE gravé, lettre après lettre, puis
+  le titre HTML, la signature et le sous-titre. Ne pas y remettre de
+  photo sans son accord.
   Signature : « La matière prend forme. La lumière lui donne vie. »
   Sous-titre : « Œuvres originales et créations texturées de Martine Galhaut. »
 
@@ -118,21 +130,29 @@ Fournies par l'artiste (PDF, hors dépôt) :
 Next 16 (App Router, `output: 'export'`), React 19, TypeScript strict,
 Tailwind 4 (jetons dans `app/globals.css`), GSAP, Three.js (chargé à la
 demande), sharp pour les images. Polices auto-hébergées (OFL) :
-Instrument Serif (titres, italique pour les œuvres ; une seule graisse) et
-Instrument Sans (textes), choisies le 12 décembre 2026 à la place de
-Cormorant Garamond et Inter (`app/fonts/`, `app/layout.tsx`).
+Bodoni Moda (titres, italique pour les œuvres ; variable graisse 400–900
+et taille optique) et Jost (textes, variable, **sans italique**), depuis
+le 18 décembre 2026 (paquets fontsource, sous-ensemble latin ;
+`app/fonts/`, `app/layout.tsx`). Avant : Instrument, et à l'origine
+Cormorant Garamond et Inter.
 Architecture inspirée du site du studio (dépôt `estebanbaigts/elixyre`,
 même auteur) : formulaire via Worker Cloudflare, schéma de validation
 partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 
 ## Fichiers clés
 
-- `content/oeuvres.ts` : les 16 œuvres (textes exacts des 16 fiches),
-  format (rectangle, tondo, diptyque), prix, traitement photo, voisines.
+- `content/oeuvres.ts` : les 15 œuvres publiées (textes exacts des
+  16 fiches ; `numero` = numéro de fiche, affiché nulle part), format
+  (rectangle, tondo, diptyque), prix, traitement photo, voisines ;
+  `retirees` (œuvres vendues).
+- `content/murs.ts` : œuvres sur mur clair (règle mesurée, `murs.test.ts`).
+- `content/artiste.ts` : biographie et portrait (vides), extraits cités
+  des fiches (testés mot pour mot), matières.
 - `content/matiere.ts` : les gros plans de la scène « La matière ».
 - `content/ambiance.ts` + `components/ambiance/Ambiance.tsx` : la pièce de
   « L'art dans l'architecture » (mesures, couleurs, cadrage ; testé).
-- `content/galerie.ts` : accrochage, salles claires (`clair`, `sequences`).
+- `content/galerie.ts` : accrochage, salles claires (`salleClaire`,
+  `sequences`, d'après `murs.ts`).
 - `components/scenes/` : scènes de l'accueil (voir `ARCHITECTURE.md`).
 - `assets/oeuvres/source/` : photos extraites des PDF, **non retouchées**
   (11 découpée de sa page aplatie ; 12 = photo telle quelle).
@@ -250,6 +270,14 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
               où l'on avance ;
             - non faits (expliqués dans `ROADMAP.md`) : salle « diptyque »
               à deux toiles séparées, comparaison de détails.
+      - [x] retours du 18 décembre 2026 (six demandes), traités sur la
+            branche, **en attente de l'avis de l'utilisateur**, pas
+            publiés : murs clairs, Bodoni Moda + Jost, numéros seulement
+            dans l'index, page L'artiste rédigée d'après les fiches,
+            *L'origine du cercle* retirée (vendue ; *Horizon d'or* la
+            remplace dans la matière et la visualisation), ouverture sans
+            œuvre. Point à trancher : LCP de l'accueil 3,1 s (bureau),
+            4,8 s (mobile bridé), le nom paraissant à la fin de l'intro.
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -282,7 +310,8 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   Pour lever un style en ligne qui contredit une règle CSS, écrire la
   valeur (`'none'`), pas `''`.
 - Polices : vérifier qu'elles contiennent les caractères du site.
-  Instrument (comme Inter avant elle) n'a pas l'espace fine U+202F, qui
+  Bodoni Moda et Jost (comme Instrument et Inter avant elles) n'ont pas
+  l'espace fine U+202F, qui
   s'affiche alors sans largeur : `prix()` emploie l'espace insécable
   ordinaire (testé). Les flèches ← → viennent de la police de repli.
 - Texture Three.js d'une image déjà dans la page : pas de `TextureLoader`
@@ -302,6 +331,17 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   rubrique ajoutée : vérifier qu'elles tiennent sur une ligne à 1024 px.
 - `.lien` est fait pour une ligne : sur deux lignes, son filet barre le
   texte. Garder ces liens courts.
+- Texte dessiné dans un canvas pour se superposer à du texte HTML : pas
+  de `textBaseline = 'middle'` (décalé de la boîte CSS) ; ligne de base
+  alphabétique placée avec `fontBoundingBoxAscent/Descent`, et remesurer
+  après `document.fonts.ready` (voir BUGS_AND_FIXES n° 24).
+- Captures pleine page (`fullPage`) : les images en chargement différé
+  sous l'écran n'y figurent pas (vignettes voisines vides) ; faire
+  défiler la page avant de conclure à un défaut.
+- Couleurs claires : `.lien`, `.rubrique`, `.bouton` sont dans
+  `@layer components` ; une utilitaire `!important` (`!text-ivoire/80`)
+  l'emporte sur toute règle non `!important`, même hors couche : rendre la
+  classe conditionnelle dans le TSX plutôt que la surcharger en CSS.
 
 ## Commandes
 

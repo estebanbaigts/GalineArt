@@ -25,20 +25,20 @@ components/
   scenes/                scènes immersives
     entree/
       Entree.tsx         orchestrateur client : scène fixe, intro, passage, défilement
-      Ouverture.tsx      composition « La cimaise » (DOM, état de repos et repli)
-      scene-3d.ts        salle Three.js : mur, sol, lettres gravées, faisceau, œuvre
+      Ouverture.tsx      le nom, la signature, le sous-titre (DOM, repos et repli)
+      scene-3d.ts        salle Three.js : mur, sol, lettres gravées, faisceau (aucune œuvre)
       intro.ts           chorégraphie de l'ouverture (fonction pure du temps)
-      cadrage.ts         cadrages partagés 3D / CSS (fonctions pures, testées)
+      cadrage.ts         caméra de face sur un cadrage mesuré dans la page (testée)
     matiere/
       Matiere.tsx        scène 02 (DOM), lisible sans JavaScript
       moteur.ts          caméra sur la surface, lumière, révélation, plan de situation
   galerie/               salles de la galerie, éclairage au défilement
   ambiance/              pièce dessinée de « L'art dans l'architecture »
-  oeuvre/                photo, cartel, apparition, navigation entre œuvres
+  oeuvre/                photo, apparition, navigation entre œuvres
   visionneuse/           exploration plein écran (WebGL + repli DOM)
   site/                  navigation, pied de page, coordonnées
   contact/               formulaire
-content/                 données : œuvres, accrochage, matière, ambiance, artiste, site
+content/                 données : œuvres, accrochage, murs clairs, matière, ambiance, artiste, site
 lib/                     photos (srcset, échelle), schéma du formulaire
 scripts/prepare-oeuvres.ts   images des œuvres
 worker/                  Worker Cloudflare du formulaire
@@ -51,21 +51,28 @@ docs/                    audits
 <section.scenes-accueil>             hauteur : 100 svh (repos) ou (1 + 0,9 + 4 × 0,65) × 100 svh
   <div.entree-scene>                 sticky quand [data-anime]
     <canvas>                         visible si [data-mode="3d"]
-    <Ouverture>                      cimaise : texte + figure (invisible en 3D, mais mesurée)
+    <Ouverture>                      nom, signature, sous-titre (le nom est mesuré : la 3D s'y cale)
     <Matiere>                        superposée, opacité pilotée
 ```
 
 1. **Montage** : si `prefers-reduced-motion`, rien n'est animé (rendu
    statique). Sinon `data-anime`, puis tentative 3D : WebGL présent, ni
-   économie de données ni connexion déclarée lente, `three` + texture
-   prêts en moins de 1,6 s. Sinon rendu CSS (masque radial existant).
+   économie de données ni connexion déclarée lente, `three` et la police
+   du titre prêts en moins de 1,6 s. Sinon rendu CSS : la lumière balaie
+   le nom (`mask-image` en dégradé, `--balayage`).
+   Les lettres gravées sont dessinées dans une texture avec la police du
+   titre, à la même ligne de base que le texte HTML (centre de la boîte de
+   la police), et la caméra (`cameraDeFace`) vise le centre du `<span>`
+   mesuré : au relais (2,75 → 3,5 s), le titre HTML se superpose aux
+   lettres gravées au pixel près. Mesure reprise quand la police arrive
+   (`document.fonts.ready`) et au redimensionnement.
 2. **Boucle** (`requestAnimationFrame`, suspendue hors écran) : position de
    défilement lissée → `passage` (0 à 1) puis `m` (0 à 4 détails).
-3. **Passage** : `approche()` calcule un cadrage (centre + largeur) ; la
-   caméra 3D (`cameraDeFace`) ou la transformation CSS (`transformCss`) en
-   découlent : les deux rendus montrent la même chose. Le cadre se resserre
-   (`clip-path: inset`) sur la fenêtre du premier détail, dont le cadrage
-   est identique ; la matière prend le relais en fondu.
+3. **Passage** : le texte s'efface (premier tiers), la caméra 3D s'avance
+   vers le mur et le faisceau se calme, puis la salle s'éteint (canvas et
+   ouverture en fondu) pendant que la matière paraît et que son premier
+   détail s'ouvre à la lumière. Plus d'œuvre à l'ouverture, donc plus de
+   raccord de cadrage entre l'œuvre et le premier gros plan.
 4. **Matière** : `placer()` déplace la photo sous la fenêtre, pose la
    lumière (dégradé radial qui n'assombrit que l'extérieur) et le cadre du
    plan de situation ; `reveler()` ouvre le détail suivant en cercle depuis
@@ -74,10 +81,9 @@ docs/                    audits
 
 ## Chargement de l'accueil
 
-- À l'arrivée : la photo de l'ouverture (priorité haute), le premier gros
-  plan (même œuvre, en priorité basse), puis Three.js (183 Ko compressés).
-  La texture 3D reprend l'adresse du premier gros plan, chargée sans CORS
-  dans le format choisi par le navigateur : aucun second téléchargement.
+- À l'arrivée : les polices, le premier gros plan (en priorité basse),
+  puis Three.js (183 Ko compressés). Aucune photo d'œuvre n'est attendue
+  par l'ouverture.
 - Les autres gros plans sont retirés du rendu (`display: none`, donc non
   demandés) jusqu'à `data-proche`, posé une fois l'intro jouée, au premier
   défilement ou au premier focus dans la matière. Sans JavaScript, s'il
@@ -109,11 +115,20 @@ docs/                    audits
 
 ## Galerie : salles claires, passage entre voisines
 
-- `content/galerie.ts` : `clair` sur une salle ; `sequences()` regroupe les
-  salles claires consécutives dans un bloc `.galerie-clair` (fondu de
-  24 svh à l'entrée et à la sortie, voile de la couleur du mur). La
-  navigation (`useSousClair`, `Nav.tsx`) passe en clair quand elle survole
-  le milieu du fondu.
+- `content/murs.ts` : les œuvres accrochées sur un mur clair (toiles
+  sombres). `murs.test.ts` recalcule la règle sur les photos : au moins un
+  tiers des pixels opaques de luminance relative < 0,02. Toute nouvelle
+  photo (originaux HD) est donc revérifiée par `npm test`.
+- `content/galerie.ts` : `salleClaire()` (une salle est claire si l'une de
+  ses œuvres l'est) ; `sequences()` regroupe les salles claires
+  consécutives dans un bloc `.galerie-clair` (fondu de 24 svh à l'entrée
+  et à la sortie, voile de la couleur du mur).
+- Page d'une œuvre sur mur clair : `.fiche--clair` (bloc de `globals.css`)
+  et `data-fond="clair"` ; exploration plein écran claire (`clair` de
+  `Visionneuse`, couleur de fond passée au rendu WebGL).
+- La navigation (`useSousClair`, `Nav.tsx`), sur toutes les pages, passe
+  en clair quand elle survole un `[data-fond="clair"]` (au milieu de son
+  fondu s'il en a un, `data-fondu`).
 - `NavigationClavier.tsx` note le sens du passage (flèches, liens
   `rel="next"` / `rel="prev"`) dans `sessionStorage`, avec l'heure ;
   `Apparition.tsx` le lit une fois (moins de 5 s) et efface le voile par
@@ -121,11 +136,11 @@ docs/                    audits
 
 ## Règle de lumière, côté code
 
-- `scene-3d.ts` : texture lue sans conversion (`NoColorSpace`), couleur
-  écrite sans conversion ; facteur 1 dans la lumière, mélange vers le noir
-  du mur ailleurs. L'œuvre est dessinée en dernier (`depthTest: false`),
-  par-dessus le faisceau additif.
+- `scene-3d.ts` : aucune photo d'œuvre depuis le 18 décembre 2026 ; seuls
+  le mur et les lettres gravées reçoivent la lumière.
 - `moteur.ts` et `visionneuse/` : un voile sombre transparent au centre.
+  Sur mur clair, l'exploration s'ouvre lumière éteinte : la photo est
+  affichée telle quelle sur la craie.
 - `ambiance/` : rien n'est posé sur la photographie ; seules les faces de
   la pièce portent la lumière du jour (dégradés), et l'ombre portée de
   l'œuvre tombe sur le mur (`drop-shadow`, hors de l'image).
@@ -140,8 +155,10 @@ présentation). Jamais d'agrandissement ni de retouche.
 
 ## Tests
 
-`npm test` (vitest) : schéma et Worker du formulaire, matières de
-l'artiste, cadrages (`cadrage.test.ts`), scène Matière fidèle aux fiches
+`npm test` (vitest) : schéma et Worker du formulaire, matières et
+citations de la page L'artiste (mot pour mot dans les fiches), murs
+clairs mesurés sur les photos (`murs.test.ts`), caméra de face
+(`cadrage.test.ts`), scène Matière fidèle aux fiches
 (`matiere.test.ts`), prix, accrochage de la galerie (`galerie.test.ts`),
 pièce de la visualisation d'ambiance (`ambiance.test.ts`). Les rendus sont vérifiés à la main dans Chromium
 (Playwright) : voir `DEVELOPMENT_LOG.md`.

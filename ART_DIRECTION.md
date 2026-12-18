@@ -47,33 +47,44 @@ nocturne*. Aucun dégradé décoratif : les seuls dégradés sont des lumières
 
 ## Typographie
 
-Choisie par l'utilisateur le 12 décembre 2026 parmi trois propositions
-(Instrument, Syne, Archivo), à la place de Cormorant Garamond et Inter.
+Deuxième changement demandé par l'utilisateur (18 décembre 2026,
+« change de police stp ») : **Bodoni Moda + Jost**, choisies parmi trois
+propositions (page de comparaison privée : Bodoni Moda + Jost, Jost seule,
+Playfair Display + Josefin Sans, et l'Instrument d'alors). Elles
+remplacent Instrument Serif et Instrument Sans (12 décembre 2026), qui
+avaient remplacé Cormorant Garamond et Inter.
 
-- **Instrument Serif** (une graisse, romain et italique) : titres et noms
-  d'œuvres. Une serif étroite et contemporaine, à l'italique vive : le nom
-  se dresse comme sur une affiche d'exposition, sans le « luxe générique »
-  des Garamond et des Didot.
-- **Instrument Sans** (variable 400–700) : informations, cartels,
-  formulaires, rubriques en capitales espacées ; même famille, elle doit se
-  faire oublier.
-- **GALINE** : Instrument Serif, capitales, approche 0,12 em (au repos). C'est
-  le seul élément typographique monumental : il est d'abord **gravé sur le
-  mur**, très grand, visible seulement là où passe la lumière, puis se pose
-  à la taille de la cimaise.
+- **Bodoni Moda** (variable : graisse 400–900, taille optique 6–96 ;
+  romain et italique) : titres et noms d'œuvres. Un didone à fort
+  contraste : déliés très fins, pleins appuyés, comme le noir et l'or des
+  œuvres. La taille optique s'ajuste seule (`font-optical-sizing`) : déliés
+  plus fins en grand, plus solides en petit.
+- **Jost** (variable 100–900, romain seulement) : informations, cartels,
+  formulaires, rubriques en capitales espacées. Une linéale géométrique,
+  sobre, qui se fait oublier.
+- **GALINE** : Bodoni Moda, capitales, approche 0,12 em. C'est le seul
+  élément typographique monumental, et désormais **le seul sujet de
+  l'ouverture** : gravé sur le mur, révélé lettre après lettre par la
+  lumière, puis le titre HTML prend le relais à la même place.
 - Titres d'œuvres en italique (comme sur les fiches) ; rubriques en petites
   capitales espacées 0,28 em.
 - Animations typographiques : apparition à la lumière (opacité), approche
-  qui se resserre (0,3 em → 0,12 em) ; jamais lettre par lettre.
+  qui se resserre (0,3 em → 0,12 em) ; jamais lettre par lettre en HTML
+  (en 3D, c'est la lumière qui passe d'une lettre à l'autre).
 - Français : apostrophe ’, espaces insécables avant « : ; ? ! », prix
   « 1 250 € » avec espace insécable ordinaire : les polices du site n'ont
-  pas l'espace fine (U+202F), qui s'afficherait sans largeur.
+  pas l'espace fine (U+202F), qui s'afficherait sans largeur. Les flèches
+  ← → ↓ viennent de la police de repli (absentes de Bodoni Moda et de
+  Jost, comme d'Instrument).
 
 ## Composition
 
 - Une œuvre à la fois, grande, dans beaucoup d'espace négatif.
-- Asymétrie : le texte vit dans les marges de l'œuvre (cimaise : nom à
-  gauche, cartel en bas à droite), jamais en colonnes égales.
+- Asymétrie : le texte vit dans les marges de l'œuvre (page d'une œuvre :
+  titre à gauche, exploration à droite), jamais en colonnes égales.
+- Numéros : seulement dans l'index des œuvres, en fin de galerie (rang
+  dans l'accrochage). Ni « N° » sur les cartels, ni « 03 / 16 », ni
+  numéros de détail dans la matière (demande du 18 décembre 2026).
 - Chaque scène a sa propre grille (voir storyboard) ; aucune grille de
   cartes.
 - Échelle réelle : les œuvres de la galerie sont à l'échelle les unes des
@@ -85,28 +96,31 @@ Choisie par l'utilisateur le 12 décembre 2026 parmi trois propositions
 
 ### Scène 01 — L'entrée (accueil, 100 svh + 100 svh de passage)
 
-1. **0 s** — noir. Rien que le mur, invisible.
-2. **0,2 → 2,6 s** — un faisceau entre par la gauche, rasant le mur ; on
-   voit son volume dans l'air. En passant, il révèle des lettres gravées
-   très grandes : **GALINE**.
-3. **0,6 → 3,2 s** — la caméra, d'abord de biais et un peu basse, pivote et
-   recule jusqu'à faire face au mur : sensation de profondeur (parallaxe
-   réelle entre le mur, les lettres et l'œuvre accrochée à 4 cm du mur).
-4. **1,4 → 3 s** — le faisceau se pose sur *L'origine du cercle* et s'ouvre
-   jusqu'à la couvrir entièrement : l'œuvre est intacte.
-5. **2,2 → 3,6 s** — le nom lisible et la signature (en deux vers)
-   apparaissent à gauche, le cartel à droite : on retrouve « La cimaise »
-   validée.
-6. **Au repos** — le pointeur déplace légèrement la caméra (± 1,5°) : le
-   mur et l'œuvre bougent l'un par rapport à l'autre.
-7. **Défilement (passage)** — la caméra s'avance vers la bande de feuille
-   d'or jusqu'au gros plan, le texte s'efface ; on arrive exactement sur le
-   premier détail de la scène 02. **Le premier geste** (molette, touche,
-   toucher) termine l'intro : on n'attend jamais.
+Depuis le 18 décembre 2026, **aucune œuvre à l'ouverture** (demande de
+l'utilisateur : « laisser l'animation de chargement du site avec le
+galine écrit ») : la lumière, le nom, la signature.
 
-Repli : sans WebGL ou sur appareil modeste, la cimaise CSS existante
-(faisceau en masque radial) et le même passage par un zoom CSS de la
-photo. Mouvement réduit : tout est posé d'emblée, pas de passage.
+1. **0 s** — noir. Rien que le mur, invisible.
+2. **0,15 → 2,3 s** — une tache de lumière entre par la gauche et parcourt
+   les lettres gravées : G, A, L, I, N, E apparaissent tour à tour ; on
+   voit le volume du faisceau dans l'air.
+3. **0,3 → 3 s** — la caméra, d'abord de biais (34°) et un peu basse,
+   pivote et recule jusqu'à faire face au mur.
+4. **2,1 → 3,1 s** — la tache revient au centre et s'élargit sur tout le
+   nom.
+5. **2,75 → 3,5 s** — le titre HTML (même police, même place, au pixel
+   près) remplace les lettres gravées ; la signature (en deux vers) et le
+   sous-titre apparaissent dessous, « Approcher la matière » en bas.
+6. **Au repos** — le pointeur déplace légèrement la caméra : le mur et le
+   relief des lettres bougent l'un par rapport à l'autre.
+7. **Défilement (passage)** — le texte s'efface, la caméra s'avance, la
+   salle s'éteint ; le premier détail de la matière (la feuille d'or
+   d'*Horizon d'or*) s'ouvre à la lumière. **Le premier geste** (molette,
+   touche, toucher) termine l'intro : on n'attend jamais.
+
+Repli : sans WebGL ou sur connexion lente, la lumière balaie le nom en
+CSS (masque en dégradé), puis la signature. Mouvement réduit et sans
+JavaScript : tout est posé d'emblée, pas de passage.
 
 ### Scène 02 — La matière (accueil, une étape par détail)
 
@@ -122,7 +136,8 @@ nom de la matière en grand italique, l'œuvre d'où vient le détail, et un
   lentement ; sur écran tactile, elle suit le défilement.
 - Passage d'un détail à l'autre : le suivant est **révélé par la lumière**
   (cercle qui s'ouvre depuis la position du faisceau).
-- Quatre détails, quatre palettes : feuille d'or (*L'origine du cercle*),
+- Quatre détails, quatre palettes : feuille d'or (*Horizon d'or*, à la
+  place de *L'origine du cercle*, vendue),
   noir et or (*Feu d'intérieur*), noir brillant sur noir mat (*Cercle
   bas-relief*), bleu (*Nuit sombre*). Les noms de matière viennent des
   champs « Matériaux » des fiches.
@@ -131,10 +146,18 @@ nom de la matière en grand italique, l'œuvre d'où vient le détail, et un
 ### Scène 03 — Les œuvres (galerie, enrichie en phase 4)
 
 Salles successives à l'échelle (centre, gauche, droite, duo) ; les
-diptyques accrochés seuls. Phase 4 : les trois salles des tondos ont un
-**mur clair** (craie) : on passe du noir au jour par un fondu, et l'on
-revient au noir après ; le voile qui attend la lumière prend la couleur du
-mur, la navigation s'inverse au-dessus. Au clic : page de l'œuvre (photo,
+diptyques accrochés seuls. **Murs clairs** (craie) pour les toiles
+sombres : sur fond noir, leurs détails se perdaient (retour de
+l'utilisateur, 18 décembre 2026). La règle est mesurée sur les photos, pas
+choisie à l'œil : une œuvre a un mur clair si au moins un tiers de sa
+surface est presque noir (luminance relative < 0,02 ; le fond du site est
+à 0,004), soit 10 œuvres sur 15 (`content/murs.ts`, testé). Une salle est
+claire si l'une de ses œuvres l'est ; des salles claires consécutives
+forment une séquence : fondu du noir au jour, retour au noir après ; le
+voile qui attend la lumière prend la couleur du mur, la navigation
+s'inverse au-dessus. La page de ces œuvres et leur exploration plein
+écran sont claires aussi (lumière d'exploration éteinte au départ : la
+pénombre assombrirait le mur). Au clic : page de l'œuvre (photo,
 dimensions, matériaux, description, prix, contact) ; d'une œuvre à sa
 voisine, **la lumière entre du côté où l'on avance**. Non faits : salle
 « diptyque » à deux toiles séparées (photo unique, écart réel inconnu),
@@ -156,11 +179,15 @@ face. Libellée partout « Visualisation d'ambiance, non contractuelle » ;
 la légende donne les mesures de la pièce et précise qu'il ne s'agit pas
 d'une installation réalisée.
 
-### Scène 05 — L'artiste (existante)
+### Scène 05 — L'artiste (construite le 18 décembre 2026)
 
-Éditoriale, sans invention : les matières tirées des fiches, la signature,
-Instagram. Biographie et portrait apparaîtront quand l'artiste les aura
-fournis.
+Éditoriale, sans invention : chaque phrase est tirée des fiches (champs
+Matériaux, Composition, Palette, mention des diptyques, texte « sur
+mesure »), de la signature, ou d'une mention validée (certificat
+d'authenticité). « La lumière et la matière » cite mot pour mot trois
+phrases de descriptions d'œuvres, avec leur titre (testé). Puis les
+matières, l'invitation au sur-mesure et Instagram. Biographie et portrait
+apparaîtront quand l'artiste les aura fournis.
 
 ### Scène 06 — Le sur-mesure (existante, enrichie)
 
@@ -176,7 +203,7 @@ Instagram.
 
 | Geste | Effet |
 |---|---|
-| Arrivée | lumière qui traverse, caméra qui pivote (3,6 s au plus, interrompable) |
+| Arrivée | lumière qui passe sur les lettres de GALINE, caméra qui pivote (3,5 s au plus, interrompable) |
 | Pointeur | parallaxe de caméra (ouverture), lumière sur la matière |
 | Défilement | caméra qui avance (passage), exploration (matière), salles qui s'éclairent (galerie) |
 | Clic sur une œuvre | page de l'œuvre ; clic sur la photo : exploration plein écran |
@@ -185,5 +212,5 @@ Instagram.
 | Visualisation d'ambiance | pointeur : le regard se déplace, la pièce fuit autrement, l'œuvre reste de face |
 | Clavier | tous les liens, flèches entre œuvres, exploration complète |
 
-Durées : 0,6 à 1,6 s pour une révélation, 3,6 s pour l'ouverture complète ;
+Durées : 0,6 à 1,6 s pour une révélation, 3,5 s pour l'ouverture complète ;
 courbes douces (`power2`), jamais de rebond.

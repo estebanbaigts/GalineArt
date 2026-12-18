@@ -9,7 +9,8 @@ Validée par l'utilisateur après mise en ligne, avec une demande : changer
 de police (Instrument Serif et Instrument Sans retenues, appliquées).
 
 - [x] Ouverture 3D « La lumière traverse » (repli CSS, mouvement réduit).
-- [x] Révélation de *L'origine du cercle*.
+- [x] Révélation de *L'origine du cercle* (retirée le 18 décembre 2026 :
+      œuvre vendue, ouverture désormais sans œuvre).
 - [x] Scène « La matière » : quatre gros plans, lumière au pointeur, plan
       de situation, révélation par la lumière.
 - [x] Passage continu ouverture → matière → galerie.
@@ -19,7 +20,8 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
 1. **Galerie** (scène 03) :
    - [x] séquence de salles claires (les trois salles des tondos), avec un
          fondu de lumière à l'entrée et à la sortie ; la navigation passe
-         en clair au-dessus ;
+         en clair au-dessus (le 18 décembre, les tondos ont cédé la place
+         à la règle des murs clairs : les toiles sombres) ;
    - [ ] salle « diptyque » mettant face à face les deux toiles : pas
          faite. Les deux toiles ne sont disponibles qu'en une photo
          composée, et l'écart réel entre elles n'est pas connu ;
@@ -41,6 +43,23 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
    (suivante : par la droite ; précédente : par la gauche) ; [x] lien
    « Voir à l'échelle dans une pièce ».
 
+## Retours du 18 décembre 2026 — traités, en attente d'avis
+
+- [x] Toiles noires : murs clairs (galerie, page, exploration), règle
+      mesurée sur les photos (10 œuvres sur 15).
+- [x] Police : Bodoni Moda + Jost (page de comparaison privée avec deux
+      autres propositions, si l'utilisateur préfère).
+- [x] Numéros retirés partout sauf dans l'index des œuvres (fin de la
+      galerie) ; le téléphone et le pourcentage de zoom de l'exploration
+      restent (ce ne sont pas des numéros d'œuvre).
+- [x] Page L'artiste rédigée à partir des fiches (rien d'inventé).
+- [x] *L'origine du cercle* retirée (vendue) ; son adresse mène à la
+      galerie ; *Horizon d'or* la remplace dans la matière et la
+      visualisation d'ambiance.
+- [x] Ouverture sans œuvre : la lumière révèle GALINE, puis la signature.
+- [ ] À trancher : LCP de l'accueil (3,1 s au bureau, 4,8 s sur mobile
+      bridé) : raccourcir l'intro ou faire paraître le nom plus tôt ?
+
 ## Phase 5 — validation
 
 Fidélité, proportions, responsive (360 → 2560 px), performances sur
@@ -51,4 +70,5 @@ de bout en bout, erreurs console, publication.
 
 Originaux haute définition, descriptions manquantes, confirmation des
 prix, des diptyques et de *Soleil noir*, adresse e-mail, domaine,
-biographie et portrait.
+biographie et portrait (la page L'artiste n'a que des textes tirés des
+fiches), liste des œuvres vendues.

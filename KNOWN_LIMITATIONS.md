@@ -10,8 +10,11 @@
   aucun changement de code.
 - **Descriptions** de *Visage dans l'invisible*, *Résonance*, *Boule de
   feu*, *Éclat nocturne* : absentes des fiches, donc absentes du site.
-- **Biographie, portrait, démarche, citations** : rien n'est publié tant que
-  l'artiste ne les a pas validés (page L'artiste réduite aux matières).
+- **Biographie, portrait, démarche** : rien n'est publié tant que
+  l'artiste ne les a pas validés. La page L'artiste est rédigée
+  uniquement à partir des fiches (matériaux, compositions, palettes,
+  phrases de descriptions citées mot pour mot) : elle décrit les œuvres,
+  pas la personne. Un texte de l'artiste la compléterait.
 - **Adresse e-mail et domaine Cloudflare** : formulaire en mode « fermé »
   (avis explicite) ; téléphone et Instagram sont affichés.
 - **Photographies d'œuvres installées** (scène 04) : aucune. La scène est
@@ -52,19 +55,39 @@
   l'écart réel d'un accrochage. Sur la page « Sur mesure », il est dessiné
   à 6 cm.
 
+## Murs clairs
+
+- La règle (au moins un tiers de la surface presque noire, luminance
+  relative < 0,02) est mesurée sur les photos actuelles. *Nuit d'hiver*
+  (34 %) est juste au-dessus du seuil, *Boule de feu* (21 %) en dessous
+  et reste sur mur sombre. Avec les originaux HD, une œuvre proche du
+  seuil peut changer de côté : `murs.test.ts` échoue alors, et la liste
+  de `content/murs.ts` est à mettre à jour (décision visuelle à confirmer).
+- Une salle « duo » est claire si l'une de ses deux œuvres l'est : le
+  *Tondo doré aux arcs striés* est accroché sur mur clair à côté du
+  *Tondo noir en bas-relief*.
+- Le contraste entre la craie et les toiles noires dépend de la
+  luminosité de l'écran du visiteur.
+
+## Œuvres retirées
+
+- *L'origine du cercle* (vendue) n'apparaît plus nulle part ; son adresse
+  mène à la galerie, sans mention de la vente, et n'est pas indexée. Sa
+  photo source reste dans `assets/oeuvres/source/` (archive), sans image
+  publiée. Pour retirer une autre œuvre : l'enlever de `oeuvres`, de
+  l'accrochage et de `photos.json`, l'ajouter à `retirees`.
+
 ## Technique
 
-- **Ouverture 3D** : si Three.js et la photo ne sont pas prêts en 1,6 s,
+- **Ouverture 3D** : si Three.js et la police du titre ne sont pas prêts en 1,6 s,
   l'ouverture CSS prend le relais (pas de 3D pour cette visite). Sur une
   connexion qui se déclare lente (2G, 3G) ou en économie de données, le
   rendu CSS est choisi d'emblée.
 - **Plus grand élément affiché (LCP)** : c'est le nom GALINE, qui n'apparaît
-  qu'avec la lumière ; 3,0 à 3,6 s sur mobile bridé selon les passages,
-  contre 0,65 s pour la cimaise validée précédemment (voir
-  `PROJECT_REVIEW.md`).
-- **Petits téléphones** : à 360 × 640, l'œuvre de l'ouverture ne fait
-  qu'environ 190 px de haut, pour que le nom, la signature et le cartel
-  tiennent dans l'écran (la scène est fixe).
+  en HTML qu'à la fin de l'intro (2,75 s après son départ) : 3,1 s au
+  bureau, 4,8 s sur mobile bridé, contre 0,65 s pour la cimaise validée
+  au début (voir `PROJECT_REVIEW.md`). C'est la contrepartie d'une
+  ouverture sans œuvre, réduite à l'animation du nom.
 - **Changement de « mouvement réduit » pendant la visite** : pris en compte
   au rechargement seulement.
 - **Scène fixe de l'accueil** : environ 3,5 écrans de défilement avant la
@@ -81,8 +104,12 @@
   1023 px de large.
 - **Gros plans de la matière** : à × 2, les photos actuelles sont un peu
   douces sur écran Retina.
-- **Lettres gravées** : dessinées avec la police du site ; si elle n'est pas
-  encore chargée, la police de repli est utilisée pour la texture.
+- **Lettres gravées** : dessinées avec la police du site (attendue avant
+  la création de la scène) ; si elle n'arrive pas, la police de repli est
+  utilisée pour la texture et le relais vers le titre HTML se verrait.
+- **Polices** : Bodoni Moda et Jost n'ont ni l'espace fine U+202F ni les
+  flèches ← → ↓ (police de repli). Jost n'a pas d'italique : l'italique
+  n'est employée qu'avec Bodoni Moda (vérifié dans le code).
 - Tests automatiques : logique pure (cadrages, données, formulaire). Les
   rendus 3D et CSS sont vérifiés par captures, pas par des tests
   automatisés.

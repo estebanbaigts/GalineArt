@@ -1,6 +1,6 @@
 # Revue du projet
 
-État au 12 décembre 2026, brief « Refonte complète de l'expérience
+État au 18 décembre 2026, brief « Refonte complète de l'expérience
 digitale ». Cette revue dit ce qui est fait, ce qui ne l'est pas, ce qui a
 été mesuré et ce qui reste fragile. Elle ne remplace pas la validation de
 l'utilisateur et de l'artiste.
@@ -11,8 +11,8 @@ l'utilisateur et de l'artiste.
 |---|---|
 | 1. Audit | fait : `docs/audit-16-fiches.md` (16 fiches, 22 images comparées aux sources) |
 | 2. Conception | fait : `ART_DIRECTION.md`, `ARCHITECTURE.md` |
-| 3. Prototype | fait, **validé** le 12 décembre 2026 (police changée : Instrument) |
-| 4. Développement complet | développé le 12 décembre 2026, **en attente du retour de l'utilisateur** (`ROADMAP.md`) |
+| 3. Prototype | fait, **validé** le 12 décembre 2026 (police changée : Instrument, puis Bodoni Moda + Jost le 18) |
+| 4. Développement complet | développé le 12 décembre 2026 ; retours de l'utilisateur traités le 18 (voir plus bas), **en attente de son avis** (`ROADMAP.md`) |
 | 5. Validation | non commencée ; contrôles de la phase 4 ci-dessous |
 
 Les données des 16 fiches (titres, prix, diptyques, coordonnées) sont
@@ -22,11 +22,11 @@ intégrées dans tout le site existant, pas seulement dans le prototype.
 
 | Scène | État | Commentaire |
 |---|---|---|
-| 01 L'entrée | prototype | lumière qui traverse une salle 3D, GALINE gravé sur le mur, caméra qui pivote, révélation de *L'origine du cercle* ; repli CSS et rendu statique |
+| 01 L'entrée | revue le 18 décembre | aucune œuvre : la lumière révèle GALINE gravé sur le mur, lettre après lettre, la caméra pivote, le titre HTML prend le relais au pixel près ; repli CSS (balayage du nom) et rendu statique |
 | 02 La matière | prototype | quatre gros plans réels (× 2 au plus), lumière au pointeur, plan de situation, révélation circulaire |
-| 03 Les œuvres | enrichie (phase 4) | 16 œuvres à l'échelle, diptyques ; séquence de salles claires (tondos) ; pages d'œuvre avec prix et mentions des fiches, lumière qui entre du côté où l'on avance. Non faits : salle « diptyque » à deux toiles séparées, comparaison de détails |
+| 03 Les œuvres | enrichie (phase 4, revue le 18) | 15 œuvres à l'échelle (*L'origine du cercle*, vendue, retirée), diptyques ; murs clairs pour les 10 toiles sombres (règle mesurée), en quatre séquences ; numéros seulement dans l'index ; pages d'œuvre avec prix et mentions des fiches, lumière qui entre du côté où l'on avance. Non faits : salle « diptyque » à deux toiles séparées, comparaison de détails |
 | 04 L'art dans l'architecture | **visualisation d'ambiance** (phase 4) | aucune photo d'intérieur fournie : pièce dessinée, œuvre réelle à l'échelle près d'une porte de 2,04 m, mur de la couleur choisie ; « non contractuelle » sur l'image, la légende et l'en-tête |
-| 05 L'artiste | existante | matières tirées des fiches ; biographie et portrait absents (non fournis) |
+| 05 L'artiste | construite le 18 décembre | son travail, la signature, trois phrases citées des fiches, les matières, le sur-mesure ; tout vient des fiches ; biographie et portrait absents (non fournis) |
 | 06 Le sur-mesure | enrichie (phase 4) | texte exact des fiches ; entrée par public vers le formulaire pré-rempli ; diptyques dessinés à deux toiles ; lien vers la visualisation ; formulaire en mode « fermé » faute d'adresse |
 
 ## Respect des contraintes
@@ -35,7 +35,8 @@ intégrées dans tout le site existant, pas seulement dans le prototype.
   décision de l'utilisateur. Les quatre nouvelles œuvres sans description
   n'en ont pas sur le site. Les noms des gros plans de la matière sont
   vérifiés contre les champs des fiches par un test
-  (`content/matiere.test.ts`).
+  (`content/matiere.test.ts`) ; les citations de la page L'artiste aussi,
+  mot pour mot (`content/artiste.test.ts`).
 - **Photographies** : aucune retouche, aucun étirement, aucune image
   générée, aucun relief simulé. Dans la lumière, les pixels sont rendus
   tels quels (3D : facteur 1 sans conversion de couleur ; CSS : voile
@@ -100,18 +101,26 @@ valeurs données sont les extrêmes observés.
    promettent la surface des œuvres, et les photos actuelles (830 à
    1150 px, 225 px par toile pour les diptyques) ne la donnent qu'à
    moitié. Les originaux passeront sans changement de code.
-2. **Défilement de l'accueil.** La scène fixe demande environ 3,5 écrans
+2. **LCP de l'accueil après le 18 décembre.** Le nom est désormais le
+   seul contenu de l'ouverture et n'apparaît qu'à la fin de l'animation
+   demandée : 3,1 s au bureau, 4,8 s sur mobile bridé (seuil « bon » de
+   Google : 2,5 s). Les visiteurs voient la lumière passer sur les lettres
+   dès le départ (dans le canvas, que la mesure ne compte pas). Leviers
+   si l'utilisateur le souhaite : raccourcir l'intro, ou faire paraître le
+   titre HTML plus tôt.
+3. **Défilement de l'accueil.** La scène fixe demande environ 3,5 écrans
    de défilement avant la galerie. C'est le prix de l'immersion ; si
    l'utilisateur la trouve longue, on peut passer à trois détails ou
    raccourcir chaque étape (deux constantes dans `Entree.tsx`).
-3. **Performance réelle inconnue.** Les mesures ont été faites dans
+4. **Performance réelle inconnue.** Les mesures ont été faites dans
    Chromium sans carte graphique (rendu logiciel) : elles disent que le
    code ne bloque pas, pas comment la 3D se comporte sur un téléphone
    d'entrée de gamme. À vérifier sur appareils réels avant publication.
-4. **Données à confirmer** : affichage des prix, version noir et blanc de
+5. **Données à confirmer** : affichage des prix, version noir et blanc de
    *Soleil noir*, toiles des diptyques (`docs/audit-16-fiches.md`, § 7).
-5. **Scène 04 sans photo réelle** et **page L'artiste réduite** : elles
-   dépendent de contenus que seule l'artiste peut fournir. La
+6. **Scène 04 sans photo réelle** et **page L'artiste sans biographie ni
+   portrait** : elles dépendent de contenus que seule l'artiste peut
+   fournir. La
    visualisation d'ambiance est honnête (libellée, mesures affichées) mais
    reste un dessin ; une photo d'œuvre installée la vaudrait mieux.
 
@@ -157,3 +166,36 @@ Mêmes conditions que plus haut (un ou deux passages).
   téléphone) ; navigation en clair au-dessus. Passage entre voisines :
   lumière par la droite (lien « suivante »), par la gauche (flèche
   gauche), sans bord parasite.
+
+## Retours du 18 décembre 2026 — contrôles
+
+Six demandes de l'utilisateur : murs clairs pour les toiles noires,
+nouvelle police, numéros retirés sauf dans l'index, page L'artiste
+rédigée, *L'origine du cercle* retirée (vendue), ouverture sans œuvre.
+Mêmes conditions de mesure que plus haut (un passage).
+
+- Lint et types sans erreur ; `npm test` : 27 tests, 8 fichiers (les tests
+  des cadrages de l'œuvre de l'ouverture sont partis avec elle ; ajoutés :
+  murs clairs mesurés sur les photos, citations de la page L'artiste) ;
+  build de 26 pages (dont la page de redirection de l'œuvre retirée).
+- Accueil : LCP 3,1 s au bureau, 4,8 s sur mobile bridé (élément : le nom
+  GALINE, qui paraît à la fin de l'intro) ; FCP 0,07 s et 0,61 s ; CLS 0 ;
+  rendu 3D dans les deux cas. 2,0 Mo chargés au bureau à 6 s, 0,9 Mo sur
+  mobile bridé.
+- axe-core : aucune violation sur l'accueil, *Résonance*, *Éclat*,
+  L'artiste, Contact, Sur mesure, L'art dans l'architecture, au bureau
+  comme sur mobile ; console sans erreur.
+- Clavier, accueil : navigation, « Approcher la matière », quatre détails,
+  sortie, dans l'ordre, tous à l'écran, contour visible.
+- Mouvement réduit et sans JavaScript : nom, signature et sous-titre
+  visibles d'emblée, quatre gros plans chargés.
+- Ouverture 3D : lettres révélées une à une, relais vers le titre HTML
+  aligné (écart mesuré ≤ 1 px à 1440 et 390 px), passage jusqu'au premier
+  détail.
+- Murs clairs : pages d'œuvre (*Horizon d'or*, *Soleil noir*), quatre
+  séquences de la galerie, exploration plein écran (*Nuit sombre*),
+  navigation en clair au-dessus ; captures à 1440 et 390 px.
+- Navigation : six rubriques sur une ligne à 1024 px avec la nouvelle
+  police ; aucun débordement horizontal (1440 et 390 px).
+- Sous le chemin `/GalineArt` : polices et images chargées, l'adresse de
+  *L'origine du cercle* mène à `/GalineArt/#galerie`, aucune erreur.

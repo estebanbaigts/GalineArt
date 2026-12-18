@@ -153,3 +153,52 @@ Ce journal couvre le brief « Refonte complète de l'expérience digitale ».
 - Non faits, expliqués dans `ROADMAP.md` : salle « diptyque » à deux
   toiles séparées, comparaison de détails.
 - Vérifié : voir `PROJECT_REVIEW.md`, « Phase 4 — contrôles ».
+
+## 18 décembre 2026 — retours de l'utilisateur
+
+Demande : « les toiles en noir, on ne voit pas assez les détails à cause
+du fond noir ; change de police ; enlève tous les numéros sauf pour le
+récapitulatif des toiles ; construis la page artiste, il n'y a rien
+d'écrit ; *L'origine du cercle* a été vendue, l'enlever ; pas de tableau
+au lancement, laisser l'animation de chargement avec GALINE écrit ».
+
+- **Murs clairs** : plutôt qu'une liste choisie à l'œil, une mesure sur
+  les photos (part des pixels opaques de luminance relative < 0,02 ; le
+  fond du site est à 0,004). De 0 % (*Éclat*, tondos dorés) à 100 %
+  (*Tondo noir en bas-relief*) ; seuil fixé à un tiers : 10 œuvres sur 15.
+  Liste dans `content/murs.ts`, recalculée par `murs.test.ts`. Elle
+  commande la galerie (quatre séquences claires), la page de l'œuvre
+  (thème `.fiche--clair`), l'exploration plein écran (fond craie, lumière
+  éteinte au départ) et la navigation (en clair au-dessus, sur toutes les
+  pages). Premier essai de la mesure : script lancé hors du dépôt, sharp
+  introuvable ; la mesure est devenue le test.
+- **Police** : page de comparaison privée (Bodoni Moda + Jost, Jost seule,
+  Playfair Display + Josefin Sans, Instrument) ; **Bodoni Moda + Jost**
+  appliquées (fontsource 5.3.1, sous-ensemble latin, 127 Ko pour les trois
+  fichiers). Nom, navigation (une ligne à 1024 px) et pages vérifiés.
+- **Numéros** : « N° » des cartels de la galerie et des pages, « 03 / 16 »,
+  numéros de détail de la matière, numéros des œuvres dans la liste du
+  formulaire : retirés. L'index en fin de galerie numérote par rang
+  (01 à 15). `Cartel.tsx` (utilisé seulement par l'ancienne ouverture)
+  supprimé.
+- **Page L'artiste** : chaque phrase a sa source en commentaire (champs
+  des fiches, mention des diptyques, signature, certificat validé) ;
+  trois phrases de descriptions citées mot pour mot (testé). Biographie et
+  portrait : toujours vides.
+- ***L'origine du cercle*** : retirée des œuvres, de l'accrochage, de
+  `photos.json` et de `public/oeuvres/` ; la source reste dans `assets/`.
+  Son adresse reste servie (page qui renvoie à la galerie, non indexée).
+  Elle était le premier gros plan de la matière et l'œuvre d'arrivée de la
+  visualisation : remplacée par *Horizon d'or* (bande de feuille d'or).
+- **Ouverture sans œuvre** : la photo, son cadrage et le raccord avec le
+  premier gros plan sont retirés (`cadrage.ts` ne garde que la caméra de
+  face). Nouvelle chorégraphie (`intro.ts`, 3,5 s) : la tache de lumière
+  parcourt les lettres gravées de gauche à droite, revient au centre et
+  couvre le nom ; le titre HTML prend le relais à 2,75 s. Repli CSS : un
+  masque en dégradé balaie le nom.
+- Problèmes : lettres gravées 20 px au-dessus du titre HTML au relais
+  (ligne de base du canvas), cône du faisceau démesuré à la fin
+  (`BUGS_AND_FIXES.md`, n° 24 et 25). Captures dans le défilement : les
+  vignettes voisines manquaient dans les captures pleine page (chargement
+  différé), présentes une fois la page défilée : pas un défaut.
+- Vérifié : voir `PROJECT_REVIEW.md`, « Retours du 18 décembre 2026 ».
