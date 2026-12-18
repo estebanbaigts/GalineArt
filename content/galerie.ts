@@ -28,7 +28,6 @@ export const accrochage: Salle[] = [
   { mise: 'gauche', oeuvres: ['tondo-dore-strie'], clair: true },
   { mise: 'centre', oeuvres: ['nuit-sombre'] },
   { mise: 'droite', oeuvres: ['nuit-d-hiver'] },
-  { mise: 'gauche', oeuvres: ['l-origine-du-cercle'] },
   { mise: 'duo', oeuvres: ['cercle-bas-relief', 'soleil-noir'] },
   { mise: 'centre', oeuvres: ['resonance'] },
   { mise: 'droite', oeuvres: ['boule-de-feu'] },

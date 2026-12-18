@@ -6,10 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Matiere } from '@/components/scenes/matiere/Matiere';
 import { doux, mesurer, placer, reveler, type MesureDetail } from '@/components/scenes/matiere/moteur';
 import { webglDisponible } from '@/components/visionneuse/rendu-webgl';
-import type { Oeuvre } from '@/content/oeuvres';
-import { native, photo as photoDe } from '@/lib/photos';
-import { approche, cadrageDuRect, transformCss, type Cadrage, type Rect } from './cadrage';
-import { DUREE_INTRO, etatIntro } from './intro';
+import type { Cadrage } from './cadrage';
+import { DUREE_INTRO, etatIntro, RELAIS } from './intro';
 import { Ouverture } from './Ouverture';
 import type { Scene3D } from './scene-3d';
 
@@ -35,18 +33,19 @@ declare global {
  * Scènes 01 et 02 de l'accueil : l'entrée dans la galerie, puis la matière.
  *
  * Une seule scène fixe à l'écran pendant le défilement :
- * 1. l'ouverture — en 3D quand c'est possible (scene-3d.ts : la lumière
- *    traverse la salle, la caméra pivote face au mur), sinon la cimaise CSS ;
- * 2. le passage — la caméra s'avance vers la feuille d'or de l'œuvre jusqu'au
- *    gros plan ; la scène « La matière » prend le relais exactement sur ce
- *    cadrage ;
+ * 1. l'ouverture, sans œuvre — en 3D quand c'est possible (scene-3d.ts : la
+ *    lumière traverse la salle et révèle le nom gravé, la caméra pivote face
+ *    au mur, puis le titre HTML prend le relais), sinon en CSS (la lumière
+ *    balaie le nom) ;
+ * 2. le passage — le texte s'efface, la caméra s'avance vers le mur et la
+ *    salle s'éteint ; le premier détail de la matière s'ouvre à la lumière ;
  * 3. la matière — quatre détails, la caméra glisse sur la surface, la
  *    lumière suit le pointeur, chaque détail est révélé par la lumière.
  *
- * Avec « mouvement réduit » (ou sans JavaScript), rien de tout cela : la
- * cimaise, puis les détails à la suite dans la page.
+ * Avec « mouvement réduit » (ou sans JavaScript), rien de tout cela : le
+ * nom, puis les détails à la suite dans la page.
  */
-export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
+export function Entree() {
   const racine = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -58,15 +57,15 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
     const qa = <E extends Element = HTMLElement>(s: string) => [...el.querySelectorAll<E>(s)];
     const scene = q('[data-scene]');
     const canvas = q<HTMLCanvasElement>('[data-canvas]');
-    const figure = q('[data-figure]');
+    const nom = q('[data-intro="nom"]');
+    const mot = q('[data-mot]');
     const matiere = q('[data-matiere]');
+    const ouverture = q('.ouverture');
     const textes = qa('.ouverture [data-texte]');
+    const textesIntro = qa('[data-intro="texte"]');
     const detailsEl = qa('[data-detail]');
     const n = detailsEl.length;
     const total = PASSAGE + n * PAR_DETAIL;
-    const p = photoDe(oeuvre);
-    const proportion = p.hauteur / p.largeur;
-    const largeurCm = oeuvre.format.type === 'tondo' ? oeuvre.format.diametre : (p.largeur / p.hauteur) * oeuvre.format.hauteur;
 
     el.dataset.anime = '';
     el.style.setProperty('--longueur', `${(1 + total) * 100}svh`);
@@ -74,31 +73,26 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
     // avant, recalculent leurs positions.
     ScrollTrigger.refresh();
 
-    // Mesures (refaites au redimensionnement).
+    // Mesures (refaites au redimensionnement). Le cadrage de la scène 3D :
+    // le centre du mot (sans l'approche qui suit sa dernière lettre) et sa
+    // taille de corps.
     let vue = { l: 0, h: 0 };
-    let figRect: Rect = { x: 0, y: 0, l: 1, h: 1 };
-    let face: Cadrage = { cx: 0, cy: 0, largeur: 1 };
+    let cadrage: Cadrage = { cx: 0, cy: 0, largeur: 1 };
     let mesures: MesureDetail[] = [];
     const mesurerTout = () => {
-      figure.style.transform = '';
       const s = scene.getBoundingClientRect();
-      const r = figure.getBoundingClientRect();
+      const r = mot.getBoundingClientRect();
+      const style = getComputedStyle(mot);
+      const approcheFin = parseFloat(style.letterSpacing) || 0;
       vue = { l: s.width, h: s.height };
-      figRect = { x: r.left - s.left, y: r.top - s.top, l: r.width, h: r.height };
-      face = cadrageDuRect(figRect);
+      cadrage = { cx: r.left - s.left + (r.width - approcheFin) / 2, cy: r.top - s.top + r.height / 2, largeur: parseFloat(style.fontSize) };
       mesures = detailsEl.map(mesurer);
     };
     mesurerTout();
-
-    // Fenêtre du premier détail : là où le passage amène l'œuvre.
-    const mesurerFenetre = (): Rect => {
-      const s = scene.getBoundingClientRect();
-      const f = mesures[0]!.fenetre.getBoundingClientRect();
-      return { x: f.left - s.left, y: f.top - s.top, l: f.width, h: f.height };
-    };
-    let fenetre = mesurerFenetre();
-    let centre = { x: fenetre.x + fenetre.l / 2, y: fenetre.y + fenetre.h / 2 };
-    const ouverture = q('.ouverture');
+    // La police du titre arrive après le premier affichage : on remesure.
+    void document.fonts.ready.then(() => {
+      if (!detruit) mesurerTout();
+    });
 
     // État.
     let mode: 'attente' | '3d' | 'css' = 'attente';
@@ -120,32 +114,27 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
       nettoyages.push(() => window.removeEventListener(type, f, o));
     };
 
-    // Intro : la chorégraphie du texte, commune aux deux rendus.
-    const introTexte = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-    introTexte
-      .fromTo(q('[data-intro="nom"]'), { opacity: 0, letterSpacing: '0.3em' }, { opacity: 1, letterSpacing: '0.12em', duration: 1.6 }, 0.9)
-      .fromTo(qa('[data-intro="texte"]'), { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18 }, 2.2);
-
-    let intro: gsap.core.Tween | gsap.core.Timeline | null = null;
-    const finirIntro = () => {
-      intro?.progress(1);
-      introTexte.progress(1);
-    };
+    // Intro. Le premier geste du visiteur la termine d'un coup.
+    let intro: gsap.core.Timeline | null = null;
+    const finirIntro = () => intro?.progress(1);
     for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) ecouter(e, finirIntro, { once: true, passive: true });
 
+    // Rendu CSS : la lumière balaie le nom de gauche à droite (masque
+    // --balayage, bloc Ouverture de globals.css) pendant que les lettres se
+    // resserrent ; puis la signature.
     const demarrerCss = () => {
       mode = 'css';
       el.dataset.mode = 'css';
-      const faisceau = q('[data-faisceau]');
       intro = gsap
-        .timeline({
-          defaults: { ease: 'power2.out' },
-          onComplete: () => gsap.set(faisceau, { maskImage: 'none', webkitMaskImage: 'none' }),
-        })
-        .fromTo(faisceau, { '--faisceau': '0%' }, { '--faisceau': '170%', duration: 2.2, ease: 'power2.inOut' }, 0.2)
-        .fromTo(q('[data-intro="mur"]'), { opacity: 0 }, { opacity: 1, duration: 2, ease: 'power1.inOut' }, 0.3)
-        .fromTo(q('[data-intro="camera"]'), { scale: 1.025 }, { scale: 1, duration: 2.8 }, 0);
-      introTexte.timeScale(1.4).play(0.4);
+        .timeline({ defaults: { ease: 'power2.out' } })
+        .fromTo(q('[data-intro="mur"]'), { opacity: 0 }, { opacity: 1, duration: 2, ease: 'power1.inOut' }, 0.2)
+        .fromTo(
+          nom,
+          { opacity: 0, letterSpacing: '0.3em', '--balayage': '0%' },
+          { opacity: 1, letterSpacing: '0.12em', '--balayage': '135%', duration: 2.2, ease: 'power2.inOut' },
+          0.3,
+        )
+        .fromTo(textesIntro, { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18 }, 1.9);
     };
 
     // Gros plans de la matière : à l'arrivée, seul le premier est demandé
@@ -160,12 +149,17 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
     const minuterie = setTimeout(rapprocher, (DUREE_INTRO + 1.5) * 1000);
     nettoyages.push(() => clearTimeout(minuterie));
 
+    // Rendu 3D : l'horloge de la chorégraphie (intro.ts) ; le titre HTML
+    // prend le relais des lettres gravées, puis la signature paraît.
     const demarrer3d = (s: Scene3D) => {
       scene3d = s;
       mode = '3d';
       el.dataset.mode = '3d';
-      intro = gsap.to(horloge, { t: DUREE_INTRO, duration: DUREE_INTRO, ease: 'none' });
-      introTexte.play(0);
+      intro = gsap
+        .timeline()
+        .to(horloge, { t: DUREE_INTRO, duration: DUREE_INTRO, ease: 'none' }, 0)
+        .fromTo(nom, { opacity: 0 }, { opacity: 1, duration: DUREE_INTRO - RELAIS, ease: 'power1.inOut' }, RELAIS)
+        .fromTo(textesIntro, { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18, ease: 'power2.out' }, RELAIS + 0.25);
     };
 
     // Scène 3D : seulement si WebGL existe et si la connexion n'est ni lente
@@ -173,20 +167,18 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
     const connexion = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const economie = connexion?.saveData === true || /(^|-)(2g|3g)$/.test(connexion?.effectiveType ?? '');
     if (webglDisponible() && !economie) {
-      const police = getComputedStyle(q('[data-intro="nom"]')).fontFamily;
-      // Même format que la photo déjà choisie par le navigateur : la texture
-      // est alors la photo du premier gros plan, déjà en cours de chargement.
-      const format = figure.querySelector('img')?.currentSrc.endsWith('.avif') ? 'avif' : 'webp';
+      const police = getComputedStyle(nom).fontFamily;
       const delai = new Promise<null>((ok) => setTimeout(() => ok(null), ATTENTE_3D));
       const creation = import('./scene-3d')
         .then(({ creerScene3D }) =>
-          creerScene3D(canvas, { photo: native(oeuvre.slug, p, format), largeurCm, proportion, police }, () => {
+          creerScene3D(canvas, { police }, () => {
             // Contexte WebGL perdu : on repasse au rendu CSS, sans recharger.
             scene3d?.detruire();
             scene3d = null;
             mode = 'css';
             el.dataset.mode = 'css';
             finirIntro();
+            gsap.set([nom, ...textesIntro], { opacity: 1 });
           }),
         )
         .catch(() => null);
@@ -258,11 +250,7 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
     el.addEventListener('click', surClic);
     nettoyages.push(() => el.removeEventListener('click', surClic));
 
-    const observateur = new ResizeObserver(() => {
-      mesurerTout();
-      fenetre = mesurerFenetre();
-      centre = { x: fenetre.x + fenetre.l / 2, y: fenetre.y + fenetre.h / 2 };
-    });
+    const observateur = new ResizeObserver(mesurerTout);
     observateur.observe(scene);
     nettoyages.push(() => observateur.disconnect());
 
@@ -295,42 +283,32 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
       lumiere.x += (cibleL.x - lumiere.x) * 0.07;
       lumiere.y += (cibleL.y - lumiere.y) * 0.07;
 
-      // 1. Passage : l'œuvre s'approche jusqu'au cadrage du premier détail.
-      const cadrage = approche(face, m0.depart, centre, m0.l, proportion, doux(passage));
-      const fondu = doux((passage - 0.78) / 0.22); // la matière prend le relais
+      // 1. Passage : le texte s'efface, la salle s'éteint, la matière s'ouvre.
+      const effacement = String(1 - doux(passage / 0.35));
+      for (const t of textes) t.style.opacity = effacement;
+      const extinction = doux((passage - 0.3) / 0.5);
+      canvas.style.opacity = String(1 - extinction);
+      ouverture.style.opacity = String(1 - extinction);
+      const fondu = doux((passage - 0.5) / 0.45);
       matiere.style.opacity = String(fondu);
       matiere.style.pointerEvents = fondu > 0.5 ? '' : 'none';
       scene.dataset.etape = fondu >= 1 ? 'matiere' : 'ouverture';
-      const effacement = String(1 - doux(passage / 0.35));
-      for (const t of textes) t.style.opacity = effacement;
-      // Le cadre se resserre sur la fenêtre de la matière.
-      const k = doux((passage - 0.5) / 0.45);
-      const cadre =
-        k > 0
-          ? `inset(${fenetre.y * k}px ${(vue.l - fenetre.x - fenetre.l) * k}px ${(vue.h - fenetre.y - fenetre.h) * k}px ${fenetre.x * k}px)`
-          : '';
-      canvas.style.clipPath = cadre;
-      ouverture.style.clipPath = cadre;
 
-      if (fondu < 1) {
-        if (mode === '3d' && scene3d) {
-          canvas.style.visibility = '';
-          if (survol) {
-            parallaxe.x += (pointeur.nx - parallaxe.x) * 0.04;
-            parallaxe.y += (pointeur.ny - parallaxe.y) * 0.04;
-          }
-          const e = etatIntro(horloge.t, cadrage, largeurCm);
-          const calme = 1 - passage;
-          e.orbite.lacet += parallaxe.x * 0.026 * calme;
-          e.orbite.tangage += parallaxe.y * 0.016 * calme;
-          e.faisceau *= calme;
-          e.lettres *= calme;
-          e.halo *= 1 - passage * 0.7;
-          if (passage > 0) e.revele = 1;
-          scene3d.dessiner(e, { ...vue, dpr: Math.min(window.devicePixelRatio || 1, 1.75) });
-        } else if (mode === 'css') {
-          figure.style.transform = passage > 0 ? transformCss(figRect, cadrage) : '';
+      if (extinction < 1 && mode === '3d' && scene3d) {
+        canvas.style.visibility = '';
+        if (survol) {
+          parallaxe.x += (pointeur.nx - parallaxe.x) * 0.04;
+          parallaxe.y += (pointeur.ny - parallaxe.y) * 0.04;
         }
+        const e = etatIntro(horloge.t, cadrage, scene3d.motCm);
+        const calme = 1 - passage;
+        e.orbite.lacet += parallaxe.x * 0.026 * calme;
+        e.orbite.tangage += parallaxe.y * 0.016 * calme;
+        // La caméra s'avance vers le mur.
+        e.orbite.recul *= 1 - 0.5 * doux(passage);
+        e.faisceau *= calme;
+        e.halo *= 1 - passage * 0.6;
+        scene3d.dessiner(e, { ...vue, dpr: Math.min(window.devicePixelRatio || 1, 1.75) });
       } else if (mode === '3d') {
         canvas.style.visibility = 'hidden';
       }
@@ -338,7 +316,8 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
       // 2. Matière.
       if (fondu > 0) {
         mesures.forEach((d, i) => {
-          const r = i === 0 ? 1 : (m - (i - REVELATION)) / REVELATION;
+          // Le premier détail s'ouvre pendant le passage ; les suivants, chacun depuis le précédent.
+          const r = i === 0 ? fondu : (m - (i - REVELATION)) / REVELATION;
           const suivante = i + 1 < n ? borne((m - (i + 1 - REVELATION)) / REVELATION) : 0;
           reveler(d, borne(r), lumiere);
           if (r <= 0) return;
@@ -354,18 +333,17 @@ export function Entree({ oeuvre }: { oeuvre: Oeuvre }) {
       cancelAnimationFrame(raf);
       nettoyages.forEach((f) => f());
       intro?.kill();
-      introTexte.kill();
       scene3d?.detruire();
       delete el.dataset.anime;
       delete el.dataset.mode;
     };
-  }, [oeuvre]);
+  }, []);
 
   return (
     <section ref={racine} id="accueil" aria-labelledby="titre-galine" className="scenes-accueil">
       <div className="entree-scene" data-scene>
         <canvas data-canvas aria-hidden="true" className="entree-canvas" />
-        <Ouverture oeuvre={oeuvre} />
+        <Ouverture />
         <Matiere />
       </div>
     </section>

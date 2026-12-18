@@ -102,18 +102,6 @@
     "ecartProportion": -4.8,
     "pixelsParCm": 9.1
   },
-  "l-origine-du-cercle": {
-    "largeur": 1151,
-    "hauteur": 1164,
-    "largeurs": [
-      480,
-      960,
-      1151
-    ],
-    "transparent": true,
-    "ecartProportion": 1.1,
-    "pixelsParCm": 11.5
-  },
   "cercle-bas-relief": {
     "largeur": 1082,
     "hauteur": 1082,

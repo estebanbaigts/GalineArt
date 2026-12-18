@@ -207,21 +207,6 @@ export const oeuvres: Oeuvre[] = [
     photo: { source: '09-nuit-d-hiver.jpg', fond: 'blanc', traitement: 'recadrage' },
   },
   {
-    numero: 10,
-    slug: 'l-origine-du-cercle',
-    titre: 'L’origine du cercle',
-    presentation: 'Œuvre originale',
-    composition: 'Tondo',
-    palette: 'Noir et or',
-    format: { type: 'tondo', diametre: 100 },
-    materiaux: 'Châssis entoilé, texture en matière naturelle, peinture acrylique et feuille d’or',
-    description:
-      'Une bande verticale de feuille d’or traverse le cercle noir. La lumière souligne les stries de la matière et fait varier les reflets.',
-    prix: 1100,
-    alt: 'Tondo noir strié traversé de haut en bas par une bande verticale de feuille d’or.',
-    photo: { source: '10-l-origine-du-cercle.jpg', fond: 'blanc', traitement: 'detourage-rond' },
-  },
-  {
     numero: 11,
     slug: 'cercle-bas-relief',
     titre: 'Cercle bas-relief',
@@ -316,6 +301,17 @@ export const oeuvres: Oeuvre[] = [
     photo: { source: '16-visage-dans-l-invisible.jpg', fond: 'blanc', traitement: 'recadrage' },
   },
 ];
+
+/**
+ * Œuvres retirées du site. *L’origine du cercle* (fiche n° 10) a été vendue :
+ * l'utilisateur l'a signalé le 18 décembre 2026 et a demandé de la retirer.
+ * Son adresse mène à la galerie, sans mention de vente. Sa photographie
+ * d'origine reste dans assets/oeuvres/source/ (archive) ; elle n'est plus
+ * publiée.
+ */
+export const retirees: { slug: string; titre: string }[] = [{ slug: 'l-origine-du-cercle', titre: 'L’origine du cercle' }];
+
+export const oeuvreRetiree = (slug: string) => retirees.find((r) => r.slug === slug);
 
 export const oeuvreParSlug = (slug: string) => oeuvres.find((o) => o.slug === slug);
 

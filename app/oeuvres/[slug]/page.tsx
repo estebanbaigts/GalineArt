@@ -6,7 +6,18 @@ import { NavigationClavier } from '@/components/oeuvre/NavigationClavier';
 import { Photo } from '@/components/oeuvre/Photo';
 import { PrechargerSuivante } from '@/components/oeuvre/PrechargerSuivante';
 import { Visionneuse } from '@/components/visionneuse/Visionneuse';
-import { dimensions, ligneDimensions, oeuvreParAncienSlug, oeuvreParSlug, oeuvres, prix, voisines, type Oeuvre } from '@/content/oeuvres';
+import {
+  dimensions,
+  ligneDimensions,
+  oeuvreParAncienSlug,
+  oeuvreParSlug,
+  oeuvreRetiree,
+  oeuvres,
+  prix,
+  retirees,
+  voisines,
+  type Oeuvre,
+} from '@/content/oeuvres';
 import { site } from '@/content/site';
 import { photo } from '@/lib/photos';
 
@@ -14,15 +25,18 @@ type Params = { slug: string };
 
 export const dynamicParams = false;
 
-/** Les adresses des titres précédents (ex. /oeuvres/l-eclipse/) mènent à l'œuvre renommée. */
+/**
+ * Les adresses des titres précédents (ex. /oeuvres/l-eclipse/) mènent à
+ * l'œuvre renommée ; celles des œuvres retirées, à la galerie.
+ */
 export function generateStaticParams(): Params[] {
-  return oeuvres.flatMap((o) => [o.slug, ...(o.anciensSlugs ?? [])]).map((slug) => ({ slug }));
+  return [...oeuvres.flatMap((o) => [o.slug, ...(o.anciensSlugs ?? [])]), ...retirees.map((r) => r.slug)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const o = oeuvreParSlug(slug);
-  if (!o) return oeuvreParAncienSlug(slug) ? { robots: { index: false } } : {};
+  if (!o) return oeuvreParAncienSlug(slug) || oeuvreRetiree(slug) ? { robots: { index: false } } : {};
   return {
     title: o.titre,
     description: o.description || `${o.titre}, ${o.presentation.toLowerCase()} de Galine. ${dimensions(o.format)}.`,
@@ -47,6 +61,7 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
   if (!o) {
     const renommee = oeuvreParAncienSlug(slug);
     if (renommee) return <Redirection oeuvre={renommee} />;
+    if (oeuvreRetiree(slug)) return <VersGalerie />;
     notFound();
   }
   const { precedente, suivante } = voisines(o.slug);
@@ -165,11 +180,27 @@ function Voisine({ oeuvre: o, sens }: { oeuvre: Oeuvre; sens: 'prev' | 'next' })
 }
 
 /**
- * Ancienne adresse d'une œuvre renommée. L'export statique n'a pas de
+ * Adresse d'une œuvre retirée du site. L'export statique n'a pas de
  * redirection côté serveur : une balise meta « refresh » (hissée dans
- * l'en-tête par React) renvoie vers la nouvelle adresse, avec un lien pour
- * qui l'aurait désactivée.
+ * l'en-tête par React) renvoie vers la galerie, avec un lien pour qui
+ * l'aurait désactivée.
  */
+function VersGalerie() {
+  const cible = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/#galerie`;
+  return (
+    <div className="mx-auto max-w-xl px-5 py-40">
+      <meta httpEquiv="refresh" content={`0; url=${cible}`} />
+      <p className="font-serif text-2xl">
+        Cette œuvre n’est plus présentée.{' '}
+        <Link href="/#galerie" className="lien">
+          Voir la galerie
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+/** Ancienne adresse d'une œuvre renommée : même principe que VersGalerie. */
 function Redirection({ oeuvre: o }: { oeuvre: Oeuvre }) {
   const cible = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/oeuvres/${o.slug}/`;
   return (

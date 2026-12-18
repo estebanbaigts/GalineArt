@@ -28,7 +28,7 @@ export type Detail = {
 };
 
 export const details: Detail[] = [
-  { oeuvre: 'l-origine-du-cercle', nom: 'Feuille d’or', source: 'materiaux', depart: [0.5, 0.3], arrivee: [0.535, 0.7] },
+  { oeuvre: 'horizon-d-or', nom: 'Feuille d’or', source: 'materiaux', depart: [0.24, 0.52], arrivee: [0.74, 0.5] },
   { oeuvre: 'feu-d-interieur', nom: 'Cire végétale naturelle', source: 'materiaux', depart: [0.47, 0.22], arrivee: [0.4, 0.68] },
   { oeuvre: 'cercle-bas-relief', nom: 'Noir mat et noir brillant', source: 'palette', depart: [0.28, 0.3], arrivee: [0.62, 0.66] },
   { oeuvre: 'nuit-sombre', nom: 'Bleu, noir et gris', source: 'palette', depart: [0.3, 0.2], arrivee: [0.34, 0.78] },

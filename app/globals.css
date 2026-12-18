@@ -211,121 +211,74 @@
 }
 
 /*
-  Ouverture « La cimaise ».
-
-  Téléphone et écran en hauteur : l'œuvre en haut, grande, puis le nom, le
-  cartel et l'invitation, alignés sur le bord gauche de l'œuvre.
-  Écran en largeur (dès 5:4, téléphone à l'horizontale compris) : l'œuvre au
-  centre du mur, le nom dans la marge gauche, le cartel à droite, à hauteur
-  de lecture (bas de l'œuvre), l'invitation sous l'œuvre.
-  --oeuvre : largeur de l'œuvre ; la taille du nom en découle pour qu'il
-  tienne toujours dans sa marge.
+  Ouverture : le nom seul, au centre de la salle (aucune œuvre au
+  lancement). La signature et le sous-titre dessous, l'invitation en bas de
+  l'écran. --balayage : bord de la lumière qui découvre le nom en rendu CSS
+  (Entree.tsx l'anime de 0 % à 135 % ; au repos, tout le nom est visible).
 */
-.cimaise {
-  --oeuvre: min(86vw, 54svh);
+.ouverture-centre {
   display: grid;
-  grid-template-columns: min(100%, max(var(--oeuvre), 19rem));
-  justify-content: center;
-  align-content: start;
-  row-gap: 2.25rem;
+  justify-items: center;
+  align-content: center;
   min-height: 100svh;
-  padding: 5.5rem 1.25rem 3rem;
+  padding: 6rem 1.25rem 7rem;
+  text-align: center;
 }
 
-.cimaise-oeuvre {
-  width: var(--oeuvre);
-  justify-self: center;
+.ouverture-nom {
+  --balayage: 135%;
+  margin: 0;
+  /* L'approche s'ajoute aussi après la dernière lettre : on la compense à
+     gauche pour que le mot soit centré à l'œil. */
+  padding-left: 0.12em;
+  font-size: clamp(3.1rem, 15vw, 10rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
 }
 
-.cimaise-nom h1 {
-  font-size: clamp(3rem, 14vw, 6rem);
+.ouverture-signature {
+  margin-top: 1.1em;
+  font-size: clamp(1.2rem, 4.6vw, 1.9rem);
+  line-height: 1.35;
+  color: rgb(236 231 222 / 0.9);
 }
 
-.cimaise-signature {
-  font-size: clamp(1.3rem, 5.4vw, 1.9rem);
+.ouverture-sous {
+  max-width: 34ch;
+  margin-top: 1.1rem;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-pierre);
 }
 
-.cimaise-cartel {
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--color-trait);
+.ouverture-entrer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.25rem, 5svh, 3rem);
+  text-align: center;
 }
 
 .ouverture-mur {
-  background: radial-gradient(ellipse 70% 48% at 50% 34%, rgb(236 231 222 / 0.05), transparent 72%);
+  background: radial-gradient(ellipse min(60vw, 46rem) min(42svh, 26rem) at 50% 46%, rgb(236 231 222 / 0.06), transparent);
 }
 
-@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
-  .cimaise {
-    --oeuvre: min(72svh, 40vw, calc(100svh - 9rem));
-    --marge: calc((100vw - var(--oeuvre)) / 2);
-    grid-template-columns: minmax(0, 1fr) var(--oeuvre) minmax(0, 1fr);
-    grid-template-rows: minmax(4.5rem, 1fr) auto minmax(4rem, 1fr);
-    justify-content: stretch;
-    align-content: stretch;
-    column-gap: clamp(1.5rem, 4vw, 4.5rem);
-    row-gap: 0;
-    height: 100svh;
-    padding: 0 clamp(1.25rem, 3vw, 3rem);
-  }
-
-  .cimaise-oeuvre {
-    grid-area: 2 / 2;
-  }
-
-  .cimaise-nom {
-    grid-area: 2 / 1;
-    align-self: center;
-    translate: 0 -6%;
-  }
-
-  /* Instrument Serif est étroite : le nom peut grandir sans sortir de sa marge. */
-  .cimaise-nom h1 {
-    font-size: clamp(2.2rem, calc(var(--marge) / 5.3), 7rem);
-  }
-
-  .cimaise-signature {
-    font-size: clamp(1.05rem, calc(var(--marge) / 19), 1.9rem);
-  }
-
-  .cimaise-cartel {
-    grid-area: 2 / 3;
-    align-self: end;
-    max-width: 17rem;
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .cimaise-entrer {
-    grid-area: 3 / 2;
-    align-self: end;
-    justify-self: center;
-    padding-bottom: clamp(0.5rem, 3svh, 2rem);
-  }
-
-  .ouverture-mur {
-    background: radial-gradient(ellipse calc(var(--oeuvre) * 1.05) calc(var(--oeuvre) * 0.8) at 50% 44%, rgb(236 231 222 / 0.05), transparent);
-  }
-}
-
-/* Écran large mais bas (téléphone à l'horizontale) : moins de texte dans la
-   marge. */
-@media (min-aspect-ratio: 5/4) and (max-height: 520px) {
-
-  .cimaise-nom p:last-child,
-  .cimaise-cartel .lien {
-    display: none;
-  }
+/* Rendu CSS animé : la lumière découvre le nom de gauche à droite. */
+.scenes-accueil[data-mode="css"] .ouverture-nom {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--balayage) - 35%), transparent var(--balayage));
+  mask-image: linear-gradient(to right, #000 calc(var(--balayage) - 35%), transparent var(--balayage));
 }
 
 /*
   Scènes 01 et 02 de l'accueil (components/scenes/entree/Entree.tsx).
 
-  Sans animation (mouvement réduit, sans JavaScript) : la cimaise, puis les
+  Sans animation (mouvement réduit, sans JavaScript) : le nom, puis les
   détails de la matière à la suite. Animée ([data-anime]) : une scène fixe à
-  l'écran (sticky) pendant --longueur de défilement ; la cimaise et la
+  l'écran (sticky) pendant --longueur de défilement ; l'ouverture et la
   matière s'y superposent. [data-mode="3d"] : le canvas dessine la salle et
-  l'œuvre ; la figure reste dans la page (lecteurs d'écran, mesures), mais
-  invisible.
+  le nom gravé ; le titre HTML prend le relais à la fin de l'intro.
 */
 .ouverture {
   position: relative;
@@ -366,50 +319,8 @@
   display: block;
 }
 
-.scenes-accueil[data-mode="3d"] [data-figure] {
-  opacity: 0;
-}
-
 .scenes-accueil[data-mode="3d"] .ouverture-mur {
   display: none;
-}
-
-/* Passage en rendu CSS : la figure s'agrandit depuis son coin. */
-.scenes-accueil[data-mode="css"] [data-figure] {
-  transform-origin: 0 0;
-  will-change: transform;
-}
-
-/* Écran en hauteur, scène fixe : la cimaise ne défile plus (le défilement
-   fait avancer la caméra), elle doit tenir dans un écran. L'œuvre prend la
-   hauteur qui reste une fois le texte posé (--nom reprend les tailles du
-   bloc Ouverture) ; le cartel se réduit au titre, aux dimensions et au lien ;
-   l'invitation disparaît, le geste naturel étant de faire défiler. */
-@media not all and (min-aspect-ratio: 5/4) and (min-width: 640px) {
-  .scenes-accueil[data-anime] .cimaise {
-    --nom: calc(0.9 * clamp(3rem, 14vw, 6rem) + 3.65 * clamp(1.3rem, 5.4vw, 1.9rem) + 3.9rem);
-    --oeuvre: min(86vw, 54svh, calc(100svh - 17rem - var(--nom)));
-    row-gap: 1.25rem;
-    padding-bottom: 1.25rem;
-  }
-
-  .scenes-accueil[data-anime] .cimaise-cartel {
-    padding-top: 1rem;
-  }
-
-  .scenes-accueil[data-anime] .cimaise-cartel :is(.rubrique, .titre-oeuvre + p),
-  .scenes-accueil[data-anime] .cimaise-entrer {
-    display: none;
-  }
-
-  .scenes-accueil[data-anime] .cimaise-cartel .titre-oeuvre {
-    margin-top: 0;
-    font-size: 1.6rem;
-  }
-
-  .scenes-accueil[data-anime] .cimaise-cartel .titre-oeuvre ~ p {
-    margin-top: 0.25rem;
-  }
 }
 
 /*
@@ -1749,19 +1660,8 @@ textarea.formulaire-champ {
   Uniquement avec JavaScript (classe .js) et sans « mouvement réduit ».
   Si le script de l'intro ne démarre pas, .intro-off rend tout visible
   (voir le script de démarrage dans app/layout.tsx).
-
-  Le faisceau : un masque radial venu du haut de l'œuvre. À l'intérieur,
-  opacité 1 (la photo telle quelle) ; au-delà, l'obscurité du fond.
-  --faisceau va de 0 % à 170 % (Ouverture.tsx) : alors le cœur opaque, à
-  55 % du rayon, couvre toute l'œuvre et le masque est retiré.
 */
 @media (prefers-reduced-motion: no-preference) {
-  html.js:not(.intro-off) .ouverture [data-faisceau] {
-    --faisceau: 0%;
-    -webkit-mask-image: radial-gradient(ellipse var(--faisceau) calc(var(--faisceau) * 1.15) at 50% 30%, #000 55%, transparent 100%);
-    mask-image: radial-gradient(ellipse var(--faisceau) calc(var(--faisceau) * 1.15) at 50% 30%, #000 55%, transparent 100%);
-  }
-
   html.js:not(.intro-off) .ouverture [data-intro="mur"] {
     opacity: 0;
   }

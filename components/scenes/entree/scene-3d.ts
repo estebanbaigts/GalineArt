@@ -4,28 +4,27 @@ import { cameraDeFace, type Cadrage } from './cadrage';
 /**
  * La salle de l'ouverture, en 3D (Three.js, chargé à la demande).
  *
- * Unités : le centimètre. Le mur est le plan z = 0 ; l'œuvre, plane, est
- * accrochée à 5 cm devant, centrée à l'origine ; le sol est 155 cm plus bas.
- * Un faisceau venu du haut à gauche traverse l'air et se pose en un point du
- * mur. Le nom GALINE est gravé sur le mur : on ne le voit que là où passe la
- * lumière.
+ * Unités : le centimètre. Le mur est le plan z = 0 ; le sol est 155 cm plus
+ * bas. Un faisceau venu du haut à gauche traverse l'air et se pose en un
+ * point du mur. Le nom GALINE est gravé sur le mur, centré à l'origine : on
+ * ne le voit que là où passe la lumière.
  *
- * Règle de lumière : l'œuvre n'est jamais éclairée, seulement découverte.
- * Son facteur vaut 1 dans le faisceau (pixels de la photographie intacts,
- * lus et écrits sans conversion de couleur) et 0 dans l'obscurité. La
- * lumière ajoutée ne touche que le mur, le sol et l'air ; l'œuvre est
- * dessinée en dernier, par-dessus le faisceau. Aucun relief n'est simulé.
+ * Aucune œuvre dans cette salle (décision du 18 décembre 2026 : « pas de
+ * tableau au lancement ») : le faisceau ne révèle que le nom. La caméra se
+ * règle sur le titre HTML (même police, même approche, même place), qui
+ * prend le relais des lettres gravées à la fin de l'intro.
  */
 
 export type EtatScene = {
-  /** Cadrage de l'œuvre vue de face (voir cadrage.ts). */
+  /**
+   * Cadrage du nom vu de face (voir cadrage.ts) : son centre à l'écran et,
+   * comme largeur de référence, la taille de corps du titre HTML en pixels.
+   */
   cadrage: Cadrage;
   /** Écart à la vue de face : lacet et tangage en radians, recul (1 = distance de face). */
   orbite: { lacet: number; tangage: number; recul: number };
-  /** Tache de lumière sur le mur, en cm (origine au centre de l'œuvre). */
+  /** Tache de lumière sur le mur, en cm (origine au centre du nom). */
   lumiere: { x: number; y: number; rayon: number };
-  /** 0 : l'œuvre n'est visible que dans la tache ; 1 : entièrement découverte. */
-  revele: number;
   /** Intensité du volume du faisceau dans l'air (0 à 1). */
   faisceau: number;
   /** Visibilité des lettres gravées (0 à 1), toujours multipliée par la lumière. */
@@ -37,11 +36,20 @@ export type EtatScene = {
 export type Vue3D = { l: number; h: number; dpr: number };
 
 export interface Scene3D {
+  /** Largeur du mot GALINE gravé, en cm. */
+  motCm: number;
   dessiner(e: EtatScene, vue: Vue3D): void;
   detruire(): void;
 }
 
 export const FOV = 30;
+
+/** Texture des lettres : 2048 × 512 px sur une plaque de 560 × 140 cm. */
+const PLAQUE_CM = 560;
+const TEXTURE_PX = 2048;
+const CORPS_PX = 330;
+/** Taille de corps des lettres gravées, en cm : la référence du cadrage. */
+export const CORPS_CM = (CORPS_PX * PLAQUE_CM) / TEXTURE_PX;
 
 const NUIT = '0.047, 0.043, 0.039';
 const IVOIRE = '0.925, 0.906, 0.871';
@@ -98,28 +106,9 @@ const fragmentLettres = /* glsl */ `
   varying vec2 vUv;
   void main() {
     float a = texture2D(uLettres, vUv).a;
-    float l = a * uVisible * tache(vMonde.xy) * 0.12;
+    // Au cœur de la tache, presque l'ivoire du titre HTML qui prendra le relais.
+    float l = a * uVisible * tache(vMonde.xy) * 0.9;
     gl_FragColor = vec4(vec3(${IVOIRE}) * l, 1.0);
-  }
-`;
-
-// Œuvre : facteur 1 dans la lumière, rien d'ajouté. uRevele = 1 : partout 1.
-// Hors de la lumière, elle tend vers le noir du mur (et non vers le noir
-// absolu, qui dessinerait sa silhouette avant qu'elle soit éclairée).
-const fragmentOeuvre = /* glsl */ `
-  uniform sampler2D uPhoto;
-  uniform vec3 uLumiere;
-  uniform float uRevele;
-  varying vec3 vMonde;
-  varying vec2 vUv;
-  void main() {
-    vec4 c = texture2D(uPhoto, vUv);
-    float d = distance(vMonde.xy, uLumiere.xy);
-    float dans = 1.0 - smoothstep(uLumiere.z * 0.5, uLumiere.z, d);
-    float f = mix(dans, 1.0, uRevele);
-    // Dans l'obscurité, l'œuvre se confond avec le mur (le noir du site) ;
-    // à f = 1, ce sont exactement les pixels de la photographie.
-    gl_FragColor = vec4(mix(vec3(${NUIT}), c.rgb, f), c.a);
   }
 `;
 
@@ -137,7 +126,8 @@ const vertexFaisceau = /* glsl */ `
     vec3 b = cross(axe, a);
     vec2 cercle = normalize(position.xz);
     vec3 radial = a * cercle.x + b * cercle.y;
-    float r = mix(3.0, uLumiere.z * 0.62, s);
+    // Le cône s'élargit avec la tache, sans devenir une colonne quand elle couvre tout le nom.
+    float r = mix(3.0, min(uLumiere.z, 120.0) * 0.62, s);
     vec3 p = mix(uSource, cible, s) + radial * r;
     vec4 vue = viewMatrix * vec4(p, 1.0);
     vec3 n = normalize(mat3(viewMatrix) * radial);
@@ -160,26 +150,16 @@ const fragmentFaisceau = /* glsl */ `
 `;
 
 /**
- * Photo de l'œuvre, sans requête CORS : elle est sur le même domaine, et le
- * TextureLoader de Three.js (crossOrigin « anonymous ») la téléchargerait une
- * seconde fois au lieu de reprendre celle que la page a déjà chargée.
+ * Lettres GALINE dessinées dans la police du site, pour servir de masque.
+ * Même approche que le titre HTML (0,12 em entre les lettres). Renvoie aussi
+ * la largeur du mot, en pixels de la texture.
  */
-function chargerImage(src: string) {
-  return new Promise<HTMLImageElement>((ok, ko) => {
-    const image = new Image();
-    image.onload = () => ok(image);
-    image.onerror = ko;
-    image.src = src;
-  });
-}
-
-/** Lettres GALINE dessinées dans la police du site, pour servir de masque. */
 async function texteGrave(THREE: typeof T, police: string) {
   const canvas = document.createElement('canvas');
-  canvas.width = 2048;
-  canvas.height = 512;
+  canvas.width = TEXTURE_PX;
+  canvas.height = TEXTURE_PX / 4;
   const ctx = canvas.getContext('2d')!;
-  const taille = 330;
+  const taille = CORPS_PX;
   const font = `400 ${taille}px ${police}`;
   try {
     await document.fonts.load(font, 'GALINE');
@@ -187,41 +167,37 @@ async function texteGrave(THREE: typeof T, police: string) {
     // Police indisponible : le navigateur dessine avec la police de repli.
   }
   ctx.font = font;
-  ctx.textBaseline = 'middle';
+  ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#fff';
+  // Le centre de la boîte de texte (ascendante + descendante de la police,
+  // comme la boîte d'un élément en ligne en CSS) au centre de la texture :
+  // c'est le point que vise le cadrage (centre du titre HTML).
+  const m = ctx.measureText('GALINE');
+  const ligne = canvas.height / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
   const lettres = [...'GALINE'];
-  const approche = taille * 0.12; // même approche que le nom de la cimaise
+  const approche = taille * 0.12; // même approche que le titre HTML
   const largeurs = lettres.map((l) => ctx.measureText(l).width);
   const total = largeurs.reduce((a, b) => a + b, 0) + approche * (lettres.length - 1);
   let x = (canvas.width - total) / 2;
   lettres.forEach((l, i) => {
-    ctx.fillText(l, x, canvas.height / 2);
+    ctx.fillText(l, x, ligne);
     x += largeurs[i]! + approche;
   });
   const texture = new THREE.CanvasTexture(canvas);
   texture.generateMipmaps = true;
   texture.minFilter = THREE.LinearMipmapLinearFilter;
-  return texture;
+  return { texture, largeurPx: total };
 }
 
-export async function creerScene3D(
-  canvas: HTMLCanvasElement,
-  options: { photo: string; largeurCm: number; proportion: number; police: string },
-  surPerte: () => void,
-): Promise<Scene3D> {
+export async function creerScene3D(canvas: HTMLCanvasElement, options: { police: string }, surPerte: () => void): Promise<Scene3D> {
   const THREE = await import('three');
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   // #0c0b0a, le noir du site (couleur sRGB, convertie par Three.js à l'écriture).
   renderer.setClearColor(0x0c0b0a, 1);
 
-  const [image, lettres] = await Promise.all([chargerImage(options.photo), texteGrave(THREE, options.police)]);
-  const photo = new THREE.Texture(image);
-  photo.needsUpdate = true;
-  photo.colorSpace = THREE.NoColorSpace;
-  photo.generateMipmaps = true;
-  photo.minFilter = THREE.LinearMipmapLinearFilter;
-  photo.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const { texture: lettres, largeurPx } = await texteGrave(THREE, options.police);
+  lettres.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 9000);
   const monde = new THREE.Scene();
@@ -257,10 +233,10 @@ export async function creerScene3D(
   sol.rotation.x = -Math.PI / 2;
   sol.position.set(0, -155, 1500);
 
-  // Lettres gravées : 5,6 m de large, centrées derrière l'œuvre.
+  // Lettres gravées : une plaque de 5,6 m de large, le mot centré à l'origine.
   const uLettresVisibles = { value: 0 };
   const plaqueLettres = ajouter(
-    new THREE.PlaneGeometry(560, 140),
+    new THREE.PlaneGeometry(PLAQUE_CM, PLAQUE_CM / 4),
     new THREE.ShaderMaterial({
       vertexShader: vertexMonde,
       fragmentShader: fragmentLettres,
@@ -271,7 +247,7 @@ export async function creerScene3D(
     }),
     1,
   );
-  plaqueLettres.position.set(0, -8, 0.2);
+  plaqueLettres.position.set(0, 0, 0.2);
 
   // Faisceau.
   const uIntensite = { value: 0 };
@@ -289,23 +265,6 @@ export async function creerScene3D(
     2,
   );
 
-  // L'œuvre, dessinée en dernier et par-dessus tout.
-  const uRevele = { value: 0 };
-  const hauteurCm = options.largeurCm * options.proportion;
-  const oeuvre = ajouter(
-    new THREE.PlaneGeometry(options.largeurCm, hauteurCm),
-    new THREE.ShaderMaterial({
-      vertexShader: vertexMonde,
-      fragmentShader: fragmentOeuvre,
-      uniforms: { uPhoto: { value: photo }, uLumiere, uRevele },
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-    }),
-    3,
-  );
-  oeuvre.position.set(0, 0, 5);
-
   const perte = (e: Event) => {
     e.preventDefault();
     surPerte();
@@ -317,6 +276,7 @@ export async function creerScene3D(
   const decalage = new THREE.Vector3();
 
   return {
+    motCm: (largeurPx * PLAQUE_CM) / TEXTURE_PX,
     dessiner(e, vue) {
       if (vue.l !== taille.l || vue.h !== taille.h || vue.dpr !== taille.dpr) {
         taille = { ...vue };
@@ -325,9 +285,9 @@ export async function creerScene3D(
         camera.aspect = vue.l / vue.h;
         camera.updateProjectionMatrix();
       }
-      // L'œuvre est à 5 cm du mur : la caméra de face vise le plan de l'œuvre.
-      const face = cameraDeFace(e.cadrage, options.largeurCm, vue, FOV);
-      cible.set(face.x, face.y, 5);
+      // La caméra de face vise le plan des lettres.
+      const face = cameraDeFace(e.cadrage, CORPS_CM, vue, FOV);
+      cible.set(face.x, face.y, 0.2);
       decalage
         .set(0, 0, face.z * e.orbite.recul)
         .applyAxisAngle(new THREE.Vector3(1, 0, 0), -e.orbite.tangage)
@@ -339,14 +299,12 @@ export async function creerScene3D(
 
       uLumiere.value.set(e.lumiere.x, e.lumiere.y, e.lumiere.rayon);
       uHalo.value = e.halo;
-      uRevele.value = e.revele;
       uIntensite.value = e.faisceau;
       uLettresVisibles.value = e.lettres;
       renderer.render(monde, camera);
     },
     detruire() {
       canvas.removeEventListener('webglcontextlost', perte);
-      photo.dispose();
       lettres.dispose();
       materiaux.forEach((m) => m.dispose());
       geometries.forEach((g) => g.dispose());

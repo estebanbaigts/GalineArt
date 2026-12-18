@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/architecture/' },
 };
 
-/** Œuvre présentée à l'arrivée, celle de l'ouverture du site. */
-const INITIALE = 'l-origine-du-cercle';
+/** Œuvre présentée à l'arrivée (celle du premier gros plan de « La matière »). */
+const INITIALE = 'horizon-d-or';
 
 /**
  * Scène 04, « L'art dans l'architecture ». Aucune photographie d'œuvre
