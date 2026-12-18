@@ -151,10 +151,10 @@ const fragmentFaisceau = /* glsl */ `
 
 /**
  * Lettres GALINE dessinées dans la police du site, pour servir de masque.
- * Même approche que le titre HTML (0,12 em entre les lettres). Renvoie aussi
- * la largeur du mot, en pixels de la texture.
+ * Même approche que le titre HTML (`approche`, en em, lue sur sa feuille de
+ * style). Renvoie aussi la largeur du mot, en pixels de la texture.
  */
-async function texteGrave(THREE: typeof T, police: string) {
+async function texteGrave(THREE: typeof T, police: string, approcheEm: number) {
   const canvas = document.createElement('canvas');
   canvas.width = TEXTURE_PX;
   canvas.height = TEXTURE_PX / 4;
@@ -175,7 +175,7 @@ async function texteGrave(THREE: typeof T, police: string) {
   const m = ctx.measureText('GALINE');
   const ligne = canvas.height / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
   const lettres = [...'GALINE'];
-  const approche = taille * 0.12; // même approche que le titre HTML
+  const approche = taille * approcheEm;
   const largeurs = lettres.map((l) => ctx.measureText(l).width);
   const total = largeurs.reduce((a, b) => a + b, 0) + approche * (lettres.length - 1);
   let x = (canvas.width - total) / 2;
@@ -189,14 +189,18 @@ async function texteGrave(THREE: typeof T, police: string) {
   return { texture, largeurPx: total };
 }
 
-export async function creerScene3D(canvas: HTMLCanvasElement, options: { police: string }, surPerte: () => void): Promise<Scene3D> {
+export async function creerScene3D(
+  canvas: HTMLCanvasElement,
+  options: { police: string; approche: number },
+  surPerte: () => void,
+): Promise<Scene3D> {
   const THREE = await import('three');
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   // #0c0b0a, le noir du site (couleur sRGB, convertie par Three.js à l'écriture).
   renderer.setClearColor(0x0c0b0a, 1);
 
-  const { texture: lettres, largeurPx } = await texteGrave(THREE, options.police);
+  const { texture: lettres, largeurPx } = await texteGrave(THREE, options.police, options.approche);
   lettres.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 9000);

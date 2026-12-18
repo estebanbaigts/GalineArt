@@ -23,6 +23,12 @@ const ATTENTE_3D = 1600;
 
 const borne = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
+/** Approche des lettres du nom, en em, telle que la fixe la feuille de style (bloc Ouverture). */
+const approcheEm = (e: Element) => {
+  const style = getComputedStyle(e);
+  return (parseFloat(style.letterSpacing) || 0) / (parseFloat(style.fontSize) || 1);
+};
+
 declare global {
   interface Window {
     __galine?: boolean;
@@ -125,13 +131,14 @@ export function Entree() {
     const demarrerCss = () => {
       mode = 'css';
       el.dataset.mode = 'css';
+      const approche = approcheEm(nom);
       intro = gsap
         .timeline({ defaults: { ease: 'power2.out' } })
         .fromTo(q('[data-intro="mur"]'), { opacity: 0 }, { opacity: 1, duration: 2, ease: 'power1.inOut' }, 0.2)
         .fromTo(
           nom,
-          { opacity: 0, letterSpacing: '0.3em', '--balayage': '0%' },
-          { opacity: 1, letterSpacing: '0.12em', '--balayage': '135%', duration: 2.2, ease: 'power2.inOut' },
+          { opacity: 0, letterSpacing: `${approche + 0.18}em`, '--balayage': '0%' },
+          { opacity: 1, letterSpacing: `${approche}em`, '--balayage': '135%', duration: 2.2, ease: 'power2.inOut' },
           0.3,
         )
         .fromTo(textesIntro, { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18 }, 1.9);
@@ -168,10 +175,12 @@ export function Entree() {
     const economie = connexion?.saveData === true || /(^|-)(2g|3g)$/.test(connexion?.effectiveType ?? '');
     if (webglDisponible() && !economie) {
       const police = getComputedStyle(nom).fontFamily;
+      // Même approche que le titre HTML, pour graver le mot à l'identique.
+      const approche = approcheEm(nom);
       const delai = new Promise<null>((ok) => setTimeout(() => ok(null), ATTENTE_3D));
       const creation = import('./scene-3d')
         .then(({ creerScene3D }) =>
-          creerScene3D(canvas, { police }, () => {
+          creerScene3D(canvas, { police, approche }, () => {
             // Contexte WebGL perdu : on repasse au rendu CSS, sans recharger.
             scene3d?.detruire();
             scene3d = null;

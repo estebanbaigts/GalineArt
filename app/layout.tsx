@@ -5,22 +5,23 @@ import { Pied } from '@/components/site/Pied';
 import { site } from '@/content/site';
 import './globals.css';
 
-// Bodoni Moda (titres, italique pour les œuvres ; graisses 400 à 900 et
-// taille optique variables) et Jost (textes, graisse variable) : licence OFL,
-// hébergées avec le site (app/fonts/OFL.txt). Choisies le 18 décembre 2026,
-// à la place d'Instrument Serif et Instrument Sans.
+// Marcellus (titres, noms et titres d'œuvres ; une seule graisse, romain
+// seul : rien n'y est en italique) et Jost (textes, graisse variable ; son
+// italique sert aux titres d'œuvres cités dans le texte) : licence OFL,
+// hébergées avec le site (app/fonts/OFL.txt). Marcellus remplace Bodoni Moda
+// depuis le 18 décembre 2026 : son grand italique fatiguait la lecture.
 const titre = localFont({
-  src: [
-    { path: './fonts/bodoni-moda-latin-opsz-normal.woff2', style: 'normal' },
-    { path: './fonts/bodoni-moda-latin-opsz-italic.woff2', style: 'italic' },
-  ],
-  variable: '--font-bodoni',
-  weight: '400 900',
+  src: './fonts/marcellus-latin-400-normal.woff2',
+  variable: '--font-marcellus',
+  weight: '400',
   display: 'swap',
 });
 
 const texte = localFont({
-  src: './fonts/jost-latin-wght-normal.woff2',
+  src: [
+    { path: './fonts/jost-latin-wght-normal.woff2', style: 'normal' },
+    { path: './fonts/jost-latin-wght-italic.woff2', style: 'italic' },
+  ],
   variable: '--font-jost',
   weight: '100 900',
   display: 'swap',

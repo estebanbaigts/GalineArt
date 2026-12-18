@@ -119,7 +119,7 @@ function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
           {o.composition} · {dimensions(o.format)}
         </p>
         {editorial && (
-          <p className="mt-7 max-w-[30rem] font-serif text-[1.3rem] leading-snug text-ivoire/85 text-pretty">
+          <p className="mt-7 max-w-[30rem] text-[1.25rem] leading-snug font-light text-ivoire/85 text-pretty">
             {o.description}
           </p>
         )}

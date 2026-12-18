@@ -21,7 +21,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 function Titre({ slug }: { slug: string }) {
   const o = oeuvreParSlug(slug)!;
   return (
-    <Link href={`/oeuvres/${o.slug}/`} className="lien-texte titre-oeuvre">
+    <Link href={`/oeuvres/${o.slug}/`} className="lien-texte titre-cite">
       {o.titre}
     </Link>
   );
@@ -47,7 +47,7 @@ export default function PageArtiste() {
           <h1 id="titre-artiste" className="mt-6 font-serif text-[clamp(2.8rem,6.4vw,6.4rem)] leading-[0.95]">
             {artiste.nom}
           </h1>
-          <p className="mt-4 font-serif text-[clamp(2rem,4vw,3.6rem)] leading-none text-ivoire/85 italic">
+          <p className="mt-4 font-serif text-[clamp(2rem,4vw,3.6rem)] leading-none text-ivoire/85">
             — {artiste.signature}
           </p>
           <p className="mt-10 max-w-[34ch] text-pierre">{site.sousTitre}</p>
@@ -114,7 +114,7 @@ export default function PageArtiste() {
           <h2 id="bio-titre" className="rubrique">
             Biographie
           </h2>
-          <div className="mt-10 grid max-w-[62ch] gap-6 font-serif text-[1.35rem] leading-relaxed text-ivoire/90">
+          <div className="mt-10 grid max-w-[62ch] gap-6 text-[1.3rem] leading-relaxed font-light text-ivoire/90">
             {biographie.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -138,7 +138,7 @@ export default function PageArtiste() {
           {extraits.map(({ o: x, phrase }) => (
             <li key={x.slug}>
               <figure>
-                <blockquote className="font-serif text-[clamp(1.35rem,2vw,1.8rem)] leading-snug text-ivoire/90">
+                <blockquote className="text-[clamp(1.3rem,1.9vw,1.75rem)] leading-snug font-light text-ivoire/90">
                   « {phrase} »
                 </blockquote>
                 <figcaption className="mt-3 text-sm text-pierre">

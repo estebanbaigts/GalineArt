@@ -65,7 +65,7 @@ export function Matiere() {
                 </h3>
                 <p className="mt-5 text-sm text-ivoire/85">
                   Détail de{' '}
-                  <Link href={`/oeuvres/${d.o.slug}/`} className="lien titre-oeuvre text-[1.15rem]">
+                  <Link href={`/oeuvres/${d.o.slug}/`} className="lien titre-cite">
                     {d.o.titre}
                   </Link>
                 </p>

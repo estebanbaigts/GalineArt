@@ -191,7 +191,7 @@ function VersGalerie() {
   return (
     <div className="mx-auto max-w-xl px-5 py-40">
       <meta httpEquiv="refresh" content={`0; url=${cible}`} />
-      <p className="font-serif text-2xl">
+      <p className="text-2xl font-light">
         Cette œuvre n’est plus présentée.{' '}
         <Link href="/#galerie" className="lien">
           Voir la galerie
@@ -208,9 +208,9 @@ function Redirection({ oeuvre: o }: { oeuvre: Oeuvre }) {
     <div className="mx-auto max-w-xl px-5 py-40">
       <meta httpEquiv="refresh" content={`0; url=${cible}`} />
       <p className="rubrique">Œuvre renommée</p>
-      <p className="mt-6 font-serif text-2xl">
+      <p className="mt-6 text-2xl font-light">
         Cette œuvre s’intitule désormais{' '}
-        <Link href={`/oeuvres/${o.slug}/`} className="lien titre-oeuvre">
+        <Link href={`/oeuvres/${o.slug}/`} className="lien titre-cite">
           {o.titre}
         </Link>
         .

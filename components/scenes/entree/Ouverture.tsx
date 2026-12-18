@@ -22,7 +22,7 @@ export function Ouverture() {
           <span data-mot>GALINE</span>
         </h1>
         {/* Une phrase par ligne : la signature se lit comme deux vers. */}
-        <p data-intro="texte" className="ouverture-signature font-serif italic">
+        <p data-intro="texte" className="ouverture-signature font-serif">
           {site.signature.split(/(?<=\.) /).map((phrase) => (
             <span key={phrase} className="block">
               {phrase}

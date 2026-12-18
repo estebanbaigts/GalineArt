@@ -13,7 +13,7 @@ export function Pied() {
         <div>
           <p className="rubrique !text-ivoire/80">{site.nom}</p>
           <p className="mt-4 font-serif text-2xl font-light">
-            {site.artiste} <span className="italic">— {site.signatureArtiste}</span>
+            {site.artiste} — {site.signatureArtiste}
           </p>
           <Coordonnees className="mt-4 text-sm text-pierre" />
         </div>
