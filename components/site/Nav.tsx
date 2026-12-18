@@ -17,22 +17,21 @@ const rubriques: Rubrique[] = [
 ];
 
 /**
- * Sur l'accueil, vrai quand la navigation passe au-dessus d'une séquence
- * claire de la galerie ([data-fond="clair"]), au milieu de son fondu.
+ * Vrai quand la navigation passe au-dessus d'une zone au fond clair
+ * ([data-fond="clair"] : séquence claire de la galerie, page d'une toile
+ * noire), au milieu de son fondu s'il y en a un (data-fondu, en svh).
  */
 function useSousClair(chemin: string) {
   const [clair, setClair] = useState(false);
 
   useEffect(() => {
-    if (chemin !== '/') return;
     const zones = [...document.querySelectorAll<HTMLElement>('[data-fond="clair"]')];
-    if (!zones.length) return;
     let raf = 0;
     const mesurer = () => {
       raf = 0;
       const ligne = 32; // milieu de la barre de navigation
-      const fondu = window.innerHeight * 0.12; // moitié du fondu de 24 svh
       setClair(zones.some((z) => {
+        const fondu = (window.innerHeight * Number(z.dataset.fondu ?? 0)) / 100;
         const r = z.getBoundingClientRect();
         return r.top + fondu < ligne && r.bottom - fondu > ligne;
       }));
@@ -50,7 +49,7 @@ function useSousClair(chemin: string) {
     };
   }, [chemin]);
 
-  return chemin === '/' && clair;
+  return clair;
 }
 
 /** Rubrique de la page affichée ; sur l'accueil, « galerie » dès que la galerie occupe l'écran. */
@@ -84,7 +83,8 @@ function useRubrique(): Cle {
  * rubrique en cours soulignée d'un filet. Sous 1024 px, un bouton « Menu »
  * ouvre les rubriques en plein écran (dialog natif : focus piégé, Échap).
  * Sur les pages au fond clair (« Architecture », « Sur mesure ») et au-dessus
- * des salles claires de la galerie, les couleurs s'inversent.
+ * des zones claires (salles et pages des toiles noires), les couleurs
+ * s'inversent.
  */
 export function Nav() {
   const actuelle = useRubrique();

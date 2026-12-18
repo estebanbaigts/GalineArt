@@ -884,6 +884,64 @@
   }
 }
 
+/*
+  Page d'une toile en grande partie noire (content/murs.ts) : mur clair, pour
+  que ses bords et ses détails se détachent. Mêmes couleurs que la page
+  « Sur mesure » (encre 14,7:1, schiste 5,5:1 sur craie). Le voile qui
+  attend la lumière prend la couleur du mur.
+*/
+.fiche--clair {
+  background: var(--color-craie);
+  color: var(--color-encre);
+}
+
+.fiche--clair :is(.rubrique, .text-pierre) {
+  color: var(--color-schiste);
+}
+
+.fiche--clair :is([class*="text-ivoire"], .fiche-description) {
+  color: rgb(26 23 20 / 0.88);
+}
+
+.fiche--clair :is(.border-trait, .fiche-voisines) {
+  border-color: rgb(26 23 20 / 0.16);
+}
+
+.fiche--clair .voisine:hover .titre-oeuvre,
+.fiche--clair .voisine:focus-visible .titre-oeuvre {
+  color: var(--color-schiste);
+}
+
+.fiche--clair :is(.lien, .bouton) {
+  color: var(--color-encre);
+}
+
+.fiche--clair .lien::after {
+  background: var(--color-encre);
+}
+
+.fiche--clair .bouton {
+  border-color: rgb(26 23 20 / 0.28);
+}
+
+.fiche--clair .bouton:hover {
+  border-color: var(--color-encre);
+  background: rgb(26 23 20 / 0.04);
+}
+
+.fiche--clair [data-voile] {
+  background-color: var(--color-craie);
+}
+
+.fiche--clair :focus-visible {
+  outline-color: var(--color-encre);
+}
+
+.fiche--clair ::selection {
+  background: rgb(26 23 20 / 0.15);
+  color: var(--color-encre);
+}
+
 /* Page « L'artiste ». */
 .artiste-entete {
   display: grid;

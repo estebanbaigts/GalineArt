@@ -34,6 +34,9 @@ type Etat = {
  *   lentement l'œuvre. Éteinte, la photographie est montrée intacte.
  * - WebGL (Three.js) si disponible, sinon rendu CSS équivalent.
  * - « Mouvement réduit » : pas d'animation, lumière éteinte au départ.
+ * - `clair` (toile en grande partie noire, content/murs.ts) : fond craie, et
+ *   lumière éteinte au départ, pour que rien n'assombrisse les noirs ; le
+ *   visiteur peut l'allumer.
  */
 export function Visionneuse({
   oeuvre,
@@ -41,9 +44,11 @@ export function Visionneuse({
   apercu,
   classeApercu,
   classeBouton,
+  clair = false,
 }: {
   oeuvre: Oeuvre;
   photo: Photo;
+  clair?: boolean;
   /** Photo de la page : un clic dessus ouvre aussi l'exploration. */
   apercu?: React.ReactNode;
   classeApercu?: string;
@@ -75,7 +80,7 @@ export function Visionneuse({
 
   const ouvrir = () => {
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setLumiere(!reduit);
+    setLumiere(!reduit && !clair);
     setOuverte(true);
   };
 
@@ -231,7 +236,7 @@ export function Visionneuse({
       setZoomMax(maxZoom());
       if (webglDisponible()) {
         try {
-          const r = await creerRenduWebgl(el, source, photo.largeur, photo.hauteur, () => {
+          const r = await creerRenduWebgl(el, source, photo.largeur, photo.hauteur, clair ? 0xe7e2d9 : 0x0c0b0a, () => {
             // Contexte WebGL perdu (mémoire, pilote) : bascule sur le rendu CSS.
             rendu?.detruire();
             rendu = creerRenduDom(el, source, photo.largeur, photo.hauteur);
@@ -407,7 +412,7 @@ export function Visionneuse({
       setMoteur(null);
       document.documentElement.style.overflow = '';
     };
-  }, [ouverte, oeuvre.slug, photo]);
+  }, [ouverte, oeuvre.slug, photo, clair]);
 
   // Lumière basculée : relancer la boucle pour animer le changement.
   useEffect(() => {
@@ -451,7 +456,9 @@ export function Visionneuse({
           ref={dialogue}
           aria-label={`Exploration : ${oeuvre.titre}`}
           onClose={() => setOuverte(false)}
-          className="visionneuse fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none bg-nuit p-0 text-ivoire backdrop:bg-nuit"
+          className={`visionneuse fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none p-0 ${
+            clair ? 'bg-craie text-encre backdrop:bg-craie' : 'bg-nuit text-ivoire backdrop:bg-nuit'
+          }`}
         >
           <div className="flex h-full flex-col">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
@@ -505,7 +512,7 @@ export function Visionneuse({
                   draggable={false}
                   className="block h-auto w-full opacity-80"
                 />
-                <div ref={cadre} className="absolute top-0 left-0 border border-ivoire/80" />
+                <div ref={cadre} className={`absolute top-0 left-0 border ${clair ? 'border-encre/80' : 'border-ivoire/80'}`} />
               </div>
             </div>
 
@@ -516,7 +523,7 @@ export function Visionneuse({
                 </span>
                 <span className="sm:hidden">Glisser pour se déplacer · pincer pour zoomer</span>
               </p>
-              <p className={auMax ? 'text-champagne' : ''}>
+              <p className={auMax ? (clair ? 'text-encre' : 'text-champagne') : ''}>
                 {auMax
                   ? 'Résolution maximale de la photographie'
                   : zoomMax <= 1.01

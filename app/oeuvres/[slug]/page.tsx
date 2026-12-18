@@ -18,6 +18,7 @@ import {
   voisines,
   type Oeuvre,
 } from '@/content/oeuvres';
+import { murClair } from '@/content/murs';
 import { site } from '@/content/site';
 import { photo } from '@/lib/photos';
 
@@ -67,6 +68,8 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
   const { precedente, suivante } = voisines(o.slug);
   const p = photo(o);
   const f = o.format;
+  // Toile en grande partie noire : la page entière sur un mur clair (content/murs.ts).
+  const clair = murClair(o.slug);
 
   const caracteristiques: [string, string][] = [
     ['Présentation', o.presentation],
@@ -78,13 +81,17 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
   ];
 
   return (
-    <article aria-labelledby="titre-oeuvre" className="fiche pb-16">
+    <article
+      aria-labelledby="titre-oeuvre"
+      className={`fiche pb-16 ${clair ? 'fiche--clair' : ''}`}
+      data-fond={clair ? 'clair' : undefined}
+    >
       <NavigationClavier precedente={`/oeuvres/${precedente.slug}/`} suivante={`/oeuvres/${suivante.slug}/`} />
       <PrechargerSuivante oeuvre={suivante} />
 
       <section className="fiche-salle" aria-label="L’œuvre">
         <div className="fiche-repere">
-          <Link href="/#galerie" className="lien rubrique !text-ivoire/80">
+          <Link href="/#galerie" className={`lien rubrique ${clair ? '' : '!text-ivoire/80'}`}>
             <span aria-hidden="true">←</span> Galerie
           </Link>
           <p className="rubrique tabular-nums">
@@ -107,6 +114,7 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
         <Visionneuse
           oeuvre={o}
           photo={p}
+          clair={clair}
           classeApercu="fiche-oeuvre"
           classeBouton="fiche-explorer"
           apercu={

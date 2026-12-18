@@ -19,8 +19,9 @@ const numero = (o: Oeuvre) => String(o.numero).padStart(2, '0');
  *
  * Chaque salle s'éclaire à l'approche du visiteur (Eclairage). Sans
  * JavaScript ou avec « mouvement réduit », tout est éclairé d'emblée.
- * Quelques salles ont un mur clair (content/galerie.ts) : on y passe par un
- * fondu, comme d'une pièce sombre à une pièce où entre le jour.
+ * Les toiles en grande partie noires ont un mur clair (content/murs.ts) :
+ * on y passe par un fondu, comme d'une pièce sombre à une pièce où entre
+ * le jour.
  */
 export function Galerie() {
   return (
@@ -46,7 +47,7 @@ export function Galerie() {
           ));
           // Une séquence claire : le jour entre, puis se retire (fondus du bloc Galerie de globals.css).
           return sequence.clair ? (
-            <div key={sequence.salles[0]!.oeuvres[0]} className="galerie-clair" data-fond="clair">
+            <div key={sequence.salles[0]!.oeuvres[0]} className="galerie-clair" data-fond="clair" data-fondu="12">
               {salles}
             </div>
           ) : (

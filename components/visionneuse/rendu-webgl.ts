@@ -47,6 +47,8 @@ export async function creerRenduWebgl(
   source: string,
   largeurPhoto: number,
   hauteurPhoto: number,
+  /** Couleur du fond (sRGB), celle du mur de l'œuvre. */
+  fond: number,
   surPerte: () => void,
 ): Promise<Rendu> {
   const THREE = await import('three');
@@ -56,7 +58,7 @@ export async function creerRenduWebgl(
   scene.append(canvas);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
-  renderer.setClearColor(0x0c0b0a, 1);
+  renderer.setClearColor(fond, 1);
 
   const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -10, 10);
   const monde = new THREE.Scene();
