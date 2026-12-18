@@ -214,7 +214,7 @@ export function Formulaire() {
             <option value="">Aucune en particulier</option>
             {oeuvres.map((o) => (
               <option key={o.slug} value={o.slug}>
-                {String(o.numero).padStart(2, '0')} — {o.titre}
+                {o.titre}
               </option>
             ))}
           </select>

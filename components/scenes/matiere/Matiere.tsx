@@ -3,8 +3,6 @@ import { Photo } from '@/components/oeuvre/Photo';
 import { CHAMP_CM, detailsComplets, GROS_PLAN } from '@/content/matiere';
 import { photo } from '@/lib/photos';
 
-const deux = (n: number) => String(n).padStart(2, '0');
-
 /**
  * Scène 02 « La matière » : des gros plans sur la surface des œuvres.
  *
@@ -20,7 +18,6 @@ const deux = (n: number) => String(n).padStart(2, '0');
  * lumière depuis le précédent.
  */
 export function Matiere() {
-  const n = detailsComplets.length;
   return (
     <section id="matiere" aria-labelledby="matiere-titre" className="scene-matiere" data-matiere>
       <h2 id="matiere-titre" className="sr-only">
@@ -62,12 +59,7 @@ export function Matiere() {
               </div>
 
               <div className="matiere-texte" data-texte-detail>
-                <p className="rubrique tabular-nums">
-                  La matière <span aria-hidden="true">·</span> {deux(i + 1)}
-                  <span className="sr-only"> sur </span>
-                  <span aria-hidden="true"> / </span>
-                  {deux(n)}
-                </p>
+                <p className="rubrique">La matière</p>
                 <h3 id={`matiere-${i}`} className="matiere-nom">
                   {d.nom}
                 </h3>

@@ -12,6 +12,10 @@
  * Volontairement absents : disponibilité, statut de vente, année. Ils ne
  * figurent pas sur les fiches.
  *
+ * `numero` est celui de la fiche : il sert de référence aux sources et n'est
+ * affiché que dans l'index de la galerie. Une œuvre retirée (voir `retirees`)
+ * laisse donc un numéro manquant.
+ *
  * Les photographies sont dans assets/oeuvres/source/ (fichiers extraits des
  * PDF, non retouchés). `npm run oeuvres` en tire les versions du site.
  * Inventaire et constats : docs/audit-16-fiches.md.

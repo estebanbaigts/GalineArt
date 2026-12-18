@@ -6,8 +6,6 @@ import { sequences, type Mise } from '@/content/galerie';
 import { dimensions, oeuvreParSlug, oeuvres, type Oeuvre } from '@/content/oeuvres';
 import { largeurCm, photo } from '@/lib/photos';
 
-const numero = (o: Oeuvre) => String(o.numero).padStart(2, '0');
-
 /**
  * La galerie : une suite de salles, une ou deux œuvres par salle.
  *
@@ -32,7 +30,7 @@ export function Galerie() {
           Les œuvres
         </h2>
         <p className="mt-6 max-w-[34ch] text-sm text-pierre">
-          {oeuvres.length} œuvres originales, présentées à l’échelle les unes des autres.
+          Œuvres originales, présentées à l’échelle les unes des autres.
         </p>
       </header>
 
@@ -57,16 +55,17 @@ export function Galerie() {
       </Eclairage>
 
       {/* Index : toutes les œuvres d'un coup d'œil, comme la liste remise à
-          l'entrée d'une exposition. */}
+          l'entrée d'une exposition. Seul endroit du site où les œuvres sont
+          numérotées (dans l'ordre de la galerie). */}
       <nav aria-labelledby="index-titre" className="galerie-index">
         <h2 id="index-titre" className="rubrique">
           Index des œuvres
         </h2>
         <ol className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-          {oeuvres.map((o) => (
+          {oeuvres.map((o, i) => (
             <li key={o.slug} className="border-t border-trait">
               <Link href={`/oeuvres/${o.slug}/`} className="group flex items-baseline gap-4 py-4">
-                <span className="rubrique w-6 tabular-nums">{numero(o)}</span>
+                <span className="rubrique w-6 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                 <span className="titre-oeuvre text-[1.35rem] transition-colors duration-500 group-hover:text-champagne">
                   {o.titre}
                 </span>
@@ -111,8 +110,7 @@ function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
       </figure>
 
       <div data-eclairage="cartel" className="accroche-cartel">
-        <p className="rubrique tabular-nums">N° {numero(o)}</p>
-        <h3 id={id} className="titre-oeuvre mt-3 text-[clamp(1.7rem,2.3vw,2.4rem)]">
+        <h3 id={id} className="titre-oeuvre text-[clamp(1.7rem,2.3vw,2.4rem)]">
           <Link href={lien} className="transition-colors duration-500 hover:text-champagne">
             {o.titre}
           </Link>

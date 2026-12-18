@@ -45,8 +45,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-const numero = (o: Oeuvre) => String(o.numero).padStart(2, '0');
-
 /**
  * Page d'une œuvre, en trois temps :
  * 1. la salle : l'œuvre aussi grande que l'écran le permet, le titre dans la
@@ -94,15 +92,10 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
           <Link href="/#galerie" className={`lien rubrique ${clair ? '' : '!text-ivoire/80'}`}>
             <span aria-hidden="true">←</span> Galerie
           </Link>
-          <p className="rubrique tabular-nums">
-            <span className="sr-only">Œuvre </span>
-            {numero(o)} <span aria-hidden="true">/</span>
-            <span className="sr-only">sur</span> {String(oeuvres.length).padStart(2, '0')}
-          </p>
         </div>
 
         <div className="fiche-titre">
-          <p className="rubrique tabular-nums">N° {numero(o)}</p>
+          <p className="rubrique">{o.presentation}</p>
           <h1 id="titre-oeuvre" className="titre-oeuvre mt-3 text-[clamp(2.4rem,4.2vw,4.4rem)]">
             {o.titre}
           </h1>
