@@ -288,7 +288,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             là ») : **Marcellus + Jost**, choisie par l'utilisateur sur
             planches comparatives ; approche du nom lue sur la feuille de
             style par la 3D et le repli CSS ; cartel de *Résonance* qui
-            débordait à 1024 px corrigé.
+            débordait à 1024 px corrigé. **Publiée** le même jour (« la
+            C », réponse à « quelle police mettre en ligne ? ») : avance
+            rapide de `main` jusqu'à 87b3a6b ; vérifiée en ligne, bureau
+            et mobile, aucune erreur.
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus

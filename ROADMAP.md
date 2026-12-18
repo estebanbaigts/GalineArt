@@ -49,7 +49,8 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
       mesurée sur les photos (10 œuvres sur 15).
 - [x] Police : Bodoni Moda + Jost, puis, le même jour, **Marcellus +
       Jost** (« casse la tête la typo là » : le grand italique fatiguait ;
-      choisie par l'utilisateur sur planches comparatives).
+      choisie par l'utilisateur sur planches comparatives ; publiée,
+      87b3a6b).
 - [x] Numéros retirés partout sauf dans l'index des œuvres (fin de la
       galerie) ; le téléphone et le pourcentage de zoom de l'exploration
       restent (ce ne sont pas des numéros d'œuvre).

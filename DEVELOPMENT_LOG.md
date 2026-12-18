@@ -240,3 +240,11 @@ italique de la page L'artiste : « casse la tête la typo là ».
   *Résonance* débordait de l'écran à 1024 px (déjà avec Bodoni) : colonne
   du cartel élargie à son plus long mot (`BUGS_AND_FIXES.md`, n° 26 à 28).
 - Vérifié : voir `PROJECT_REVIEW.md`, « Police plus calme ».
+- **Publication** (« la C », en réponse à « quelle police mettre en
+  ligne ? ») : avance rapide de `main` jusqu'à 87b3a6b, sans réécriture ;
+  déploiement GitHub Actions réussi. Vérifié en ligne à 1440 et 390 px :
+  ouverture 3D, polices chargées (Marcellus, Jost romain et italique ;
+  plus aucun fichier de Bodoni), signature droite, quatre séquences
+  claires, index de 15 œuvres, page d'*Horizon d'or* sur mur clair,
+  extraits de la page L'artiste, adresse de *L'origine du cercle*
+  renvoyée vers la galerie, aucune erreur ni requête en échec.
