@@ -258,7 +258,7 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             erreur). **Validé** par l'utilisateur le même jour ; police
             changée pour Instrument Serif + Instrument Sans, publiée.
       - [x] phase 4 — développée le 12 décembre 2026 (« vasy continue »),
-            **en attente du retour de l'utilisateur** ; pas publiée :
+            publiée le 18 décembre avec les retours ci-dessous :
             - scène 04 `/architecture/` : visualisation d'ambiance (pièce
               dessinée, perspective calculée en CSS par `clip-path`, œuvre
               à l'échelle près d'une porte de 2,04 m, mur au choix),
@@ -270,9 +270,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
               où l'on avance ;
             - non faits (expliqués dans `ROADMAP.md`) : salle « diptyque »
               à deux toiles séparées, comparaison de détails.
-      - [x] retours du 18 décembre 2026 (six demandes), traités sur la
-            branche, **en attente de l'avis de l'utilisateur**, pas
-            publiés : murs clairs, Bodoni Moda + Jost, numéros seulement
+      - [x] retours du 18 décembre 2026 (six demandes), **publiés** le
+            même jour à la demande de l'utilisateur (avance rapide de
+            `main` jusqu'à 8a7abc6, phase 4 comprise ; vérifiés en ligne,
+            bureau et mobile, aucune erreur) : murs clairs, Bodoni Moda + Jost, numéros seulement
             dans l'index, page L'artiste rédigée d'après les fiches,
             *L'origine du cercle* retirée (vendue ; *Horizon d'or* la
             remplace dans la matière et la visualisation), ouverture sans

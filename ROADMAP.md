@@ -15,7 +15,7 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
       de situation, révélation par la lumière.
 - [x] Passage continu ouverture → matière → galerie.
 
-## Phase 4 — développée (12 décembre 2026), en attente de retour
+## Phase 4 — développée (12 décembre 2026), publiée le 18 décembre
 
 1. **Galerie** (scène 03) :
    - [x] séquence de salles claires (les trois salles des tondos), avec un
@@ -43,7 +43,7 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
    (suivante : par la droite ; précédente : par la gauche) ; [x] lien
    « Voir à l'échelle dans une pièce ».
 
-## Retours du 18 décembre 2026 — traités, en attente d'avis
+## Retours du 18 décembre 2026 — traités et publiés
 
 - [x] Toiles noires : murs clairs (galerie, page, exploration), règle
       mesurée sur les photos (10 œuvres sur 15).

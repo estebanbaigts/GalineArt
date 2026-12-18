@@ -202,3 +202,10 @@ au lancement, laisser l'animation de chargement avec GALINE écrit ».
   vignettes voisines manquaient dans les captures pleine page (chargement
   différé), présentes une fois la page défilée : pas un défaut.
 - Vérifié : voir `PROJECT_REVIEW.md`, « Retours du 18 décembre 2026 ».
+- **Publication** (« Publier en ligne ») : avance rapide de `main`
+  jusqu'à 8a7abc6, sans réécriture, phase 4 comprise ; déploiement GitHub
+  Actions réussi. Vérifié en ligne à 1440 et 390 px : ouverture 3D sans
+  œuvre, nom en Bodoni Moda, quatre séquences claires, index de
+  15 œuvres, aucun « N° », page d'*Horizon d'or* sur mur clair, page
+  L'artiste rédigée, adresse de *L'origine du cercle* renvoyée vers la
+  galerie, aucune erreur ni requête en échec.
