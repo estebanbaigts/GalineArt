@@ -5,23 +5,24 @@ import { Pied } from '@/components/site/Pied';
 import { site } from '@/content/site';
 import './globals.css';
 
-// Instrument Serif (titres, italique pour les œuvres ; une seule graisse) et
-// Instrument Sans (textes, graisse variable 400 à 700) : licence OFL,
-// hébergées avec le site (app/fonts/OFL.txt).
+// Bodoni Moda (titres, italique pour les œuvres ; graisses 400 à 900 et
+// taille optique variables) et Jost (textes, graisse variable) : licence OFL,
+// hébergées avec le site (app/fonts/OFL.txt). Choisies le 18 décembre 2026,
+// à la place d'Instrument Serif et Instrument Sans.
 const titre = localFont({
   src: [
-    { path: './fonts/instrument-serif-latin-400-normal.woff2', style: 'normal' },
-    { path: './fonts/instrument-serif-latin-400-italic.woff2', style: 'italic' },
+    { path: './fonts/bodoni-moda-latin-opsz-normal.woff2', style: 'normal' },
+    { path: './fonts/bodoni-moda-latin-opsz-italic.woff2', style: 'italic' },
   ],
-  variable: '--font-instrument-serif',
-  weight: '400',
+  variable: '--font-bodoni',
+  weight: '400 900',
   display: 'swap',
 });
 
 const texte = localFont({
-  src: './fonts/instrument-sans-latin-wght-normal.woff2',
-  variable: '--font-instrument-sans',
-  weight: '400 700',
+  src: './fonts/jost-latin-wght-normal.woff2',
+  variable: '--font-jost',
+  weight: '100 900',
   display: 'swap',
 });
 

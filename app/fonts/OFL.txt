@@ -1,5 +1,5 @@
-Instrument Serif — Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
-Instrument Sans — Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+Bodoni Moda — Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+Jost — Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
 
 Les deux familles sont distribuées sous SIL Open Font License 1.1 :
 
