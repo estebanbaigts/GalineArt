@@ -1,4 +1,4 @@
-import { oeuvres, type Oeuvre } from '@/content/oeuvres';
+import { oeuvreParSlug, oeuvres, type Oeuvre } from '@/content/oeuvres';
 
 /**
  * L'artiste.
@@ -38,3 +38,21 @@ export const matieres: Matiere[] = MATIERES.map(({ nom, motif }) => ({
   nom,
   oeuvres: oeuvres.filter((o) => motif.test(o.materiaux)),
 })).filter((m) => m.oeuvres.length > 0);
+
+/**
+ * Extraits des fiches, cités mot pour mot (test : content/artiste.test.ts) :
+ * des phrases où la lumière et la matière se répondent, comme dans la
+ * signature de l'artiste. Les fiches ne disent pas qui les a rédigées : la
+ * page les présente comme « les fiches de ses œuvres ».
+ */
+const EXTRAITS: { oeuvre: string; phrase: string }[] = [
+  { oeuvre: 'horizon-d-or', phrase: 'La lumière souligne les ondulations du relief.' },
+  { oeuvre: 'cercle-bas-relief', phrase: 'Le contraste des finitions révèle la profondeur des stries.' },
+  { oeuvre: 'tondo-noir-en-bas-relief', phrase: 'Les ombres fines au bord de chaque forme laissent apparaître le mouvement de la matière.' },
+];
+
+export const extraits = EXTRAITS.map(({ oeuvre, phrase }) => {
+  const o = oeuvreParSlug(oeuvre);
+  if (!o) throw new Error(`Œuvre inconnue dans les extraits : ${oeuvre}`);
+  return { o, phrase };
+});
