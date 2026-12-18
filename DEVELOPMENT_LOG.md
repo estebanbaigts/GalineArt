@@ -209,3 +209,34 @@ au lancement, laisser l'animation de chargement avec GALINE écrit ».
   15 œuvres, aucun « N° », page d'*Horizon d'or* sur mur clair, page
   L'artiste rédigée, adresse de *L'origine du cercle* renvoyée vers la
   galerie, aucune erreur ni requête en échec.
+
+## 18 décembre 2026 — une police plus calme
+
+Retour de l'utilisateur, sur une capture de la signature en grand
+italique de la page L'artiste : « casse la tête la typo là ».
+
+- Cause : Bodoni Moda est un didone ; en grand, ses déliés deviennent
+  presque invisibles à côté des pleins, et l'italique accentue l'effet.
+- Première planche (page privée et captures du vrai site) : Newsreader,
+  EB Garamond, Bodoni réglé en taille optique « texte », Bodoni en ligne.
+  Réponse : « aucune des deux » (Newsreader, EB Garamond) : elles
+  restaient des italiques à empattements.
+- Seconde planche, trois pistes droites sur les mêmes passages
+  (ouverture, signature, notice) : Jost seule, Tenor Sans, Marcellus.
+  Tenor Sans signalée à l'utilisateur avant son choix : elle a bien le
+  caractère ’ mais le dessine droit. Choix de l'utilisateur : « la C »,
+  **Marcellus**.
+- Appliquée : Marcellus (fontsource 5.3.1, 14,5 Ko) pour titres, noms,
+  signature et GALINE, toujours droite ; descriptions et extraits en Jost
+  léger ; italique de Jost (30,7 Ko) embarquée pour les titres d'œuvres
+  cités dans une phrase (`.titre-cite`) ; menu plein écran : rubrique en
+  cours soulignée d'un filet champagne au lieu d'être en italique ; pied
+  de page sans italique. Fichiers de Bodoni retirés : 72 Ko de polices au
+  lieu de 127. Caractères du site tous présents dans les deux polices
+  (hors U+202F et flèches, comme avant).
+- Problèmes : l'approche de GALINE (0,12 em) était recopiée dans la
+  texture 3D et dans l'animation du repli CSS ; elle n'est plus écrite
+  que dans la feuille de style (0,22 em) et lue par les deux. Le titre de
+  *Résonance* débordait de l'écran à 1024 px (déjà avec Bodoni) : colonne
+  du cartel élargie à son plus long mot (`BUGS_AND_FIXES.md`, n° 26 à 28).
+- Vérifié : voir `PROJECT_REVIEW.md`, « Police plus calme ».

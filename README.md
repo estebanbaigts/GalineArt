@@ -117,7 +117,7 @@ Mise en service, une fois l'adresse de l'artiste confirmée :
 Next.js 16 (export statique), React 19, TypeScript, Tailwind CSS 4, GSAP,
 Three.js (chargé à la demande : ouverture et exploration plein écran),
 sharp. Pas de React Three Fiber ni de Lenis : voir `ARCHITECTURE.md`.
-Polices Bodoni Moda et Jost auto-hébergées (licence OFL, `app/fonts/`).
+Polices Marcellus et Jost auto-hébergées (licence OFL, `app/fonts/`).
 
 ## Accessibilité
 

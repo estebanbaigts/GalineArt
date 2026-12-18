@@ -47,35 +47,44 @@ nocturne*. Aucun dégradé décoratif : les seuls dégradés sont des lumières
 
 ## Typographie
 
-Deuxième changement demandé par l'utilisateur (18 décembre 2026,
-« change de police stp ») : **Bodoni Moda + Jost**, choisies parmi trois
-propositions (page de comparaison privée : Bodoni Moda + Jost, Jost seule,
-Playfair Display + Josefin Sans, et l'Instrument d'alors). Elles
-remplacent Instrument Serif et Instrument Sans (12 décembre 2026), qui
-avaient remplacé Cormorant Garamond et Inter.
+Troisième changement demandé par l'utilisateur, le 18 décembre 2026 :
+le grand italique de Bodoni Moda (page L'artiste) « casse la tête ». En
+grand, ses déliés presque invisibles à côté des pleins fatiguent l'œil.
+Deux premières propositions, encore des italiques à empattements
+(Newsreader, EB Garamond), refusées ; trois pistes droites ensuite (Jost
+seule, Tenor Sans, Marcellus), sur les vrais passages du site :
+**Marcellus + Jost** retenues. Elles remplacent Bodoni Moda + Jost (le
+même jour), qui avaient remplacé Instrument Serif et Instrument Sans
+(12 décembre 2026), elles-mêmes à la place de Cormorant Garamond et
+Inter.
 
-- **Bodoni Moda** (variable : graisse 400–900, taille optique 6–96 ;
-  romain et italique) : titres et noms d'œuvres. Un didone à fort
-  contraste : déliés très fins, pleins appuyés, comme le noir et l'or des
-  œuvres. La taille optique s'ajuste seule (`font-optical-sizing`) : déliés
-  plus fins en grand, plus solides en petit.
-- **Jost** (variable 100–900 ; seul le romain est embarqué) : informations, cartels,
-  formulaires, rubriques en capitales espacées. Une linéale géométrique,
-  sobre, qui se fait oublier.
-- **GALINE** : Bodoni Moda, capitales, approche 0,12 em. C'est le seul
-  élément typographique monumental, et désormais **le seul sujet de
-  l'ouverture** : gravé sur le mur, révélé lettre après lettre par la
-  lumière, puis le titre HTML prend le relais à la même place.
-- Titres d'œuvres en italique (comme sur les fiches) ; rubriques en petites
-  capitales espacées 0,28 em.
-- Animations typographiques : apparition à la lumière (opacité), approche
-  qui se resserre (0,3 em → 0,12 em) ; jamais lettre par lettre en HTML
-  (en 3D, c'est la lumière qui passe d'une lettre à l'autre).
-- Français : apostrophe ’, espaces insécables avant « : ; ? ! », prix
-  « 1 250 € » avec espace insécable ordinaire : les polices du site n'ont
-  pas l'espace fine (U+202F), qui s'afficherait sans largeur. Les flèches
-  ← → ↓ viennent de la police de repli (absentes de Bodoni Moda et de
-  Jost, comme d'Instrument).
+- **Marcellus** (une seule graisse, romain seul) : titres, noms d'œuvres,
+  signature, GALINE. Des capitales romaines comme gravées dans la pierre,
+  aux empattements très doux et au contraste faible : elle se lit sans
+  effort en très grand et rappelle le nom gravé de l'ouverture. Elle n'a
+  **pas d'italique** : rien n'est penché en Marcellus.
+- **Jost** (variable 100–900, romain et italique) : textes, descriptions
+  (en léger, 300), cartels, formulaires, rubriques en capitales espacées.
+  Une linéale géométrique, sobre, qui se fait oublier.
+- **GALINE** : Marcellus, capitales, approche 0,22 em. C'est le seul
+  élément typographique monumental, et **le seul sujet de l'ouverture** :
+  gravé sur le mur, révélé lettre après lettre par la lumière, puis le
+  titre HTML prend le relais à la même place. L'approche n'est écrite
+  qu'une fois (globals.css) : la 3D et le repli CSS la lisent sur le titre.
+- Titres d'œuvres : droits en Marcellus quand ils sont titres, cartels ou
+  légendes ; en italique de Jost quand ils sont cités dans une phrase
+  (« Détail de *Nuit sombre* », sources des extraits de la page
+  L'artiste), comme le veut l'usage. Rubriques en petites capitales
+  espacées 0,28 em.
+- Animations typographiques : apparition à la lumière (opacité) ; en
+  rendu CSS, l'approche se resserre de 0,18 em jusqu'à sa valeur ; jamais
+  lettre par lettre en HTML (en 3D, c'est la lumière qui passe d'une
+  lettre à l'autre).
+- Français : apostrophe ’ (Tenor Sans, écartée, la dessinait droite),
+  espaces insécables avant « : ; ? ! », prix « 1 250 € » avec espace
+  insécable ordinaire : les polices du site n'ont pas l'espace fine
+  (U+202F), qui s'afficherait sans largeur. Les flèches ← → ↓ viennent de
+  la police de repli (absentes de Marcellus et de Jost).
 
 ## Composition
 

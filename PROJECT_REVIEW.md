@@ -11,7 +11,7 @@ l'utilisateur et de l'artiste.
 |---|---|
 | 1. Audit | fait : `docs/audit-16-fiches.md` (16 fiches, 22 images comparées aux sources) |
 | 2. Conception | fait : `ART_DIRECTION.md`, `ARCHITECTURE.md` |
-| 3. Prototype | fait, **validé** le 12 décembre 2026 (police changée : Instrument, puis Bodoni Moda + Jost le 18) |
+| 3. Prototype | fait, **validé** le 12 décembre 2026 (police changée : Instrument, puis Bodoni Moda + Jost le 18, puis Marcellus + Jost le même jour) |
 | 4. Développement complet | développé le 12 décembre 2026 ; retours de l'utilisateur traités le 18 (voir plus bas), **en attente de son avis** (`ROADMAP.md`) |
 | 5. Validation | non commencée ; contrôles de la phase 4 ci-dessous |
 
@@ -199,3 +199,28 @@ Mêmes conditions de mesure que plus haut (un passage).
   police ; aucun débordement horizontal (1440 et 390 px).
 - Sous le chemin `/GalineArt` : polices et images chargées, l'adresse de
   *L'origine du cercle* mène à `/GalineArt/#galerie`, aucune erreur.
+
+## Police plus calme (18 décembre 2026) — contrôles
+
+Marcellus + Jost à la place de Bodoni Moda + Jost (choix de
+l'utilisateur). Mêmes conditions de mesure que plus haut (un passage).
+
+- Lint et types sans erreur ; `npm test` : 27 tests, 8 fichiers ; build
+  de 26 pages.
+- Accueil : LCP 3,0 s au bureau, 4,7 s sur mobile bridé (élément : le nom
+  GALINE, à la fin de l'intro, comme avant) ; FCP 0,07 s et 0,56 s ;
+  CLS 0 ; rendu 3D dans les deux cas.
+- axe-core : aucune violation sur les sept pages contrôlées plus haut, au
+  bureau comme sur mobile ; console sans erreur.
+- Ouverture 3D : lettres gravées alignées sur le titre HTML au relais
+  (1440 et 390 px, comparaison des captures). Repli CSS (WebGL coupé) :
+  l'approche finit à 0,220 em, la valeur de la feuille de style.
+- Débordements : aucun sur huit pages (accueil, trois pages d'œuvre,
+  L'artiste, Sur mesure, Architecture, Contact) à 320, 360, 390, 768,
+  1024 et 1440 px, après correction du cartel de *Résonance* (1024 px).
+- Captures relues : accueil, L'artiste, page et notice d'*Horizon d'or*,
+  galerie et index, matière (« Détail de *Nuit sombre* » en italique de
+  Jost), Sur mesure, pied de page, menu plein écran sur mobile.
+- Clavier, mouvement réduit, sans JavaScript : comme avant.
+- Sous le chemin `/GalineArt` : les trois polices et les images
+  chargées, redirections correctes, aucune erreur.

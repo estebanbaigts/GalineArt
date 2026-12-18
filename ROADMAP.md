@@ -47,8 +47,9 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
 
 - [x] Toiles noires : murs clairs (galerie, page, exploration), règle
       mesurée sur les photos (10 œuvres sur 15).
-- [x] Police : Bodoni Moda + Jost (page de comparaison privée avec deux
-      autres propositions, si l'utilisateur préfère).
+- [x] Police : Bodoni Moda + Jost, puis, le même jour, **Marcellus +
+      Jost** (« casse la tête la typo là » : le grand italique fatiguait ;
+      choisie par l'utilisateur sur planches comparatives).
 - [x] Numéros retirés partout sauf dans l'index des œuvres (fin de la
       galerie) ; le téléphone et le pourcentage de zoom de l'exploration
       restent (ce ne sont pas des numéros d'œuvre).

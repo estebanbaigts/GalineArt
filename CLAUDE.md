@@ -102,9 +102,13 @@ Fournies par l'artiste (PDF, hors dépôt) :
 - Prototype « La lumière traverse » (ouverture 3D, passage, scène « La
   matière ») **validé** le 12 décembre 2026, après mise en ligne. Police
   changée à sa demande : Instrument Serif + Instrument Sans, puis le
-  18 décembre (« change de police stp ») **Bodoni Moda + Jost**
-  (proposition appliquée ; page de comparaison privée avec Jost seule et
-  Playfair Display + Josefin Sans, **à confirmer** par l'utilisateur).
+  18 décembre (« change de police stp ») Bodoni Moda + Jost, puis le
+  même jour (« casse la tête la typo là », sur le grand italique de la
+  page L'artiste) **Marcellus + Jost**, choisie par l'utilisateur (« la
+  C ») parmi Jost seule, Tenor Sans et Marcellus, après avoir refusé
+  Newsreader et EB Garamond (« aucune des deux »). Plus de grand
+  italique : titres et signature droits ; descriptions en Jost léger ;
+  titres d'œuvres cités dans une phrase en italique de Jost.
 - **Ouverture sans œuvre** (18 décembre 2026, « pas mettre de tableau au
   lancement ») : la lumière révèle GALINE gravé, lettre après lettre, puis
   le titre HTML, la signature et le sous-titre. Ne pas y remettre de
@@ -130,11 +134,11 @@ Fournies par l'artiste (PDF, hors dépôt) :
 Next 16 (App Router, `output: 'export'`), React 19, TypeScript strict,
 Tailwind 4 (jetons dans `app/globals.css`), GSAP, Three.js (chargé à la
 demande), sharp pour les images. Polices auto-hébergées (OFL) :
-Bodoni Moda (titres, italique pour les œuvres ; variable graisse 400–900
-et taille optique) et Jost (textes, variable, **romain seul embarqué**), depuis
+Marcellus (titres, noms, titres d'œuvres ; une graisse, **pas
+d'italique**) et Jost (textes, variable, romain et italique), depuis
 le 18 décembre 2026 (paquets fontsource, sous-ensemble latin ;
-`app/fonts/`, `app/layout.tsx`). Avant : Instrument, et à l'origine
-Cormorant Garamond et Inter.
+`app/fonts/`, `app/layout.tsx`). Avant : Bodoni Moda (quelques heures),
+Instrument, et à l'origine Cormorant Garamond et Inter.
 Architecture inspirée du site du studio (dépôt `estebanbaigts/elixyre`,
 même auteur) : formulaire via Worker Cloudflare, schéma de validation
 partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
@@ -273,12 +277,18 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
       - [x] retours du 18 décembre 2026 (six demandes), **publiés** le
             même jour à la demande de l'utilisateur (avance rapide de
             `main` jusqu'à 8a7abc6, phase 4 comprise ; vérifiés en ligne,
-            bureau et mobile, aucune erreur) : murs clairs, Bodoni Moda + Jost, numéros seulement
+            bureau et mobile, aucune erreur) : murs clairs, Bodoni Moda + Jost
+            (remplacées depuis par Marcellus + Jost), numéros seulement
             dans l'index, page L'artiste rédigée d'après les fiches,
             *L'origine du cercle* retirée (vendue ; *Horizon d'or* la
             remplace dans la matière et la visualisation), ouverture sans
             œuvre. Point à trancher : LCP de l'accueil 3,1 s (bureau),
             4,8 s (mobile bridé), le nom paraissant à la fin de l'intro.
+      - [x] police plus calme (18 décembre 2026, « casse la tête la typo
+            là ») : **Marcellus + Jost**, choisie par l'utilisateur sur
+            planches comparatives ; approche du nom lue sur la feuille de
+            style par la 3D et le repli CSS ; cartel de *Résonance* qui
+            débordait à 1024 px corrigé.
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -310,9 +320,11 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   sort du clavier et des lecteurs d'écran. Effacer (opacité, `clip-path`).
   Pour lever un style en ligne qui contredit une règle CSS, écrire la
   valeur (`'none'`), pas `''`.
-- Polices : vérifier qu'elles contiennent les caractères du site.
-  Bodoni Moda et Jost (comme Instrument et Inter avant elles) n'ont pas
-  l'espace fine U+202F, qui
+- Polices : vérifier qu'elles contiennent les caractères du site, et
+  les **voir** en grand : Tenor Sans a bien le caractère ’ mais le dessine
+  droit, comme une apostrophe de machine à écrire (écartée pour cela).
+  Marcellus et Jost (comme Bodoni Moda, Instrument et Inter avant elles)
+  n'ont pas l'espace fine U+202F, qui
   s'affiche alors sans largeur : `prix()` emploie l'espace insécable
   ordinaire (testé). Les flèches ← → viennent de la police de repli.
 - Texture Three.js d'une image déjà dans la page : pas de `TextureLoader`
@@ -334,8 +346,15 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   texte. Garder ces liens courts.
 - Le commit « Remplace Instrument par Bodoni Moda et Jost » (8f52e72)
   affirme que Jost n'a pas d'italique : faux, elle en a une ; seul le
-  romain est embarqué. Commit déjà poussé : laissé tel quel, corrigé dans
-  les documents.
+  romain était embarqué alors (l'italique l'est depuis Marcellus). Commit
+  déjà poussé : laissé tel quel, corrigé dans les documents.
+- **Marcellus n'a pas d'italique** : ne jamais mettre `italic` sur du
+  `font-serif` ou `.titre-oeuvre` (le navigateur pencherait le romain).
+  Un titre d'œuvre cité dans une phrase prend `.titre-cite` (italique de
+  Jost) ; un titre, un cartel, une légende gardent `.titre-oeuvre`, droit.
+- L'approche de GALINE (0,22 em) n'est écrite qu'une fois, dans le bloc
+  Ouverture de globals.css : la 3D (`texteGrave`) et le repli CSS la
+  lisent sur le titre (`approcheEm`). Ne pas la recopier en dur.
 - Texte dessiné dans un canvas pour se superposer à du texte HTML : pas
   de `textBaseline = 'middle'` (décalé de la boîte CSS) ; ligne de base
   alphabétique placée avec `fontBoundingBoxAscent/Descent`, et remesurer
