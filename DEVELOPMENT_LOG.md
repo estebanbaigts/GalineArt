@@ -278,8 +278,12 @@ projecteur la c'est cheap ».
 - Problèmes : la lumière CSS tombait sous le nom (case de grille d'un
   élément positionné), le LCP avait reculé (préparation de la scène trop
   lente) : `BUGS_AND_FIXES.md`, n° 29 à 32.
-- Vérifié : voir `PROJECT_REVIEW.md`, « Projecteur de l'ouverture ». Non
-  publié : en attente de l'avis de l'utilisateur.
+- Vérifié : voir `PROJECT_REVIEW.md`, « Projecteur de l'ouverture ».
+- Montré à l'utilisateur en vidéo (images rendues une à une sur le banc
+  d'essai : le conteneur n'a pas de GPU, une capture en temps réel
+  aurait saccadé). Réponse : « ok geniale mets en ligne que je le vois
+  vrmt ». Publié : avance rapide de `main` jusqu'à ef13718 ; vérifié en
+  ligne.
 - Même jour, deux retours pour la suite : « pour tout ce qui est
   animations dans le site je pense qu'on peut faire mieux, surtout pour
   les toiles en noir sur un fond où l'on voit bien les bords et les

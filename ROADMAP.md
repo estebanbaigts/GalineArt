@@ -67,8 +67,9 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
 
 - [x] Ouverture : « un vrai effet de projecteur » (« là c'est cheap ») :
       projecteur calculé pixel par pixel, faisceau dans la brume, lettres
-      taillées, repli CSS sur la même chorégraphie. Développé et vérifié,
-      **non publié** : en attente de l'avis de l'utilisateur.
+      taillées, repli CSS sur la même chorégraphie. **Publié** le même
+      jour, à la demande de l'utilisateur, après une vidéo (ef13718) ;
+      vérifié en ligne.
 - [ ] Animations du site : « on peut faire mieux, surtout pour les toiles
       en noir sur un fond où l'on voit bien les bords et les reliefs ».
       Inspiration donnée par l'utilisateur : la signature, « La matière

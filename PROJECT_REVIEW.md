@@ -260,3 +260,7 @@ conditions de mesure que plus haut (Chromium headless, WebGL logiciel).
   inchangé.
 - Non fait : mesure sur un appareil réel ; build sous `/GalineArt` (aucun
   chemin nouveau).
+- En ligne, après publication (ef13718, déploiement réussi) : le shader
+  servi est le nouveau ; 3D à 1440 et 390 px, repli CSS (WebGL coupé),
+  mouvement réduit ; au repos, nom à l'opacité 1 sans masque ; aucune
+  erreur ni requête en échec.

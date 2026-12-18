@@ -38,7 +38,9 @@ nouvelle session : contexte, décisions validées, état d'avancement, suite.
 - Dépôt : `estebanbaigts/GalineArt`. Branches de travail successives :
   `refonte/experience-immersive` (phases 1 à 4 du premier brief), puis
   `claude/inspiring-clarke-ux6tvv` (brief « Refonte complète de
-  l'expérience digitale », partie de `a69961e`). Pousser sur `main` publie
+  l'expérience digitale », partie de `a69961e`) ; renommée sur GitHub en
+  `refonte/effects-shader-animations` le 18 décembre 2026, à ef13718
+  (renommage constaté, pas fait depuis la session). Pousser sur `main` publie
   le site : ne fusionner qu'avec l'accord de l'utilisateur.
 - La configuration globale de la machine peut porter une autre identité :
   vérifier `git config user.name` **dans le dépôt** avant chaque commit.
@@ -301,7 +303,12 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             le faisceau, plâtre, lettres taillées en V, lampe qui chauffe),
             repli CSS sur la même chorégraphie (`etatIntro` en em), état
             final = rendu statique ; vérifié (`PROJECT_REVIEW.md`).
-            **Non publié** : en attente de l'avis de l'utilisateur.
+            **Publié** le même jour (« ok geniale mets en ligne que je le
+            vois vrmt », après la vidéo) : avance rapide de `main` jusqu'à
+            ef13718 ; vérifié en ligne (3D bureau et mobile, repli sans
+            WebGL, mouvement réduit, aucune erreur). La branche de travail
+            a été renommée sur GitHub en `refonte/effects-shader-animations`
+            (même commit) : nom à confirmer avec l'utilisateur.
       - [ ] animations du site (même jour) : « on peut faire mieux,
             surtout pour les toiles en noir sur un fond où l'on voit bien
             les bords et les reliefs », d'après la signature (ci-dessus).
