@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Apparition } from '@/components/oeuvre/Apparition';
 import { Photo } from '@/components/oeuvre/Photo';
-import { matieres } from '@/content/artiste';
 import { dimensions, oeuvreParSlug, oeuvres, type Format } from '@/content/oeuvres';
 import { site } from '@/content/site';
 
@@ -15,25 +14,8 @@ export const metadata: Metadata = {
 /** Une œuvre sur le mur clair : à quoi ressemble l'or dans un intérieur lumineux. */
 const OEUVRE = 'tondo-dore-aux-arcs-stries';
 
-/** Publics nommés par le brief ; chacun mène au formulaire, avec l'objet qui lui correspond. */
-const publics: [string, 'sur-mesure' | 'architecture'][] = [
-  ['Particuliers', 'sur-mesure'],
-  ['Architectes d’intérieur', 'architecture'],
-  ['Décorateurs', 'architecture'],
-  ['Professionnels de l’aménagement', 'architecture'],
-];
-
 /** Intervalle dessiné entre les deux toiles d'un diptyque (dessin seulement : les fiches ne le donnent pas). */
 const INTERVALLE_DIPTYQUE = 6;
-
-function forme(f: Format) {
-  if (f.type === 'tondo') return 'Tondo (cercle)';
-  if (f.type === 'diptyque') return 'Diptyque';
-  return f.hauteur === f.largeur ? 'Carré' : 'Rectangle';
-}
-
-/** Valeurs distinctes, dans l'ordre des œuvres. */
-const distinct = (valeurs: string[]) => [...new Set(valeurs)];
 
 /** Formats distincts des œuvres présentées, avec le nombre d'œuvres de chacun. */
 function formats() {
@@ -49,18 +31,15 @@ function formats() {
 
 /**
  * Créations sur mesure. Ce que la page montre vient des œuvres existantes
- * (formats, formes, palettes, matières, compositions) : ce sont des repères
- * pour ouvrir la discussion, pas un catalogue de possibilités. Rien n'est
- * promis qui n'ait été confirmé avec l'artiste.
+ * (les formats) : des repères pour ouvrir la discussion, pas un catalogue
+ * de possibilités. Rien n'est promis qui n'ait été confirmé avec l'artiste.
+ *
+ * Allégée le 19 décembre 2026 (« trop rempli d'infos ») : plus de liste
+ * des publics (un seul lien vers le formulaire), plus de « repères »
+ * (formes, palettes, matières, compositions), titres plus petits.
  */
 export default function PageSurMesure() {
   const o = oeuvreParSlug(OEUVRE)!;
-  const reperes: [string, string[]][] = [
-    ['Formes', distinct(oeuvres.map((x) => forme(x.format)))],
-    ['Palettes', distinct(oeuvres.map((x) => x.palette))],
-    ['Matières', matieres.map((m) => m.nom)],
-    ['Compositions', distinct(oeuvres.map((x) => x.composition))],
-  ];
 
   return (
     <div className="mineral">
@@ -68,32 +47,18 @@ export default function PageSurMesure() {
         <header className="mesure-entete">
           <div>
             <p className="rubrique">Créations sur mesure</p>
-            <h1 id="titre-sur-mesure" className="mt-6 max-w-[14ch] font-serif text-[clamp(2.8rem,6vw,6rem)] leading-[1] font-light">
+            <h1 id="titre-sur-mesure" className="mt-5 max-w-[18ch] font-serif text-[clamp(2rem,3vw,2.75rem)] leading-[1.1]">
               Une œuvre pensée pour votre espace.
             </h1>
-            <p className="mt-10 max-w-[44ch] text-[17px] leading-relaxed">
-              {site.mentionSurMesure} {site.texteSurMesure}
-            </p>
-            <p className="mt-6">
-              <Link href="/architecture/" className="lien text-sm">
-                Une œuvre sur un mur de votre couleur <span aria-hidden="true">→</span>
+            <p className="mt-8 max-w-[42ch] leading-relaxed">{site.texteSurMesure}</p>
+            <p className="mt-10 flex flex-wrap gap-x-10 gap-y-3">
+              <Link href="/contact/?objet=sur-mesure" className="lien">
+                Décrire votre projet <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/architecture/" className="lien">
+                Voir une œuvre sur votre mur <span aria-hidden="true">→</span>
               </Link>
             </p>
-            <nav aria-labelledby="publics-titre" className="mt-12">
-              <h2 id="publics-titre" className="rubrique">
-                Votre projet
-              </h2>
-              <ul className="mesure-publics">
-                {publics.map(([p, objet]) => (
-                  <li key={p}>
-                    <Link href={`/contact/?objet=${objet}`} className="mesure-public">
-                      <span>{p}</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
           <figure className="mesure-figure">
             <Apparition>
@@ -110,12 +75,10 @@ export default function PageSurMesure() {
 
         <section aria-labelledby="formats-titre" className="mesure-section">
           <div className="mesure-section-tete">
-            <h2 id="formats-titre" className="font-serif text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none font-light">
+            <h2 id="formats-titre" className="font-serif text-[clamp(1.5rem,2vw,1.9rem)] leading-none">
               Les formats
             </h2>
-            <p className="max-w-[42ch] text-sm">
-              Ceux des {oeuvres.length} œuvres présentées sur ce site, dessinés à l’échelle les uns des autres.
-            </p>
+            <p className="max-w-[42ch] text-sm">Ceux des œuvres présentées, à l’échelle les uns des autres.</p>
           </div>
           <ul className="formats" aria-label="Formats des œuvres présentées">
             {formats().map((f) => {
@@ -150,37 +113,13 @@ export default function PageSurMesure() {
           </ul>
         </section>
 
-        <section aria-labelledby="reperes-titre" className="mesure-section">
-          <div className="mesure-section-tete">
-            <h2 id="reperes-titre" className="font-serif text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none font-light">
-              Les repères
-            </h2>
-            <p className="max-w-[42ch] text-sm">
-              Tirés des œuvres existantes. Les possibilités d’un projet — formats, matières, délais — se définissent
-              avec l’artiste.
-            </p>
-          </div>
-          <div className="reperes">
-            {reperes.map(([titre, valeurs]) => (
-              <div key={titre}>
-                <h3 className="rubrique">{titre}</h3>
-                <ul className="mt-5 grid gap-2 font-serif text-[1.35rem] leading-snug">
-                  {valeurs.map((v) => (
-                    <li key={v}>{v}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <section aria-labelledby="projet-titre" className="mesure-section mesure-fin">
-          <h2 id="projet-titre" className="max-w-[18ch] font-serif text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.05] font-light">
-            Imaginons une œuvre pour votre espace.
+          <h2 id="projet-titre" className="font-serif text-[clamp(1.5rem,2vw,1.9rem)] leading-tight">
+            Votre projet
           </h2>
-          <p className="mt-10 flex flex-wrap gap-x-10 gap-y-3">
+          <p className="mt-8 flex flex-wrap gap-x-10 gap-y-3">
             <Link href="/contact/?objet=sur-mesure" className="lien">
-              Décrire un projet de création sur mesure <span aria-hidden="true">→</span>
+              Une création sur mesure <span aria-hidden="true">→</span>
             </Link>
             <Link href="/contact/?objet=architecture" className="lien">
               Un projet d’architecture intérieure <span aria-hidden="true">→</span>

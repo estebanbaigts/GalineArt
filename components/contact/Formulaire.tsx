@@ -114,7 +114,7 @@ export function Formulaire() {
   if (etat.type === 'envoye') {
     return (
       <div role="status" className="formulaire-merci">
-        <h2 ref={merci} tabIndex={-1} className="font-serif text-[clamp(2rem,3vw,2.8rem)] leading-tight font-light outline-none">
+        <h2 ref={merci} tabIndex={-1} className="font-serif text-[clamp(1.6rem,2.2vw,2rem)] leading-tight font-light outline-none">
           Merci, votre message est bien parti.
         </h2>
         <p className="mt-5 max-w-[48ch] text-pierre">
@@ -193,7 +193,7 @@ export function Formulaire() {
               name="dimensions"
               type="text"
               maxLength={120}
-              placeholder="Par exemple : 120 × 80 cm"
+              placeholder="Par exemple : 120 × 80 cm"
               className="formulaire-champ"
               value={valeurs.dimensions}
               onChange={(e) => changer('dimensions', e.target.value)}
@@ -248,7 +248,7 @@ export function Formulaire() {
         <div role="alert" className="formulaire-alerte">
           <p className="text-ivoire">{ERREURS[etat.code] ?? 'Votre message n’a pas pu être envoyé.'}</p>
           <p className="mt-1">
-            Vos réponses sont conservées ci-dessus : vous pouvez réessayer
+            Vos réponses sont conservées ci-dessus : vous pouvez réessayer
             {EMAIL ? (
               <>
                 {' '}

@@ -630,7 +630,7 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
               className="expo-oeuvre"
               data-oeuvre={i}
               data-courante={courante === i || undefined}
-              aria-label={`S’approcher de « ${oe.titre} »`}
+              aria-label={`S’approcher de « ${oe.titre} »`}
               style={{ '--expo-l': PLACES[i]!.l } as CSSProperties}
             >
               <span aria-hidden="true" className="expo-etiquette">
@@ -642,7 +642,7 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
 
         <header className="expo-entete">
           <p className="rubrique">Galerie</p>
-          <Titre id="expo-titre" className="mt-3 font-serif text-[clamp(2rem,3.4vw,3.2rem)] leading-none">
+          <Titre id="expo-titre" className="mt-3 font-serif text-[clamp(1.6rem,2.2vw,2rem)] leading-none">
             La salle
           </Titre>
           <p className="mt-4 max-w-[30ch] text-sm text-pierre">
@@ -651,19 +651,15 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
         </header>
 
         <p className="expo-aide" aria-hidden={mode === 'oeuvre'}>
-          Faites glisser pour regarder autour de vous. Touchez une œuvre pour vous en approcher, le sol pour avancer.
+          Glissez pour regarder autour de vous. Touchez une œuvre pour vous en approcher.
         </p>
 
         {o && courante !== null && (
           <aside className="expo-cartel" aria-labelledby="expo-cartel-titre">
-            <p className="rubrique">{o.composition}</p>
-            <h2 id="expo-cartel-titre" ref={titreCartel} tabIndex={-1} className="titre-oeuvre mt-3 text-[clamp(1.7rem,2.4vw,2.4rem)] leading-tight outline-none">
+            <h2 id="expo-cartel-titre" ref={titreCartel} tabIndex={-1} className="titre-oeuvre text-[clamp(1.35rem,1.7vw,1.6rem)] leading-tight outline-none">
               {o.titre}
             </h2>
-            <p className="mt-2 text-sm text-pierre">
-              {o.presentation} · {dimensions(o.format)}
-            </p>
-            <p className="mt-1 text-sm text-pierre">{o.materiaux}</p>
+            <p className="mt-2 text-sm text-pierre">{dimensions(o.format)}</p>
             {o.description && <p className="expo-description mt-5 text-[0.95rem] leading-relaxed">{o.description}</p>}
             {o.mention && <p className="mt-3 text-sm text-pierre">{o.mention}</p>}
             <p className="mt-5">
@@ -692,11 +688,7 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
                 Revenir dans la salle
               </button>
             </div>
-            <p className="mt-4 text-xs text-pierre">
-              {zoom.possible
-                ? 'Molette, pincement ou double toucher : approcher la matière, jusqu’à la résolution de la photographie.'
-                : 'La photographie est montrée à sa pleine résolution.'}
-            </p>
+            {zoom.possible && <p className="mt-4 text-xs text-pierre">Pour voir la matière de près : +, molette ou pincement.</p>}
           </aside>
         )}
 
@@ -711,9 +703,9 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
         <ol className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
           {OEUVRES.map((oe, i) => (
             <li key={oe.slug} className="border-t border-trait">
-              <Link href={`/oeuvres/${oe.slug}/`} className="group flex items-baseline gap-4 py-4">
+              <Link href={`/oeuvres/${oe.slug}/`} className="group flex items-baseline gap-4 py-3">
                 <span className="rubrique w-6 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                <span className="titre-oeuvre text-[1.35rem] transition-colors duration-500 group-hover:text-champagne">
+                <span className="titre-oeuvre text-[1.05rem] transition-colors duration-500 group-hover:text-champagne">
                   {oe.titre}
                 </span>
               </Link>

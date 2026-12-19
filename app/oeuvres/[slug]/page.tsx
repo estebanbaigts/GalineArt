@@ -70,8 +70,6 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
   const clair = murClair(o.slug);
 
   const caracteristiques: [string, string][] = [
-    ['Présentation', o.presentation],
-    ['Composition', o.composition],
     ['Palette', o.palette],
     ligneDimensions(f),
     ['Matériaux', o.materiaux],
@@ -96,13 +94,10 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
         </div>
 
         <div className="fiche-titre">
-          <p className="rubrique">{o.presentation}</p>
-          <h1 id="titre-oeuvre" className="titre-oeuvre mt-3 text-[clamp(2.4rem,4.2vw,4.4rem)]">
+          <h1 id="titre-oeuvre" className="titre-oeuvre text-[clamp(1.9rem,2.8vw,2.6rem)]">
             {o.titre}
           </h1>
-          <p className="mt-3 text-sm text-pierre">
-            {site.signatureArtiste} · {o.composition} · {dimensions(f)}
-          </p>
+          <p className="mt-2 text-sm text-pierre">{dimensions(f)}</p>
         </div>
 
         <Visionneuse
@@ -154,9 +149,6 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
         <Voisine oeuvre={precedente} sens="prev" />
         <Voisine oeuvre={suivante} sens="next" />
       </nav>
-      <p className="mt-10 hidden text-center text-xs text-pierre sm:block">
-        Flèches gauche et droite du clavier : œuvre précédente ou suivante.
-      </p>
     </article>
   );
 }
@@ -173,7 +165,7 @@ function Voisine({ oeuvre: o, sens }: { oeuvre: Oeuvre; sens: 'prev' | 'next' })
           {suivante ? 'suivante' : 'précédente'}
           {suivante && <span aria-hidden="true"> →</span>}
         </span>
-        <span className="titre-oeuvre mt-2 block text-[clamp(1.3rem,2vw,1.9rem)] transition-colors duration-500 group-hover:text-champagne">
+        <span className="titre-oeuvre mt-2 block text-[clamp(1.15rem,1.5vw,1.4rem)] transition-colors duration-500 group-hover:text-champagne">
           {o.titre}
         </span>
       </span>

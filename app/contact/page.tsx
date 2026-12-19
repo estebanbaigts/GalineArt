@@ -19,7 +19,7 @@ export default function PageContact() {
     <article aria-labelledby="titre-contact" className="contact">
       <header className="contact-entete">
         <p className="rubrique">Contact</p>
-        <h1 id="titre-contact" className="mt-6 max-w-[16ch] font-serif text-[clamp(2.8rem,6vw,6rem)] leading-[1] font-light">
+        <h1 id="titre-contact" className="mt-6 max-w-[16ch] font-serif text-[clamp(2rem,3vw,2.75rem)] leading-[1.1]">
           Imaginons une œuvre pour votre espace.
         </h1>
         <ul className="mt-10 grid gap-2 text-pierre">

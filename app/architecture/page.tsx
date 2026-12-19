@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Ambiance } from '@/components/ambiance/Ambiance';
 import { metres, PORTE } from '@/content/ambiance';
-import { site } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'L’art dans l’architecture',
@@ -25,24 +24,22 @@ export default function PageArchitecture() {
     <div className="mineral">
       <article aria-labelledby="titre-architecture" className="architecture">
         <header className="architecture-entete">
-          <h1 id="titre-architecture" className="font-serif text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[1] font-light">
+          <h1 id="titre-architecture" className="font-serif text-[clamp(2rem,3vw,2.75rem)] leading-[1.1]">
             L’art dans l’architecture
           </h1>
           <p className="max-w-[46ch] text-[15px] leading-relaxed">
-            Choisissez une œuvre et la couleur d’un mur : la photographie de l’œuvre s’y accroche à l’échelle, à côté
-            d’une porte de {metres(PORTE.hauteur)}. Une visualisation d’ambiance, non contractuelle, et non une
-            installation réalisée.
+            Choisissez une œuvre et la couleur de votre mur : elle s’y accroche à l’échelle, près d’une porte de{' '}
+            {metres(PORTE.hauteur)}. Visualisation non contractuelle.
           </p>
         </header>
 
         <Ambiance initiale={INITIALE} />
 
         <section aria-labelledby="architecture-projet" className="architecture-fin">
-          <h2 id="architecture-projet" className="max-w-[20ch] font-serif text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.05] font-light">
-            {site.mentionSurMesure}
+          <h2 id="architecture-projet" className="font-serif text-[clamp(1.5rem,2vw,1.9rem)] leading-tight">
+            Votre projet
           </h2>
-          <p className="mt-6 max-w-[48ch] text-[17px] leading-relaxed">{site.texteSurMesure}</p>
-          <p className="mt-10 flex flex-wrap gap-x-10 gap-y-3">
+          <p className="mt-8 flex flex-wrap gap-x-10 gap-y-3">
             <Link href="/sur-mesure/" className="lien">
               Créations sur mesure <span aria-hidden="true">→</span>
             </Link>

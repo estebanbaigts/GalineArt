@@ -442,9 +442,9 @@
 .matiere-nom {
   margin-top: 0.9rem;
   font-family: var(--font-serif);
-  font-size: clamp(2.3rem, 9vw, 5.3rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: 0.01em;
   text-wrap: balance;
 }
@@ -836,12 +836,12 @@
 }
 
 .fiche-description {
-  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
   font-weight: 300;
-  line-height: 1.3;
+  line-height: 1.55;
   color: rgb(236 231 222 / 0.92);
   text-wrap: pretty;
-  max-width: 30ch;
+  max-width: 40ch;
 }
 
 .fiche-voisines {
@@ -1040,19 +1040,6 @@
   justify-self: center;
 }
 
-.matiere {
-  display: grid;
-  gap: 0.75rem;
-  padding-block: 1.75rem;
-  border-bottom: 1px solid var(--color-trait);
-}
-
-.matiere-oeuvres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-}
-
 /* Lien dans le fil d'un texte (le .lien, fait pour une ligne, ne s'y prête pas). */
 .lien-texte {
   color: inherit;
@@ -1068,10 +1055,10 @@
 }
 
 .artiste-signature {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 4vw, 3.9rem);
-  line-height: 1.15;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  line-height: 1.25;
 }
 
 .artiste-fin {
@@ -1090,18 +1077,12 @@
     width: min(38vw, calc(100svh - 14rem));
     justify-self: end;
   }
-
-  .matiere {
-    grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.6fr);
-    align-items: baseline;
-    column-gap: 2rem;
-  }
 }
 
 /*
   Page « Qui suis-je ? » : Galine parle d'elle (texte provisoire, voir
-  content/artiste.ts). Reprend l'en-tête, la signature et la liste des
-  matières de l'ancienne page L'artiste (.artiste-*, .matiere). Les toiles
+  content/artiste.ts). Reprend l'en-tête et la signature de l'ancienne
+  page L'artiste (.artiste-*). Les toiles
   sombres y sont sur un mur clair (.fiche--clair), à l'échelle les unes
   des autres (--l : largeur en cm).
 */
@@ -1113,8 +1094,8 @@
 
 .qui-titre {
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
-  line-height: 1;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  line-height: 1.1;
 }
 
 .qui-texte {
@@ -1130,8 +1111,8 @@
 
 .qui-chapeau {
   margin-bottom: 0.4rem;
-  font-size: clamp(1.4rem, 2.1vw, 2rem);
-  line-height: 1.32;
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  line-height: 1.5;
   color: var(--color-ivoire);
   text-wrap: pretty;
 }
@@ -1204,26 +1185,6 @@
   width: calc(var(--l) * var(--k));
 }
 
-.qui-etapes {
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 3.5rem;
-}
-
-.qui-etapes > li {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-trait);
-}
-
-.qui-signature {
-  margin-top: 16svh;
-  font-family: var(--font-serif);
-  font-size: clamp(4rem, 12vw, 11rem);
-  line-height: 0.9;
-  letter-spacing: 0.06em;
-  color: rgb(236 231 222 / 0.9);
-}
-
 @media (min-width: 900px) {
   .qui-section,
   .qui-mur {
@@ -1267,11 +1228,6 @@
   .qui-oeuvre-cimaise {
     height: calc(var(--hmax) * var(--k));
     justify-content: flex-start;
-  }
-
-  .qui-etapes {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 3vw, 3rem);
   }
 }
 
@@ -1353,50 +1309,11 @@
   gap: calc(var(--intervalle) * var(--k));
 }
 
-.mesure-publics {
-  display: grid;
-  margin-top: 1rem;
-  border-top: 1px solid rgb(26 23 20 / 0.16);
-}
-
-.mesure-public {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgb(26 23 20 / 0.16);
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  line-height: 1.2;
-  transition: padding 0.4s var(--ease-lent);
-}
-
-.mesure-public:hover {
-  padding-left: 0.5rem;
-}
-
-.mesure-public:focus-visible {
-  outline-offset: 4px;
-}
-
 .format-trace {
   display: block;
   width: calc(var(--l) * var(--k));
   height: calc(var(--h) * var(--k));
   border: 1px solid rgb(26 23 20 / 0.55);
-}
-
-.reperes {
-  display: grid;
-  gap: 3rem 2rem;
-  margin-top: 3.5rem;
-}
-
-@media (min-width: 640px) {
-  .reperes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 900px) {
@@ -1418,10 +1335,6 @@
   .mesure-section-tete {
     grid-template-columns: 1fr auto;
     align-items: end;
-  }
-
-  .reperes {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .formats {

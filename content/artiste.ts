@@ -35,51 +35,51 @@ export const quiSuisJe = {
   /** Factuel : son nom, sa signature (fiches). */
   accroche: ['Je m’appelle Martine Galhaut.', 'Je signe mes toiles Galine.'],
   /** Factuel : sous-titre du site et champ « Composition » des fiches. */
-  chapeau: 'Je crée des œuvres originales et des créations texturées : des toiles où la matière se travaille en relief.',
+  chapeau: 'Je crée des œuvres originales et des créations texturées : des toiles où la matière se travaille en relief.',
   histoire: {
     titre: 'Mon histoire',
     // Provisoire.
     paragraphes: [
-      'Avant la couleur, il y a eu la matière : le besoin de toucher, de sentir une surface résister sous la main, de la creuser jusqu’à ce qu’elle accroche la lumière.',
-      'Peindre, pour moi, c’est construire. Une toile se monte couche après couche, comme un mur que l’on enduit, que l’on gratte, que l’on reprend. Je ne sais jamais tout à fait où elle va ; je sais quand elle est finie : quand la lumière y trouve sa place.',
-      'Galine Art Concept est né de là : des œuvres originales, faites pour vivre dans un lieu, et des créations sur mesure pour celles et ceux qui cherchent une toile qui leur ressemble.',
+      'Avant la couleur, il y a eu la matière : le besoin de toucher, de sentir une surface résister sous la main, de la creuser jusqu’à ce qu’elle accroche la lumière.',
+      'Peindre, pour moi, c’est construire. Une toile se monte couche après couche, comme un mur que l’on enduit, que l’on gratte, que l’on reprend. Je ne sais jamais tout à fait où elle va ; je sais quand elle est finie : quand la lumière y trouve sa place.',
+      'Galine Art Concept est né de là : des œuvres originales, faites pour vivre dans un lieu, et des créations sur mesure pour celles et ceux qui cherchent une toile qui leur ressemble.',
     ],
   },
   matiere: {
     titre: 'La matière',
-    // Factuel : champ « Matériaux » des fiches.
+    // Factuel : champ « Matériaux » des fiches.
     chapeau: 'Je travaille sur châssis entoilé, avec des matières qui ont du corps.',
     paragraphes: [
-      // Factuel : matériaux et compositions des fiches.
-      'La cire végétale naturelle, les matières naturelles et végétales, la texture béton, la peinture acrylique, la feuille d’or. Certaines restent lisses, d’autres se soulèvent en bas-relief ; les toiles sont rectangulaires, rondes, ou réunies en diptyque.',
+      // Factuel : matériaux et compositions des fiches.
+      'La cire végétale naturelle, les matières naturelles et végétales, la texture béton, la peinture acrylique, la feuille d’or. Certaines restent lisses, d’autres se soulèvent en bas-relief ; les toiles sont rectangulaires, rondes, ou réunies en diptyque.',
       // Provisoire.
-      'Chaque matière a son tempérament : la cire adoucit, le béton résiste, l’or attend la lumière.',
+      'Chaque matière a son tempérament : la cire adoucit, le béton résiste, l’or attend la lumière.',
     ],
   },
   lumiere: {
     titre: 'La lumière',
     paragraphes: [
       // Provisoire.
-      'Une toile n’est jamais tout à fait la même d’une heure à l’autre. Sous une lumière rasante, un relief que l’on ne voyait pas se met à vivre ; l’or s’éteint, puis s’allume.',
-      // Factuel pour la palette (fiches) ; provisoire pour la raison.
-      'C’est pour cela que le noir et l’or dominent mon travail : l’un absorbe la lumière, l’autre la renvoie.',
+      'Une toile n’est jamais tout à fait la même d’une heure à l’autre. Sous une lumière rasante, un relief que l’on ne voyait pas se met à vivre ; l’or s’éteint, puis s’allume.',
+      // Factuel pour la palette (fiches) ; provisoire pour la raison.
+      'C’est pour cela que le noir et l’or dominent mon travail : l’un absorbe la lumière, l’autre la renvoie.',
     ],
   },
   geste: {
     titre: 'Comment naît une toile',
-    // Provisoire : à remplacer par sa façon de travailler, étape par étape.
+    // Provisoire : à remplacer par sa façon de travailler, étape par étape.
     etapes: [
-      { titre: 'Préparer', texte: 'Le châssis, la toile tendue, une première couche : elle donne sa température à tout le reste.' },
-      { titre: 'Construire', texte: 'Cire, matières naturelles, béton : je pose, je creuse, je strie. Le relief se cherche longtemps.' },
+      { titre: 'Préparer', texte: 'Le châssis, la toile tendue, une première couche : elle donne sa température à tout le reste.' },
+      { titre: 'Construire', texte: 'Cire, matières naturelles, béton : je pose, je creuse, je strie. Le relief se cherche longtemps.' },
       { titre: 'Attendre', texte: 'La matière bouge en séchant. Je la laisse faire, puis je reprends.' },
-      { titre: 'Révéler', texte: 'Les noirs mats et brillants, la feuille d’or : je choisis où la lumière accrochera.' },
+      { titre: 'Révéler', texte: 'Les noirs mats et brillants, la feuille d’or : je choisis où la lumière accrochera.' },
     ],
   },
   surMesure: {
     titre: 'Sur mesure',
-    // Factuel : mentions « sur mesure » des fiches ; certificat (mention validée par l'utilisateur).
+    // Factuel : mentions « sur mesure » des fiches ; certificat (mention validée par l'utilisateur).
     paragraphes: [
-      'Je crée aussi sur mesure : des toiles uniques, dans la couleur de votre intérieur et de votre choix.',
+      'Je crée aussi sur mesure : des toiles uniques, dans la couleur de votre intérieur et de votre choix.',
       'Chaque œuvre est originale et accompagnée d’un certificat d’authenticité que je signe.',
     ],
   },

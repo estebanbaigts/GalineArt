@@ -29,7 +29,7 @@ export function Galerie() {
     <section aria-labelledby="galerie-titre" className="galerie">
       <header className="galerie-entete">
         <p className="rubrique">Galerie</p>
-        <h2 id="galerie-titre" className="mt-4 font-serif text-[clamp(2.4rem,4vw,3.6rem)] leading-none font-light">
+        <h2 id="galerie-titre" className="mt-4 font-serif text-[clamp(1.6rem,2.2vw,2rem)] leading-none font-light">
           Les œuvres
         </h2>
         <p className="mt-6 max-w-[34ch] text-sm text-pierre">
@@ -109,7 +109,7 @@ function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
       </figure>
 
       <div data-eclairage="cartel" className="accroche-cartel">
-        <h3 id={id} className="titre-oeuvre text-[clamp(1.7rem,2.3vw,2.4rem)]">
+        <h3 id={id} className="titre-oeuvre text-[clamp(1.35rem,1.7vw,1.6rem)]">
           <Link href={lien} className="transition-colors duration-500 hover:text-champagne">
             {o.titre}
           </Link>

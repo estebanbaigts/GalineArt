@@ -163,7 +163,7 @@ export function Nav() {
                   href={r.href}
                   aria-current={courant(r)}
                   onClick={fermer}
-                  className="nav-menu-lien block py-2 font-serif text-[clamp(2.2rem,10vw,3.4rem)] leading-tight font-light"
+                  className="nav-menu-lien block py-2 font-serif text-[clamp(1.6rem,7vw,2.2rem)] leading-tight font-light"
                 >
                   {r.label}
                 </Link>

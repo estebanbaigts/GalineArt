@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Apparition } from '@/components/oeuvre/Apparition';
 import { Photo } from '@/components/oeuvre/Photo';
-import { artiste, extraits, matieres, quiSuisJe } from '@/content/artiste';
+import { artiste, extraits, quiSuisJe } from '@/content/artiste';
 import { detailsComplets } from '@/content/matiere';
 import { oeuvreParSlug, type Oeuvre } from '@/content/oeuvres';
 import { site } from '@/content/site';
@@ -43,6 +43,11 @@ function Titre({ slug }: { slug: string }) {
  * inventé. Ce qui vient des fiches (matériaux, extraits cités mot pour mot,
  * sur mesure) reste. Les œuvres sombres sont montrées sur un mur clair
  * (bande .fiche--clair), comme dans la galerie.
+ *
+ * Allégée le 19 décembre 2026 (« trop rempli d'infos ») : plus de liste
+ * des matières, plus de « Comment naît une toile », plus de grande
+ * signature ; titres plus petits. Les textes retirés restent dans
+ * content/artiste.ts pour les vraies réponses de l'artiste.
  */
 export default function PageQuiSuisJe() {
   const o = oeuvreParSlug(OEUVRE)!;
@@ -54,14 +59,14 @@ export default function PageQuiSuisJe() {
       <header className="artiste-entete">
         <div className="artiste-nom">
           <p className="rubrique">Qui suis-je&nbsp;?</p>
-          <h1 id="titre-qui" className="mt-6 font-serif text-[clamp(2.2rem,4.2vw,4.4rem)] leading-[1.06] text-balance">
+          <h1 id="titre-qui" className="mt-5 font-serif text-[clamp(1.9rem,2.8vw,2.6rem)] leading-[1.15] text-balance">
             {q.accroche.map((ligne) => (
               <span key={ligne} className="block">
                 {ligne}
               </span>
             ))}
           </h1>
-          <p className="mt-10 max-w-[38ch] text-[clamp(1.15rem,1.5vw,1.45rem)] leading-snug font-light text-ivoire/85">
+          <p className="mt-8 max-w-[40ch] text-[clamp(1.05rem,1.2vw,1.15rem)] leading-relaxed font-light text-ivoire/85">
             {q.chapeau}
           </p>
         </div>
@@ -117,26 +122,6 @@ export default function PageQuiSuisJe() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <h3 className="rubrique mt-14">Mes matières</h3>
-          <ul className="mt-6 border-t border-trait">
-            {matieres.map((m) => (
-              <li key={m.nom} className="matiere">
-                <p className="font-serif text-[clamp(1.4rem,2vw,1.9rem)] leading-tight">{m.nom}</p>
-                <ul className="matiere-oeuvres">
-                  {m.oeuvres.map((x) => (
-                    <li key={x.slug}>
-                      <Link
-                        href={`/oeuvres/${x.slug}/`}
-                        className="titre-oeuvre text-[1.05rem] text-ivoire/75 transition-colors duration-500 hover:text-champagne"
-                      >
-                        {x.titre}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -170,38 +155,14 @@ export default function PageQuiSuisJe() {
         </ul>
       </section>
 
-      <section aria-labelledby="geste-titre" className="qui-section">
-        <h2 id="geste-titre" className="qui-titre">
-          {q.geste.titre}
-        </h2>
-        <ol className="qui-etapes">
-          {q.geste.etapes.map((e) => (
-            <li key={e.titre}>
-              <p className="font-serif text-[clamp(1.6rem,2.2vw,2.1rem)] leading-tight">{e.titre}</p>
-              <p className="mt-4 text-[1.05rem] leading-relaxed font-light text-ivoire/80">{e.texte}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section aria-labelledby="mesure-titre" className="qui-section artiste-fin">
         <h2 id="mesure-titre" className="qui-titre">
           {q.surMesure.titre}
         </h2>
         <div className="qui-texte">
-          {q.surMesure.paragraphes.map((p, i) => (
-            <p key={p} className={i === 0 ? 'qui-chapeau' : undefined}>
-              {p}
-            </p>
-          ))}
-          <p className="text-sm text-pierre">
-            Mon travail sur Instagram&nbsp;:{' '}
-            <a href={site.instagram.lien} className="lien-texte text-ivoire" rel="noopener" target="_blank">
-              {site.instagram.compte}
-            </a>
-          </p>
+          <p>{q.surMesure.paragraphes[0]}</p>
         </div>
-        <p className="mt-14 flex flex-wrap gap-x-10 gap-y-3">
+        <p className="mt-12 flex flex-wrap gap-x-10 gap-y-3">
           <Link href="/#galerie" className="lien">
             Voir mes œuvres <span aria-hidden="true">→</span>
           </Link>
@@ -211,9 +172,6 @@ export default function PageQuiSuisJe() {
           <Link href="/contact/" className="lien">
             M’écrire <span aria-hidden="true">→</span>
           </Link>
-        </p>
-        <p className="qui-signature">
-          {artiste.signature}
         </p>
       </section>
     </article>
@@ -253,7 +211,7 @@ function ExtraitOeuvre({ oeuvre: o, phrase }: { oeuvre: Oeuvre; phrase: string }
         </Apparition>
       </div>
       <figcaption className="mt-8">
-        <blockquote className="text-[clamp(1.15rem,1.5vw,1.4rem)] leading-snug font-light text-pretty">
+        <blockquote className="text-[clamp(1rem,1.15vw,1.1rem)] leading-relaxed font-light text-pretty">
           «&nbsp;{phrase}&nbsp;»
         </blockquote>
         <p className="mt-3 text-sm">

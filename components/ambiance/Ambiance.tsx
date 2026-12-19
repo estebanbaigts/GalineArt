@@ -178,13 +178,8 @@ export function Ambiance({ initiale }: { initiale: string }) {
         </div>
         <figcaption className="ambiance-legende">
           <span>
-            <span className="titre-oeuvre text-[1.35rem]">{o.titre}</span>{' '}
+            <span className="titre-oeuvre text-[1.15rem]">{o.titre}</span>{' '}
             <span className="text-[var(--mineral-doux)]">{dimensions(o.format)}</span>
-          </span>
-          <span className="text-xs text-[var(--mineral-doux)]">
-            Pièce dessinée, non une installation réalisée : mur de {metres(PIECE.largeur)}, hauteur sous plafond{' '}
-            {metres(PIECE.hauteur)}, porte de {metres(PORTE.hauteur)}, centre de l’œuvre à {metres(ACCROCHE.y)} du sol.
-            L’œuvre est sa photographie, à l’échelle.
           </span>
         </figcaption>
       </figure>
@@ -255,7 +250,7 @@ export function Ambiance({ initiale }: { initiale: string }) {
             </label>
           </div>
           <p id="ambiance-couleur-aide" className="mt-3 text-xs text-[var(--mineral-doux)]">
-            Ou la couleur de votre intérieur. Les teintes affichées dépendent de votre écran.
+            Ou la couleur de votre intérieur.
           </p>
         </fieldset>
       </div>
