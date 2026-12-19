@@ -1,23 +1,22 @@
 import { oeuvreParSlug, type Oeuvre } from '@/content/oeuvres';
 
 /**
- * La scène « La matière » : quatre gros plans sur la surface des œuvres.
+ * Gros plans sur la surface des œuvres.
  *
- * Chaque détail est un parcours sur la photographie : la caméra va de
- * `depart` à `arrivee` (coordonnées relatives, 0 à 1, origine en haut à
- * gauche) pendant que l'on défile. Le nom affiché vient de la fiche de
- * l'œuvre : un de ses matériaux (`source: 'materiaux'`) ou sa palette
- * (`source: 'palette'`) ; il est vérifié par le test content/matiere.test.ts.
+ * Ils servaient à la scène « La matière » de l'accueil, retirée le
+ * 19 décembre 2026 (l'ouverture mène désormais droit à la galerie) ; la page
+ * « Qui suis-je ? » garde celui d'*Horizon d'or*. Chaque détail est un
+ * parcours sur la photographie, de `depart` à `arrivee` (coordonnées
+ * relatives, 0 à 1, origine en haut à gauche) ; « Qui suis-je ? » se place
+ * sur `depart`. Le nom affiché vient de la fiche de l'œuvre : un de ses
+ * matériaux (`source: 'materiaux'`) ou sa palette (`source: 'palette'`) ; il
+ * est vérifié par le test content/matiere.test.ts.
  *
  * Échelle : jamais plus de `GROS_PLAN` pixels d'écran (CSS) par pixel de la
- * photographie. Avec les photos actuelles (~ 1000 px), c'est un grossissement
- * modéré ; avec les originaux en haute définition, le même parcours montrera
- * une zone plus petite de l'œuvre, sans changement de code.
+ * photographie. Avec les originaux en haute définition, le même gros plan
+ * montrera une zone plus petite de l'œuvre, sans changement de code.
  */
 export const GROS_PLAN = 2;
-
-/** Largeur d'œuvre (cm) visible dans la fenêtre, au plus près. */
-export const CHAMP_CM = 34;
 
 export type Detail = {
   oeuvre: string;
@@ -38,6 +37,6 @@ export type DetailComplet = Detail & { o: Oeuvre };
 
 export const detailsComplets: DetailComplet[] = details.map((d) => {
   const o = oeuvreParSlug(d.oeuvre);
-  if (!o) throw new Error(`Œuvre inconnue dans la scène Matière : ${d.oeuvre}`);
+  if (!o) throw new Error(`Œuvre inconnue dans les gros plans : ${d.oeuvre}`);
   return { ...d, o };
 });

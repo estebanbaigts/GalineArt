@@ -346,13 +346,13 @@
 }
 
 /*
-  Scènes 01 et 02 de l'accueil (components/scenes/entree/Entree.tsx).
+  Entrée de l'accueil (components/scenes/entree/Entree.tsx).
 
-  Sans animation (mouvement réduit, sans JavaScript) : le nom, puis les
-  détails de la matière à la suite. Animée ([data-anime]) : une scène fixe à
-  l'écran (sticky) pendant --longueur de défilement ; l'ouverture et la
-  matière s'y superposent. [data-mode="3d"] : le canvas dessine la salle et
-  le nom gravé ; le titre HTML prend le relais à la fin de l'intro.
+  Sans animation (mouvement réduit, sans JavaScript) : le nom, puis la
+  galerie à la suite. Animée ([data-anime]) : une scène fixe à l'écran
+  (sticky) pendant --longueur de défilement, le temps du passage (fondu au
+  noir) vers la galerie. [data-mode="3d"] : le canvas dessine la salle et le
+  nom gravé ; le titre HTML prend le relais à la fin de l'intro.
 */
 .ouverture {
   position: relative;
@@ -378,15 +378,9 @@
   overflow: hidden;
 }
 
-.scenes-accueil[data-anime] .ouverture,
-.scenes-accueil[data-anime] .scene-matiere {
+.scenes-accueil[data-anime] .ouverture {
   position: absolute;
   inset: 0;
-}
-
-.scenes-accueil[data-anime] .scene-matiere {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .scenes-accueil[data-mode="3d"] .entree-canvas {
@@ -395,157 +389,6 @@
 
 .scenes-accueil[data-mode="3d"] .ouverture-mur {
   display: none;
-}
-
-/*
-  La matière. --px : largeur de la photo en pixels ; --max : pixels d'écran
-  par pixel de photo, au plus ; --champ : largeur de l'œuvre divisée par le
-  champ voulu (content/matiere.ts). --u, --v : point visé. La fenêtre est un
-  conteneur : 100cqw est sa largeur.
-*/
-.matiere-detail {
-  display: grid;
-  row-gap: 1.75rem;
-  padding: 4.75rem 1.25rem 3rem;
-}
-
-.matiere-fenetre {
-  position: relative;
-  height: 56svh;
-  overflow: hidden;
-  container-type: size;
-  background: var(--color-nuit);
-}
-
-.matiere-surface {
-  --W: min(calc(var(--px) * var(--max) * 1px), calc(100cqw * var(--champ)));
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--W);
-  translate: calc(50cqw - var(--u) * var(--W)) calc(50cqh - var(--v) * var(--W) * var(--proportion));
-}
-
-.matiere-photo {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: auto;
-}
-
-.matiere-lumiere {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.matiere-nom {
-  margin-top: 0.9rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-  text-wrap: balance;
-}
-
-.matiere-plan {
-  position: relative;
-  display: none;
-  width: 5.5rem;
-  margin-top: 2rem;
-  overflow: hidden;
-}
-
-.matiere-cadre {
-  position: absolute;
-  border: 1px solid rgb(236 231 222 / 0.9);
-  box-shadow: 0 0 0 999px rgb(12 11 10 / 0.5);
-}
-
-.matiere-sortie {
-  padding: 2rem 1.25rem 0;
-}
-
-.scenes-accueil[data-anime] .matiere-detail {
-  position: absolute;
-  inset: 0;
-  align-content: start;
-}
-
-/* Détails pas encore révélés : effacés (fenêtre fermée, texte transparent)
-   mais pas masqués (visibility) : leurs liens restent atteignables au
-   clavier et lus par les lecteurs d'écran ; le focus amène le détail à
-   l'écran (Entree.tsx). */
-.scenes-accueil[data-anime] .matiere-detail:not(:first-child) {
-  pointer-events: none;
-}
-
-.scenes-accueil[data-anime] .matiere-detail:not(:first-child) .matiere-fenetre {
-  clip-path: circle(0);
-}
-
-.scenes-accueil[data-anime] .matiere-surface {
-  translate: none;
-  will-change: transform;
-}
-
-.scenes-accueil[data-anime] .matiere-texte {
-  opacity: 0;
-}
-
-.scenes-accueil[data-anime] .matiere-sortie {
-  display: none;
-}
-
-/* Les gros plans suivants ne sont demandés qu'une fois l'intro jouée ou le
-   défilement commencé ([data-proche], posé par Entree.tsx) : à l'arrivée,
-   ils ne disputent pas le réseau à l'ouverture. Sans JavaScript, s'il
-   échoue (.intro-off) ou en mouvement réduit, tout se charge normalement. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js:not(.intro-off) .matiere-detail:not(:first-child):not([data-proche]) :is(.matiere-surface, .matiere-plan img) {
-    display: none;
-  }
-}
-
-@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
-  .matiere-detail {
-    grid-template-columns: minmax(0, 1fr) min(58vw, 118svh);
-    column-gap: clamp(2rem, 5vw, 6rem);
-    align-items: center;
-    min-height: 100svh;
-    padding: 4.5rem clamp(1.25rem, 3vw, 3rem) 2.5rem;
-  }
-
-  /* Hauteur fixe : toutes les fenêtres se superposent exactement. */
-  .matiere-fenetre {
-    grid-column: 2;
-    grid-row: 1;
-    height: min(80svh, calc(100svh - 8rem));
-  }
-
-  .matiere-texte {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: end;
-    padding-bottom: 4svh;
-  }
-
-  .matiere-plan {
-    display: block;
-  }
-
-  .scenes-accueil[data-anime] .matiere-detail {
-    align-content: center;
-  }
-
-  .scenes-accueil[data-anime] .matiere-sortie {
-    position: absolute;
-    bottom: 1.25rem;
-    left: clamp(1.25rem, 3vw, 3rem);
-    display: block;
-    padding: 0;
-  }
 }
 
 /*
@@ -2328,8 +2171,7 @@ html:not(.js) .ambiance-reglages {
   sombres. Elle suit la forme exacte de la photographie (drop-shadow :
   disque d'un tondo, deux toiles d'un diptyque). --unite-ombre : un
   centimètre à l'écran (galerie : --cm) ; --ombre : 0 (pas encore formée)
-  à 1. Ces noms sont globaux : --u et [data-lumiere] appartiennent à la
-  scène « La matière ».
+  à 1.
 */
 :root {
   --unite-ombre: min(0.6svh, 0.95vw);
@@ -2620,6 +2462,24 @@ html:has(main :is(.fiche.fiche--clair, .mineral)) body {
   opacity: 0;
 }
 
+/* On arrive dans le noir du passage (Entree.tsx) : titre et aide attendent
+   que la salle s'allume (data-allumee, Salle.tsx), puis paraissent avec la
+   lumière, une fois les premiers projecteurs allumés. Une animation, pas une
+   transition : elle ne joue qu'une fois, pas à chaque retour d'une œuvre. */
+.expo:not([data-allumee]) :is(.expo-entete, .expo-aide) {
+  opacity: 0;
+}
+
+.expo[data-allumee] :is(.expo-entete, .expo-aide) {
+  animation: expo-paraitre 1.4s var(--ease-lent) 1.6s backwards;
+}
+
+@keyframes expo-paraitre {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Le cartel : à gauche au bureau, en bas au téléphone. */
 .expo-cartel {
   position: absolute;
@@ -2691,7 +2551,8 @@ html:not(.js) .expo :is(.expo-scene, .expo-index),
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .expo-cartel {
+  .expo-cartel,
+  .expo[data-allumee] :is(.expo-entete, .expo-aide) {
     animation: none;
   }
 }

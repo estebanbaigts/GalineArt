@@ -60,9 +60,11 @@ const faceA = (n: Vec3) => Math.atan2(n[0], n[2]);
  * revenir dans la salle. Mouvement réduit : pas de trajets, tout est
  * allumé.
  *
- * La salle ne se prépare qu'à l'approche (une hauteur d'écran avant) et ne
- * s'allume qu'une fois qu'on y entre. `?oeuvre=<slug>` (lien « Galerie »
- * d'une page d'œuvre) place le visiteur face à cette œuvre. Sans WebGL ou
+ * La salle ne se prépare qu'à l'approche (une hauteur d'écran avant, après
+ * l'intro de l'ouverture) et ne s'allume qu'une fois en place : on y arrive
+ * dans le noir du passage (Entree.tsx), puis l'ambiance monte, les
+ * projecteurs s'allument un à un, le titre paraît. `?oeuvre=<slug>` (lien
+ * « Galerie » d'une page d'œuvre) place le visiteur face à cette œuvre. Sans WebGL ou
  * sans JavaScript, `repli` (la galerie en salles successives) prend sa
  * place.
  */
@@ -387,6 +389,8 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
     const entrer = () => {
       if (entre) return;
       entre = true;
+      // Titre et aide paraissent avec la lumière (bloc Salle d'exposition de globals.css).
+      el.dataset.allumee = '';
       debutIntro = performance.now();
       pretes.forEach(programmer);
     };
@@ -423,10 +427,30 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
         .catch(() => setRendu('aucun'));
     };
     raf = requestAnimationFrame(image);
-    // Préparée une hauteur d'écran avant d'y arriver ; allumée quand on y entre.
-    const approche = new IntersectionObserver(([e]) => e?.isIntersecting && preparer(), { rootMargin: '100% 0px' });
+    // Préparée une hauteur d'écran avant d'y arriver, mais pas pendant l'intro
+    // de l'ouverture (la compilation de la salle saccaderait son animation) :
+    // à la fin de l'intro (Entree.tsx), ou tout de suite si la salle est déjà
+    // à l'écran (retour depuis une œuvre). Allumée une fois en place.
+    let proche = false;
+    const peutPreparer = () => window.__galineIntro !== 'en cours';
+    const surFinIntro = () => proche && preparer();
+    window.addEventListener('galine:intro-finie', surFinIntro);
+    const approche = new IntersectionObserver(
+      ([e]) => {
+        proche = Boolean(e?.isIntersecting);
+        if (proche && peutPreparer()) preparer();
+      },
+      { rootMargin: '100% 0px' },
+    );
     approche.observe(scene);
-    const entree = new IntersectionObserver(([e]) => e?.isIntersecting && entrer(), { threshold: 0.35 });
+    const entree = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        preparer();
+        if (e.intersectionRatio >= 0.9) entrer();
+      },
+      { threshold: [0, 0.9] },
+    );
     entree.observe(scene);
 
     // Glisser : regarder autour de soi (dans la salle) ou parcourir la toile (de près).
@@ -606,6 +630,7 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
       io.disconnect();
       approche.disconnect();
       entree.disconnect();
+      window.removeEventListener('galine:intro-finie', surFinIntro);
       salle?.detruire();
     };
   }, []);

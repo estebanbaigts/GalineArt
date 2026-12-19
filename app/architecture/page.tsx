@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/architecture/' },
 };
 
-/** Œuvre présentée à l'arrivée (celle du premier gros plan de « La matière »). */
+/** Œuvre présentée à l'arrivée (celle du gros plan de « Qui suis-je ? »). */
 const INITIALE = 'horizon-d-or';
 
 /**

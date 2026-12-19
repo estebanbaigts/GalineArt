@@ -8,7 +8,7 @@ import { site } from '@/content/site';
  *
  * C'est aussi le rendu sans JavaScript, sans WebGL et avec « mouvement
  * réduit ». Les animations (le faisceau qui révèle le nom, puis le passage
- * vers la matière) sont dans Entree.tsx.
+ * vers la galerie) sont dans Entree.tsx.
  */
 export function Ouverture() {
   return (
@@ -34,12 +34,12 @@ export function Ouverture() {
         </p>
       </div>
 
-      {/* data-texte : s'efface quand on s'approche de la matière ;
+      {/* data-texte : s'efface pendant le passage vers la galerie ;
           data-intro : apparaît avec la lumière. Deux éléments, deux opacités. */}
       <p className="ouverture-entrer" data-texte>
         <span data-intro="texte" className="inline-block">
-          <Link href="#matiere" className="lien rubrique !text-ivoire/80">
-            Approcher la matière <span aria-hidden="true">↓</span>
+          <Link href="#galerie" className="lien rubrique !text-ivoire/80">
+            Entrer dans la galerie <span aria-hidden="true">↓</span>
           </Link>
         </span>
       </p>

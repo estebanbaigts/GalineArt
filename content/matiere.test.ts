@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { detailsComplets } from './matiere';
 
-describe('scène « La matière »', () => {
+describe('gros plans de la matière', () => {
   it('ne nomme que des matériaux ou des palettes écrits sur les fiches', () => {
     for (const d of detailsComplets) {
       const texte = d.source === 'materiaux' ? d.o.materiaux : d.o.palette;

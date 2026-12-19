@@ -2,26 +2,29 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Matiere } from '@/components/scenes/matiere/Matiere';
-import { doux, mesurer, placer, reveler, type MesureDetail } from '@/components/scenes/matiere/moteur';
 import { webglDisponible } from '@/components/visionneuse/rendu-webgl';
 import type { Cadrage } from './cadrage';
 import { DUREE_INTRO, etatIntro, RELAIS } from './intro';
 import { Ouverture } from './Ouverture';
 import type { Scene3D } from './scene-3d';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-/** Longueurs de défilement, en hauteurs d'écran. */
+/** Longueur du passage vers la galerie, en hauteurs d'écran. */
 const PASSAGE = 0.9;
-const PAR_DETAIL = 0.65;
-/** Part de la fin d'un détail pendant laquelle le suivant se révèle. */
-const REVELATION = 0.32;
+/** Attente après le dernier mouvement avant de glisser (ms). */
+const ARRET = 140;
 /** Délai maximal pour préparer la scène 3D ; au-delà, l'ouverture CSS prend le relais. */
 const ATTENTE_3D = 1600;
 
 const borne = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+/** Départ et arrivée adoucis, entre 0 et 1. */
+const doux = (x: number) => {
+  const t = borne(x);
+  return t * t * (3 - 2 * t);
+};
 
 /** Approche des lettres du nom, en em, telle que la fixe la feuille de style (bloc Ouverture). */
 const approcheEm = (e: Element) => {
@@ -32,24 +35,36 @@ const approcheEm = (e: Element) => {
 declare global {
   interface Window {
     __galine?: boolean;
+    /** « en cours » tant que l'intro joue : la galerie attend pour se préparer (Salle.tsx). */
+    __galineIntro?: 'en cours' | 'finie';
   }
 }
 
+/** Fin de l'intro : la galerie peut se préparer sans gêner l'ouverture. */
+const signalerFinIntro = () => {
+  if (window.__galineIntro === 'finie') return;
+  window.__galineIntro = 'finie';
+  window.dispatchEvent(new Event('galine:intro-finie'));
+};
+
 /**
- * Scènes 01 et 02 de l'accueil : l'entrée dans la galerie, puis la matière.
+ * L'entrée de l'accueil, jusqu'à la galerie.
  *
- * Une seule scène fixe à l'écran pendant le défilement :
+ * Une scène fixe à l'écran pendant le défilement :
  * 1. l'ouverture, sans œuvre — en 3D quand c'est possible (scene-3d.ts : la
  *    lumière traverse la salle et révèle le nom gravé, la caméra pivote face
  *    au mur, puis le titre HTML prend le relais), sinon en CSS (la lumière
  *    balaie le nom) ;
  * 2. le passage — le texte s'efface, la caméra s'avance vers le mur et la
- *    salle s'éteint ; le premier détail de la matière s'ouvre à la lumière ;
- * 3. la matière — quatre détails, la caméra glisse sur la surface, la
- *    lumière suit le pointeur, chaque détail est révélé par la lumière.
+ *    salle s'éteint : un fondu au noir, d'où la galerie (Salle.tsx) s'allume.
+ *
+ * Un geste suffit (demande de l'utilisateur, 19 décembre 2026 : « on
+ * scrolle vers le bas et on arrive sur la galerie ») : quand le défilement
+ * s'arrête entre l'ouverture et la galerie, la page glisse jusqu'à l'une ou
+ * l'autre, dans le sens du geste ; un nouveau geste interrompt le glissé.
  *
  * Avec « mouvement réduit » (ou sans JavaScript), rien de tout cela : le
- * nom, puis les détails à la suite dans la page.
+ * nom, puis la galerie à la suite dans la page.
  */
 export function Entree() {
   const racine = useRef<HTMLElement>(null);
@@ -57,7 +72,11 @@ export function Entree() {
   useEffect(() => {
     window.__galine = true;
     const el = racine.current!;
-    if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      signalerFinIntro();
+      return;
+    }
+    window.__galineIntro = 'en cours';
 
     const q = <E extends Element = HTMLElement>(s: string) => el.querySelector<E>(s)!;
     const qa = <E extends Element = HTMLElement>(s: string) => [...el.querySelectorAll<E>(s)];
@@ -65,16 +84,12 @@ export function Entree() {
     const canvas = q<HTMLCanvasElement>('[data-canvas]');
     const nom = q('[data-intro="nom"]');
     const mot = q('[data-mot]');
-    const matiere = q('[data-matiere]');
     const ouverture = q('.ouverture');
     const textes = qa('.ouverture [data-texte]');
     const textesIntro = qa('[data-intro="texte"]');
-    const detailsEl = qa('[data-detail]');
-    const n = detailsEl.length;
-    const total = PASSAGE + n * PAR_DETAIL;
 
     el.dataset.anime = '';
-    el.style.setProperty('--longueur', `${(1 + total) * 100}svh`);
+    el.style.setProperty('--longueur', `${(1 + PASSAGE) * 100}svh`);
     // La page vient de s'allonger : les déclencheurs de la galerie, créés
     // avant, recalculent leurs positions.
     ScrollTrigger.refresh();
@@ -84,7 +99,6 @@ export function Entree() {
     // taille de corps.
     let vue = { l: 0, h: 0 };
     let cadrage: Cadrage = { cx: 0, cy: 0, largeur: 1 };
-    let mesures: MesureDetail[] = [];
     const mesurerTout = () => {
       const s = scene.getBoundingClientRect();
       const r = mot.getBoundingClientRect();
@@ -92,7 +106,6 @@ export function Entree() {
       const approcheFin = parseFloat(style.letterSpacing) || 0;
       vue = { l: s.width, h: s.height };
       cadrage = { cx: r.left - s.left + (r.width - approcheFin) / 2, cy: r.top - s.top + r.height / 2, largeur: parseFloat(style.fontSize) };
-      mesures = detailsEl.map(mesurer);
     };
     mesurerTout();
     // La police du titre arrive après le premier affichage : on remesure.
@@ -106,9 +119,8 @@ export function Entree() {
     const horloge = { t: 0 };
     let defilement = 0; // cible, en hauteurs d'écran
     let position = 0; // lissée
-    const pointeur = { x: 0, y: 0, dedans: false, nx: 0, ny: 0 };
+    const pointeur = { nx: 0, ny: 0 };
     const parallaxe = { x: 0, y: 0 };
-    const lumiere = { x: 0, y: 0 };
     const survol = matchMedia('(hover: hover)').matches;
     let visible = true;
     let raf = 0;
@@ -161,22 +173,10 @@ export function Entree() {
       const horlogeCss = { t: 0 };
       lumiereCss(0);
       intro = gsap
-        .timeline({ onComplete: lumiereRepos })
+        .timeline({ onComplete: () => (lumiereRepos(), signalerFinIntro()) })
         .to(horlogeCss, { t: DUREE_INTRO, duration: DUREE_INTRO, ease: 'none', onUpdate: () => lumiereCss(horlogeCss.t) }, 0)
         .fromTo(textesIntro, { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18, ease: 'power2.out' }, RELAIS + 0.25);
     };
-
-    // Gros plans de la matière : à l'arrivée, seul le premier est demandé
-    // (bloc Matière de globals.css) ; les autres dès que l'on commence à
-    // défiler, ou une fois l'intro jouée.
-    let proches = false;
-    const rapprocher = () => {
-      if (proches) return;
-      proches = true;
-      for (const d of detailsEl) d.dataset.proche = '';
-    };
-    const minuterie = setTimeout(rapprocher, (DUREE_INTRO + 1.5) * 1000);
-    nettoyages.push(() => clearTimeout(minuterie));
 
     // Rendu 3D : l'horloge de la chorégraphie (intro.ts) ; le titre HTML
     // prend le relais des lettres gravées, puis la signature paraît.
@@ -185,7 +185,7 @@ export function Entree() {
       mode = '3d';
       el.dataset.mode = '3d';
       intro = gsap
-        .timeline()
+        .timeline({ onComplete: signalerFinIntro })
         .to(horloge, { t: DUREE_INTRO, duration: DUREE_INTRO, ease: 'none' }, 0)
         .fromTo(nom, { opacity: 0 }, { opacity: 1, duration: DUREE_INTRO - RELAIS, ease: 'power1.inOut' }, RELAIS)
         .fromTo(textesIntro, { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.18, ease: 'power2.out' }, RELAIS + 0.25);
@@ -222,6 +222,8 @@ export function Entree() {
           // Arrivée trop tard : on la libère.
           void creation.then((tard) => tard?.detruire());
         }
+        // Page déjà défilée (retour vers la galerie, ancre) : pas d'intro hors de l'écran.
+        if (defilement > 0.02) finirIntro();
       });
     } else {
       demarrerCss();
@@ -233,51 +235,84 @@ export function Entree() {
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (s) => {
-        defilement = s.progress * total;
+        defilement = s.progress * PASSAGE;
         if (defilement > 0.02) finirIntro();
       },
     });
     nettoyages.push(() => declencheur.kill());
+    defilement = declencheur.progress * PASSAGE;
+    if (defilement > 0.02) finirIntro();
 
-    // Pointeur.
+    // Pointeur : la salle de l'ouverture suit un peu le regard.
     ecouter(
       'pointermove',
       (e) => {
         pointeur.nx = (e.clientX / window.innerWidth) * 2 - 1;
         pointeur.ny = (e.clientY / window.innerHeight) * 2 - 1;
-        const f = mesures[0]?.fenetre.getBoundingClientRect();
-        if (f) {
-          pointeur.x = e.clientX - f.left;
-          pointeur.y = e.clientY - f.top;
-          pointeur.dedans = e.clientX >= f.left && e.clientX <= f.right && e.clientY >= f.top && e.clientY <= f.bottom;
-        }
       },
       { passive: true },
     );
 
-    // Clavier : un lien qui reçoit le focus est amené à l'écran.
-    const versPosition = (pos: number) => {
-      const haut = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: haut + pos * window.innerHeight, behavior: 'instant' as ScrollBehavior });
+    // Glissé vers la galerie (le haut de la salle, juste après cette section)
+    // ou vers l'ouverture. La durée suit la distance ; le passage, lié au
+    // défilement, se joue pendant le glissé. autoKill : un geste du visiteur
+    // l'interrompt.
+    const haut = () => el.getBoundingClientRect().top + window.scrollY;
+    const galerie = () => haut() + el.offsetHeight;
+    let glisse: gsap.core.Tween | null = null;
+    const glisser = (y: number) => {
+      glisse?.kill();
+      const distance = Math.abs(y - window.scrollY) / window.innerHeight;
+      glisse = gsap.to(window, {
+        scrollTo: { y, autoKill: true },
+        duration: 0.6 + 0.7 * Math.min(distance, 2),
+        ease: 'power2.inOut',
+        onComplete: () => void (glisse = null),
+        onInterrupt: () => void (glisse = null),
+      });
     };
+    nettoyages.push(() => glisse?.kill());
+
+    let dernierY = window.scrollY;
+    let sens = 0;
+    let arret = 0;
+    const arrivee = () => {
+      if (glisse) return;
+      const y = window.scrollY;
+      const h = haut();
+      const g = galerie();
+      if (y <= h + 2 || y >= g - 2) return;
+      glisser(sens >= 0 ? g : h);
+    };
+    ecouter(
+      'scroll',
+      () => {
+        const y = window.scrollY;
+        if (y !== dernierY) sens = Math.sign(y - dernierY);
+        dernierY = y;
+        clearTimeout(arret);
+        arret = window.setTimeout(arrivee, ARRET);
+      },
+      { passive: true },
+    );
+    nettoyages.push(() => clearTimeout(arret));
+
+    // Clavier : revenir sur l'ouverture ramène son texte à l'écran.
     const surFocus = (e: FocusEvent) => {
-      const cible = e.target as HTMLElement;
-      const detail = cible.closest<HTMLElement>('[data-detail]');
-      if (detail) {
-        rapprocher();
-        versPosition(PASSAGE + Number(detail.dataset.detail) * PAR_DETAIL + 0.05);
-      } else if (cible.closest('.ouverture') && position > 0.3) versPosition(0);
+      if ((e.target as HTMLElement).closest('.ouverture') && position > 0.3) {
+        glisse?.kill();
+        window.scrollTo({ top: haut(), behavior: 'instant' as ScrollBehavior });
+      }
     };
     el.addEventListener('focusin', surFocus);
     nettoyages.push(() => el.removeEventListener('focusin', surFocus));
 
-    // « Approcher la matière » : la scène est superposée à l'ouverture, l'ancre
-    // seule ne ferait pas défiler ; on va au premier détail.
+    // « Entrer dans la galerie » : le même glissé qu'au défilement.
     const surClic = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest('a[href="#matiere"]')) return;
+      if (!(e.target as HTMLElement).closest('a[href="#galerie"]')) return;
       e.preventDefault();
-      const haut = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: haut + (PASSAGE + 0.02) * window.innerHeight, behavior: 'smooth' });
+      finirIntro();
+      glisser(galerie());
     };
     el.addEventListener('click', surClic);
     nettoyages.push(() => el.removeEventListener('click', surClic));
@@ -316,29 +351,13 @@ export function Entree() {
       position += (defilement - position) * 0.14;
       if (Math.abs(defilement - position) < 0.0005) position = defilement;
       const passage = borne(position / PASSAGE);
-      const m = borne((position - PASSAGE) / PAR_DETAIL, 0, n);
 
-      if (defilement > 0.15) rapprocher();
-
-      // Lumière de la matière : le pointeur, ou une dérive lente.
-      const m0 = mesures[0]!;
-      const cibleL =
-        survol && pointeur.dedans
-          ? { x: pointeur.x, y: pointeur.y }
-          : { x: m0.fl * (0.5 + 0.2 * Math.sin(temps * 0.31)), y: m0.fh * (0.5 + 0.17 * Math.sin(temps * 0.23 + 1)) };
-      lumiere.x += (cibleL.x - lumiere.x) * 0.07;
-      lumiere.y += (cibleL.y - lumiere.y) * 0.07;
-
-      // 1. Passage : le texte s'efface, la salle s'éteint, la matière s'ouvre.
+      // Passage : le texte s'efface, puis la salle s'éteint (fondu au noir).
       const effacement = String(1 - doux(passage / 0.35));
       for (const t of textes) t.style.opacity = effacement;
-      const extinction = doux((passage - 0.3) / 0.5);
+      const extinction = doux((passage - 0.25) / 0.6);
       canvas.style.opacity = String(1 - extinction);
       ouverture.style.opacity = String(1 - extinction);
-      const fondu = doux((passage - 0.5) / 0.45);
-      matiere.style.opacity = String(fondu);
-      matiere.style.pointerEvents = fondu > 0.5 ? '' : 'none';
-      scene.dataset.etape = fondu >= 1 ? 'matiere' : 'ouverture';
 
       if (extinction < 1 && mode === '3d' && scene3d) {
         canvas.style.visibility = '';
@@ -357,20 +376,6 @@ export function Entree() {
         scene3d.dessiner(e, { ...vue, dpr: Math.max(0.6, Math.min(window.devicePixelRatio || 1, 1.75) * echelle) });
       } else if (mode === '3d') {
         canvas.style.visibility = 'hidden';
-      }
-
-      // 2. Matière.
-      if (fondu > 0) {
-        mesures.forEach((d, i) => {
-          // Le premier détail s'ouvre pendant le passage ; les suivants, chacun depuis le précédent.
-          const r = i === 0 ? fondu : (m - (i - REVELATION)) / REVELATION;
-          const suivante = i + 1 < n ? borne((m - (i + 1 - REVELATION)) / REVELATION) : 0;
-          reveler(d, borne(r), lumiere);
-          if (r <= 0) return;
-          placer(d, m - i, lumiere);
-          // Le nom précédent s'efface avant que le suivant paraisse : jamais deux titres l'un sur l'autre.
-          d.texte.style.opacity = String(doux((r - 0.55) / 0.45) * (1 - doux(suivante / 0.45)));
-        });
       }
     };
     raf = requestAnimationFrame(image);
@@ -391,7 +396,6 @@ export function Entree() {
       <div className="entree-scene" data-scene>
         <canvas data-canvas aria-hidden="true" className="entree-canvas" />
         <Ouverture />
-        <Matiere />
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ const nomDuSite = JSON.stringify({
 });
 
 /**
- * L'accueil : le nom seul dans la lumière, la matière, puis la galerie, une
+ * L'accueil : le nom seul dans la lumière, puis la galerie, une
  * salle d'exposition en 3D. Sans WebGL ni JavaScript, la galerie en salles
  * successives prend sa place.
  */

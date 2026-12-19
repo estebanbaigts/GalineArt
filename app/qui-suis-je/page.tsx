@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 /** Œuvre de la page, tant qu'aucun portrait n'est fourni : un tondo doré, qui ressort sur le mur sombre. */
 const OEUVRE = 'tondo-dore-strie';
 
-/** Gros plan de la section « La matière » : la feuille d'or d'Horizon d'or (même détail que la scène de l'accueil). */
+/** Gros plan de la section « La matière » : la feuille d'or d'Horizon d'or (content/matiere.ts). */
 const GROS_PLAN = detailsComplets.find((d) => d.oeuvre === 'horizon-d-or')!;
 /** Pixels d'écran (CSS) par pixel de la photographie : jamais plus de 2 (voir content/matiere.ts). */
 const ECHELLE_GROS_PLAN = 1.45;
