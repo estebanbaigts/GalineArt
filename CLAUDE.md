@@ -119,7 +119,8 @@ Fournies par l'artiste (PDF, hors dépôt) :
   le titre HTML, la signature et le sous-titre. Ne pas y remettre de
   photo sans son accord.
   Signature : « La matière prend forme. La lumière lui donne vie. »
-  Sous-titre : « Œuvres originales et créations texturées de Martine Galhaut. »
+  Sous-titre : « Œuvres originales et créations texturées. » (sans le nom
+  de l'artiste depuis le 19 décembre 2026, voir plus bas).
 - **« Qui suis-je ? »** remplace « L'artiste » (19 décembre 2026) : page
   `/qui-suis-je/`, à la première personne ; `/artiste/` y redirige.
   **Texte provisoire autorisé** par l'utilisateur (« mets du bullshit pour
@@ -141,9 +142,10 @@ Fournies par l'artiste (PDF, hors dépôt) :
   galerie** (« Remplacer la galerie », même jour) : la salle est sur
   l'accueil (`#galerie`), la galerie en salles n'est plus que son repli
   (sans WebGL ni JavaScript). Page Contact jugée basique : maquette
-  « Écrire à Galine » (`/maquette/contact/`, la demande comme une
-  lettre, l'œuvre sur un mur à l'échelle d'une porte), **à faire juger** ;
-  `/contact/` reste en place d'ici là.
+  « Écrire à Galine » (la demande comme une lettre, l'œuvre sur un mur à
+  l'échelle d'une porte), **devenue la page Contact** (« remplace la page
+  contact par la maquette », même jour) ; l'ancien formulaire est
+  retiré, `/maquette/contact/` renvoie à `/contact/`.
   Domaine : l'artiste en aurait un, **à confirmer avec elle**.
 - **Site simple et aéré** (19 décembre 2026, « trop bouffi, trop gros,
   pas aéré, trop rempli d'infos […] faut que n'importe qui puisse
@@ -156,10 +158,17 @@ Fournies par l'artiste (PDF, hors dépôt) :
 - **Nom dans l'onglet : « Galine Art »** (19 décembre 2026, « ça doit
   juste être Galine Art ») : `site.nomCourt` ; « Page · Galine Art » hors
   de l'accueil. La navigation garde « Galine Art Concept ». **Icône** :
-  photo de *Tondo doré aux arcs striés*, seulement réduite
-  (`npm run icones`, `scripts/icones.ts` → `app/icon1.png`, `icon2.png`,
-  `apple-icon.png`) ; l'utilisateur avait laissé le choix entre une photo
-  et un logo.
+  le monogramme « Ga », « un grand G et un petit a » (demande de
+  l'utilisateur, après un premier essai avec la photo d'un tondo) :
+  contours de Marcellus, ivoire sur nuit, a à la moitié du G sur la même
+  ligne de base (`assets/logo/monogramme-ga.svg` ; `npm run icones` →
+  `app/icon1.png`, `icon2.png`, `apple-icon.png`).
+- **Nom de l'artiste seulement dans « Qui suis-je ? »** (19 décembre
+  2026, « enlève Martine Galhaut — Galine et mets juste Galine Art » au
+  pied de page, puis « on utilise Martine Galhaut que dans Qui suis-je
+  ? ») : pied de page « Galine Art », sous-titre de l'ouverture sans le
+  nom. Il reste, invisible, dans la description pour les moteurs de
+  recherche et la balise d'auteur.
 
 ## Audit des photographies (résumé)
 
@@ -207,10 +216,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   résolution, clavier, index des œuvres ; `?oeuvre=<slug>` y entre face
   à l'œuvre, c'est le retour des pages d'œuvre). `/maquette/galerie/`
   renvoie à `/#galerie`.
-- `components/contact/` : `Formulaire.tsx` (page Contact actuelle),
-  `Lettre.tsx` + `lettre.ts` (maquette « Écrire à Galine » ; lettre et
-  mur testés), `envoi.ts` (commun : valeurs, préremplissage, envoi au
-  Worker, `mailto`).
+- `components/contact/` : la page Contact « Écrire à Galine » :
+  `Lettre.tsx` + `lettre.ts` (lettre et mur testés), `envoi.ts`
+  (valeurs, préremplissage, envoi au Worker, `mailto`).
+- `assets/logo/monogramme-ga.svg` : le monogramme (icônes du site).
 - `components/galerie/Galerie.tsx` : l'ancienne galerie en salles,
   devenue le **repli** de la salle (sans WebGL, sans JavaScript).
 - `content/matiere.ts` : les gros plans de la scène « La matière ».
@@ -416,6 +425,13 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   servies, pied de page, salle 3D, repli sans JS et sans
                   WebGL, mobile sans débordement, aucune erreur ni
                   requête en échec).
+            - [x] la lettre devient la page Contact (ancien formulaire
+                  retiré) ; icône remplacée par le monogramme « Ga » ;
+                  pied de page « Galine Art » ; nom de l'artiste
+                  seulement dans « Qui suis-je ? ». Vérifiés en local
+                  (lettre sur `/contact/` : axe, clavier, copie,
+                  préremplissage, mobile, mouvement réduit ; redirection
+                  de la maquette ; « Galhaut » absent des autres pages).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -477,9 +493,9 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   (requête CORS = second téléchargement) ; `new Image()` sans
   `crossOrigin` puis `new THREE.Texture(image)`.
 - Tests Playwright : Next ajoute son propre `role="alert"` (annonce des
-  changements de page) ; cibler `.formulaire-alerte`. Les pastilles
-  d'objet sont des radios invisibles : `getByRole('radio').check()`.
-  Le bouton fermé est `aria-disabled` : `click({ force: true })`.
+  changements de page) ; cibler `.lettre-alerte`. Les mots d'objet et
+  les vignettes de la lettre sont des radios invisibles :
+  `getByRole('radio').check()`.
 - `worker/` est exclu du tsconfig du site (types Workers séparés,
   `worker/tsconfig.json`) ; `npm run typecheck` vérifie les deux.
 - `[data-porteur] { position: relative }` (lumière des œuvres) est loin
@@ -569,7 +585,7 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 ```bash
 npm install
 npm run oeuvres    # régénère les images des œuvres (long)
-npm run icones     # icônes du site, d'après la photo d'un tondo (après oeuvres)
+npm run icones     # icônes du site, d'après le monogramme « Ga »
 npm run dev        # http://localhost:3000
 npm run build      # export statique dans out/
 npm run lint && npm run typecheck && npm test

@@ -20,7 +20,7 @@ app/                     pages (App Router) et styles
   oeuvres/[slug]/        page d'une œuvre (+ redirection des anciens titres)
   architecture/          scène 04 : visualisation d'ambiance
   qui-suis-je/ sur-mesure/ contact/
-  artiste/ maquette/      redirections (anciennes adresses) ; maquette/contact : « Écrire à Galine »
+  artiste/ maquette/      redirections des anciennes adresses (maquettes de la galerie et du contact)
   globals.css            jetons, puis un bloc par scène ou composant
 components/
   scenes/                scènes immersives
@@ -40,11 +40,12 @@ components/
   oeuvre/                photo, lumière des œuvres (lumiere.ts), apparition, navigation entre œuvres
   visionneuse/           exploration plein écran (WebGL + repli DOM)
   site/                  navigation, pied de page (une ligne, sans liens), coordonnées
-  contact/               formulaire ; maquette « Écrire à Galine » (Lettre.tsx, lettre.ts testé) ; envoi.ts commun aux deux
+  contact/               « Écrire à Galine » : Lettre.tsx, lettre.ts (testé), envoi.ts
 content/                 données : œuvres, accrochage, murs clairs, matière, ambiance, artiste, site
 lib/                     photos (srcset, échelle), schéma du formulaire
 scripts/prepare-oeuvres.ts   images des œuvres
-scripts/icones.ts            icônes (app/icon1.png, icon2.png, apple-icon.png) d'après la photo d'un tondo
+scripts/icones.ts            icônes (app/icon1.png, icon2.png, apple-icon.png) d'après le monogramme
+assets/logo/                 monogramme « Ga » (SVG, contours de Marcellus)
 worker/                  Worker Cloudflare du formulaire
 docs/                    audits
 ```
@@ -276,11 +277,14 @@ l'unité de la salle : cm pour la 3D, em du titre pour le repli CSS.
   la pièce portent la lumière du jour (dégradés), et l'ombre portée de
   l'œuvre tombe sur le mur (`drop-shadow`, hors de l'image).
 
-## Contact : « Écrire à Galine » (maquette, `/maquette/contact/`)
+## Contact : « Écrire à Galine » (`/contact/`)
 
-- `components/contact/envoi.ts` : ce que le formulaire actuel et la
-  maquette partagent (valeurs, lecture de `?objet=&oeuvre=`, envoi au
-  Worker avec ses codes d'erreur, `mailto`). Le mode se lit au build,
+Maquette du 19 décembre 2026, devenue la page Contact le même jour ;
+l'ancien formulaire (`Formulaire.tsx`, classes `.contact` et
+`.formulaire-`) a été retiré.
+
+- `components/contact/envoi.ts` : valeurs, lecture de `?objet=&oeuvre=`,
+  envoi au Worker avec ses codes d'erreur, `mailto`. Le mode se lit au build,
   comme avant : `NEXT_PUBLIC_CONTACT_ENDPOINT` (envoi), sinon
   `NEXT_PUBLIC_CONTACT_EMAIL` (messagerie), sinon fermé.
 - `components/contact/lettre.ts` (fonctions pures, testées) : la phrase

@@ -445,3 +445,26 @@ la signature, « La matière prend forme. La lumière lui donne vie. »
 - Vérifié sur un export construit avec le chemin `/GalineArt` : liens
   des icônes préfixés, trois icônes servies (200, image/png), titres
   des pages, aucune erreur.
+
+## 19 décembre 2026 — la lettre devient le Contact, monogramme « Ga »
+
+- « Remplace la page contact par la maquette » : `/contact/` est la
+  lettre « Écrire à Galine » ; l'ancien formulaire (`Formulaire.tsx` et
+  ses styles `.contact`, `.formulaire-`) est retiré ; le champ piège
+  passe en `.lettre-piege` ; `/maquette/contact/` renvoie à `/contact/`.
+  Les liens « Demander une information sur cette œuvre » et ceux de Sur
+  mesure pré-remplissent la lettre comme ils pré-remplissaient le
+  formulaire (`?objet=&oeuvre=`).
+- « Mets le logo monogramme avec un grand G et un petit a » : les
+  contours du G et du a sont tirés de Marcellus (fontTools), posés dans un
+  SVG de 128 unités (a à la moitié du G, même ligne de base, ivoire sur
+  nuit, coins arrondis). Quatre proportions comparées dans de fausses
+  barres d'onglets : un a plus petit que la moitié devient une tache à
+  16 px. `npm run icones` rend le SVG en PNG (carré plein pour l'iPhone,
+  qui arrondit lui-même).
+- « Enlève Martine Galhaut — Galine et mets juste Galine Art » (pied de
+  page), puis « on utilise Martine Galhaut que dans Qui suis-je ? » : le
+  pied de page affiche « Galine Art » ; le sous-titre de l'ouverture
+  devient « Œuvres originales et créations texturées. ». Le nom reste
+  dans la description pour les moteurs de recherche (invisible), pour
+  qu'on trouve le site en cherchant l'artiste.

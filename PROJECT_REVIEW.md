@@ -408,3 +408,22 @@ maquette du contact servie ; galerie de l'accueil (salle non préparée en
 haut, 3D en y descendant, approche, retour face à l'œuvre, repli sans
 JavaScript et sans WebGL) ; aucun débordement, aucune erreur, aucune
 requête en échec.
+
+## Contact en lettre, monogramme, nom de l'artiste (19 décembre 2026) — contrôles
+
+Export statique servi compressé, Chromium (rendu logiciel) :
+
+- `/contact/` : mêmes contrôles que la maquette (envoi à vide, mur décrit
+  en mots, copie exacte de la lettre, préremplissage
+  `?objet=information&oeuvre=boule-de-feu`, axe sans violation, flèches
+  du clavier dans la frise, iPhone 13 sans débordement, mouvement
+  réduit, aucune erreur) ;
+- `/maquette/contact/` renvoie à `/contact/` (titre « Contact · Galine
+  Art ») ;
+- accueil : sous-titre « Œuvres originales et créations texturées. »,
+  regardé sur capture à la fin de l'intro ; pied de page « Galine Art » ;
+  « Galhaut » présent dans le texte de « Qui suis-je ? » seulement
+  (accueil, Sur mesure, Contact, une page d'œuvre et la visualisation
+  vérifiés) ;
+- icônes rendues depuis le SVG, regardées à 16, 32 et 180 px sur fonds
+  clair et sombre ; lint, types, 43 tests, build.

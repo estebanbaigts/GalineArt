@@ -102,11 +102,12 @@ son univers, son travail et qui elle est. »
       d'une page d'œuvre entre dans la salle face à l'œuvre ;
       `/maquette/galerie/` renvoie à `/#galerie`. À faire valider par
       l'artiste : l'accrochage (quel mur, quel ordre).
-- [x] Contact : maquette « Écrire à Galine » (`/maquette/contact/`, non
-      indexée, hors navigation) : la demande s'écrit comme une lettre,
-      l'œuvre choisie (ou la toile aux dimensions demandées) se pose sur
-      un mur à l'échelle d'une porte. À juger par l'utilisateur ; si elle
-      est retenue, elle remplace `/contact/`.
+- [x] Contact : maquette « Écrire à Galine » (`/maquette/contact/`) : la
+      demande s'écrit comme une lettre, l'œuvre choisie (ou la toile aux
+      dimensions demandées) se pose sur un mur à l'échelle d'une porte.
+      **Retenue** (« remplace la page contact par la maquette ») : elle
+      est la page `/contact/` ; l'ancien formulaire est retiré, l'adresse
+      de la maquette y renvoie.
 - [x] « Enlève les boutons du site tout en bas », « trop bouffi, trop
       gros, pas aéré, trop rempli d'infos ; il faut que n'importe qui
       puisse l'utiliser » : pied de page sur une ligne sans liens ;
@@ -119,7 +120,11 @@ son univers, son travail et qui elle est. »
       site doit juste s'appeler Galine Art » : onglet « Galine Art »
       (« Contact · Galine Art » sur les autres pages), icône tirée de la
       photo de *Tondo doré aux arcs striés*, nom déclaré aux moteurs de
-      recherche sur l'accueil.
+      recherche sur l'accueil. Puis, à sa demande, icône remplacée par le
+      monogramme « Ga » (un grand G, un petit a) ; pied de page « Galine
+      Art » ; le nom de l'artiste n'est plus affiché que dans « Qui
+      suis-je ? » (sous-titre de l'ouverture : « Œuvres originales et
+      créations texturées. »).
 
 ## Phase 5 — validation
 

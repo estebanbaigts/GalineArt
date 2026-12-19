@@ -24,9 +24,9 @@ npm run icones     # icônes de l'onglet et de l'écran d'accueil (après oeuvre
 ```
 
 Nom dans l'onglet et les résultats de recherche : « Galine Art »
-(`site.nomCourt`) ; la navigation garde « Galine Art Concept ». Icône : la
-photographie de *Tondo doré aux arcs striés*, seulement réduite
-(`scripts/icones.ts`).
+(`site.nomCourt`) ; la navigation garde « Galine Art Concept ». Icône : le
+monogramme « Ga », un grand G et un petit a en Marcellus, ivoire sur noir
+(`assets/logo/monogramme-ga.svg`, rendu par `scripts/icones.ts`).
 
 ## Publication
 
@@ -73,18 +73,18 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
   sur-mesure, les formats des œuvres à l'échelle les uns des autres
   (diptyques à deux toiles), puis deux liens : décrire son projet
   (formulaire pré-rempli) et voir une œuvre sur son mur.
-- **Contact** (`/contact/`) : formulaire (voir ci-dessous). Les liens
+- **Contact** (`/contact/`) : « Écrire à Galine », la demande comme une
+  lettre (objet en mots, œuvre choisie sur une frise de vignettes,
+  message, signature) ; à côté, un mur où l'œuvre choisie, ou la toile
+  aux dimensions demandées, se pose à l'échelle d'une porte. Les liens
   `?objet=information|disponibilite|sur-mesure|architecture&oeuvre=<slug>`
-  le pré-remplissent.
-- `/maquette/contact/` (non indexée, hors navigation) : maquette
-  « Écrire à Galine », le contact comme une lettre (objet en mots, œuvre
-  choisie sur une frise de vignettes, message, signature) ; à côté, un
-  mur où l'œuvre choisie, ou la toile aux dimensions demandées, se pose à
-  l'échelle d'une porte. Mêmes trois modes que le formulaire ; fermé, la
-  lettre se copie pour l'envoyer sur Instagram.
+  la pré-remplissent. Fermée (voir ci-dessous), la lettre se copie pour
+  l'envoyer sur Instagram. `/maquette/contact/` (l'ancienne maquette) y
+  renvoie.
 
-Pied de page : une ligne, le nom de l'artiste, le téléphone et Instagram ;
-pas de liens vers les rubriques (retirés à la demande de l'utilisateur).
+Pied de page : une ligne, « Galine Art », le téléphone et Instagram ; pas
+de liens vers les rubriques. Le nom de l'artiste, Martine Galhaut, ne
+paraît que dans « Qui suis-je ? » (à la demande de l'utilisateur).
 ## Formulaire de contact
 
 Le téléphone et le compte Instagram viennent des fiches de l'artiste
@@ -95,7 +95,7 @@ workflow de publication.
 
 | Variable | Effet |
 | --- | --- |
-| *(aucune)* | Formulaire visible mais fermé : un avis l'explique, rien ne part. |
+| *(aucune)* | Lettre visible mais fermée : un avis l'explique, rien ne part ; la lettre se copie. |
 | `CONTACT_EMAIL` | Le bouton prépare l'e-mail dans la messagerie du visiteur (adresse affichée sur la page). |
 | `CONTACT_ENDPOINT` | Envoi direct par le Worker Cloudflare ci-dessous (prioritaire). |
 

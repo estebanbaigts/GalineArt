@@ -103,10 +103,8 @@
   le regard en glissant à l'horizontale (le glissé vertical fait défiler
   la page).
 
-## Contact : maquette « Écrire à Galine » (`/maquette/contact/`)
+## Contact : « Écrire à Galine » (`/contact/`)
 
-- Maquette, hors navigation et non indexée : la page Contact actuelle
-  reste en place tant que l'utilisateur ne l'a pas choisie.
 - Le site publié est en mode **fermé** (ni adresse ni Worker) : la
   lettre ne part pas, elle se copie, à coller dans un message Instagram.
   C'est un pas de plus pour le visiteur, en attendant l'adresse de
@@ -145,6 +143,11 @@ plusieurs textes ont été retirés des pages ; ils ne sont pas perdus :
   exploré de nouveau ; les navigateurs la prennent tout de suite.
 - Pas de `favicon.ico` : la racine de `github.io` n'est pas au site ; les
   navigateurs suivent les balises `<link rel="icon">` des pages.
+- Icône à 16 px : le petit a du monogramme n'y fait que quelques pixels ;
+  il se lit à partir de 32 px (écrans haute densité, écran d'accueil).
+- Le nom de l'artiste reste dans la description de la page pour les
+  moteurs de recherche et dans la balise d'auteur (invisibles sur le
+  site), pour qu'une recherche « Martine Galhaut » trouve le site.
 
 ## Technique
 
