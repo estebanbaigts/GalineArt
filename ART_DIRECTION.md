@@ -10,8 +10,8 @@ chaque scène ; ce qui change, c'est le chemin pour y arriver.
 > La matière prend forme. La lumière lui donne vie.
 
 Le site est une **seule source de lumière qui traverse une galerie
-obscure**. Elle entre (ouverture), s'approche jusqu'à raser la surface
-(matière), éclaire les salles une à une (œuvres), passe dans un intérieur
+obscure**. Elle entre (ouverture), s'éteint, puis éclaire les œuvres une
+à une dans la salle d'exposition (galerie), passe dans un intérieur
 clair (architecture, sur mesure), puis s'adoucit (contact). Chaque
 animation est un mouvement de cette lumière ou de la caméra qui la suit :
 jamais un effet pour lui-même.
@@ -139,9 +139,9 @@ Inter.
 - Chaque scène a sa propre grille (voir storyboard) ; aucune grille de
   cartes.
 - Échelle réelle : les œuvres de la galerie sont à l'échelle les unes des
-  autres (1 cm = `--cm`). Les gros plans de la matière sont l'unique
-  changement d'échelle volontaire, annoncé (« × 2 ») et situé (plan de
-  situation).
+  autres (1 cm = `--cm`). Les gros plans (zoom de la salle, exploration,
+  gros plan de « Qui suis-je ? ») sont les seuls changements d'échelle,
+  plafonnés à la résolution des photos.
 
 ## Storyboard
 
@@ -165,13 +165,17 @@ galine écrit ») : la lumière, le nom, la signature.
    défocalisé) ; la brume se fait plus légère.
 6. **2,75 → 3,5 s** — le titre HTML (même police, même place, au pixel
    près) remplace les lettres gravées ; la signature (en deux vers) et le
-   sous-titre apparaissent dessous, « Approcher la matière » en bas.
+   sous-titre apparaissent dessous, « Entrer dans la galerie » en bas.
 7. **Au repos** — la brume dérive lentement dans le faisceau ; le pointeur
    déplace légèrement la caméra.
-8. **Défilement (passage)** — le texte s'efface, la caméra s'avance, la
-   salle s'éteint ; le premier détail de la matière (la feuille d'or
-   d'*Horizon d'or*) s'ouvre à la lumière. **Le premier geste** (molette,
-   touche, toucher) termine l'intro : on n'attend jamais.
+8. **Défilement (passage)** — un geste vers le bas suffit : le texte
+   s'efface, la caméra s'avance, la salle s'éteint (fondu au noir) et la
+   page glisse jusqu'à la galerie, qui s'allume (ambiance, puis les
+   projecteurs un à un, puis son titre). Un geste vers le haut ramène
+   l'ouverture. **Le premier geste** (molette, touche, toucher) termine
+   l'intro : on n'attend jamais. Depuis le 19 décembre 2026 (« enlève les
+   matières et mets juste la salle de présentation de la galerie »), il
+   n'y a plus rien entre l'ouverture et la galerie.
 
 Repli : sans WebGL ou sur connexion lente, la même chorégraphie en CSS
 (la même fonction, mesurée en em du titre) : la tache parcourt le nom,
@@ -179,28 +183,13 @@ dont seule la partie éclairée est visible, puis s'ouvre en ovale ; le
 faisceau paraît quand elle se pose. Mouvement réduit et sans JavaScript :
 l'état final (ovale et faisceau) est posé d'emblée, pas de passage.
 
-### Scène 02 — La matière (accueil, une étape par détail)
+### Scène 02 — La matière (retirée le 19 décembre 2026)
 
-Une scène fixe à l'écran pendant que l'on défile. À droite, une grande
-**fenêtre** sur la surface d'une œuvre, en gros plan (× 2 au plus : jamais
-plus de 2 pixels d'écran par pixel de photo, voir limites). À gauche, le
-nom de la matière en grand, l'œuvre d'où vient le détail, et un
-**plan de situation** (l'œuvre entière, le cadre du gros plan).
-
-- Le défilement fait glisser la caméra sur la surface (exploration).
-- Le pointeur porte la lumière : là où il est, la photo est intacte ;
-  autour, une pénombre légère (− 38 %). Au repos, la lumière dérive
-  lentement ; sur écran tactile, elle suit le défilement.
-- Passage d'un détail à l'autre : le suivant est **révélé par la lumière**,
-  qui s'étend depuis la position du faisceau par un bord doux (jusqu'au
-  19 décembre 2026, un cercle à bord net, comme un emporte-pièce). Le nom
-  du détail précédent s'efface avant que le suivant paraisse.
-- Quatre détails, quatre palettes : feuille d'or (*Horizon d'or*, à la
-  place de *L'origine du cercle*, vendue),
-  noir et or (*Feu d'intérieur*), noir brillant sur noir mat (*Cercle
-  bas-relief*), bleu (*Nuit sombre*). Les noms de matière viennent des
-  champs « Matériaux » des fiches.
-- Sortie : la lumière baisse, la première salle de la galerie s'éclaire.
+Quatre gros plans sur la surface des œuvres, entre l'ouverture et la
+galerie, la lumière au pointeur et chaque détail révélé par la lumière.
+Retirée de l'accueil à la demande de l'utilisateur, pour aller droit à la
+galerie. Le gros plan d'*Horizon d'or* reste dans « Qui suis-je ? »
+(`content/matiere.ts`).
 
 ### Scène 03 — Les œuvres (galerie, enrichie en phase 4)
 
@@ -270,8 +259,8 @@ Instagram. Le *Tondo doré aux arcs striés* arrive comme dans la galerie :
 | Geste | Effet |
 |---|---|
 | Arrivée | lumière qui passe sur les lettres de GALINE, caméra qui pivote (3,5 s au plus, interrompable) |
-| Pointeur | parallaxe de caméra (ouverture), lumière sur la matière |
-| Défilement | caméra qui avance (passage), exploration (matière), salles qui s'éclairent (galerie) |
+| Pointeur | parallaxe de caméra (ouverture) ; regard dans la salle (galerie) |
+| Défilement | caméra qui avance et fondu au noir (passage), glissé jusqu'à la galerie ou retour à l'ouverture |
 | Clic sur une œuvre | page de l'œuvre ; clic sur la photo : exploration plein écran |
 | Arrivée d'une œuvre | éteinte ; sur mur clair, son ombre se forme ; puis la lumière la traverse (2,2 s) |
 | Œuvre voisine | la lumière entre par la droite (suivante) ou par la gauche (précédente) |

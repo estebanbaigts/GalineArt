@@ -23,16 +23,13 @@ app/                     pages (App Router) et styles
   artiste/ maquette/      redirections des anciennes adresses (maquettes de la galerie et du contact)
   globals.css            jetons, puis un bloc par scène ou composant
 components/
-  scenes/                scènes immersives
+  scenes/                entrée de l'accueil
     entree/
-      Entree.tsx         orchestrateur client : scène fixe, intro, passage, défilement
+      Entree.tsx         orchestrateur client : scène fixe, intro, passage, glissé vers la galerie
       Ouverture.tsx      le nom, la signature, le sous-titre (DOM, repos et repli)
       scene-3d.ts        salle Three.js : un shader plein écran (projecteur, brume, plâtre, lettres taillées ; aucune œuvre)
       intro.ts           chorégraphie de l'ouverture (fonction pure du temps)
       cadrage.ts         caméra de face sur un cadrage mesuré dans la page (testée)
-    matiere/
-      Matiere.tsx        scène 02 (DOM), lisible sans JavaScript
-      moteur.ts          caméra sur la surface, lumière, révélation, plan de situation
   galerie/
     salle/               la galerie : salle d'exposition 3D (plan, rendu, interface)
     Galerie.tsx …        galerie en salles, éclairage au défilement (repli de la salle)
@@ -41,7 +38,7 @@ components/
   visionneuse/           exploration plein écran (WebGL + repli DOM)
   site/                  navigation, pied de page (une ligne, sans liens), coordonnées
   contact/               « Écrire à Galine » : Lettre.tsx, lettre.ts (testé), envoi.ts
-content/                 données : œuvres, accrochage, murs clairs, matière, ambiance, artiste, site
+content/                 données : œuvres, accrochage, murs clairs, gros plans, ambiance, artiste, site
 lib/                     photos (srcset, échelle), schéma du formulaire
 scripts/prepare-oeuvres.ts   images des œuvres
 scripts/icones.ts            icônes (app/icon1.png, icon2.png, apple-icon.png) d'après le monogramme
@@ -53,15 +50,16 @@ docs/                    audits
 ## Flux de l'accueil
 
 ```
-<section.scenes-accueil>             hauteur : 100 svh (repos) ou (1 + 0,9 + 4 × 0,65) × 100 svh
+<section.scenes-accueil>             hauteur : 100 svh (repos) ou (1 + 0,9) × 100 svh
   <div.entree-scene>                 sticky quand [data-anime]
     <canvas>                         visible si [data-mode="3d"]
     <Ouverture>                      nom, signature, sous-titre (le nom est mesuré : la 3D s'y cale)
-    <Matiere>                        superposée, opacité pilotée
+<Salle>                              #galerie, juste après (components/galerie/salle/)
 ```
 
 1. **Montage** : si `prefers-reduced-motion`, rien n'est animé (rendu
-   statique). Sinon `data-anime`, puis tentative 3D : WebGL présent, ni
+   statique : le nom, puis la galerie à la suite). Sinon `data-anime`,
+   puis tentative 3D : WebGL présent, ni
    économie de données ni connexion déclarée lente, `three` et la police
    du titre prêts en moins de 1,6 s. Sinon rendu CSS : la même
    chorégraphie (`etatIntro`, mesurée en em du titre) pilote les variables
@@ -77,32 +75,39 @@ docs/                    audits
    lettres gravées au pixel près. Mesure reprise quand la police arrive
    (`document.fonts.ready`) et au redimensionnement.
 2. **Boucle** (`requestAnimationFrame`, suspendue hors écran) : position de
-   défilement lissée → `passage` (0 à 1) puis `m` (0 à 4 détails).
+   défilement lissée → `passage` (0 à 1, sur 0,9 hauteur d'écran).
 3. **Passage** : le texte s'efface (premier tiers), la caméra 3D s'avance
    vers le mur et le faisceau se calme, puis la salle s'éteint (canvas et
-   ouverture en fondu) pendant que la matière paraît et que son premier
-   détail s'ouvre à la lumière. Plus d'œuvre à l'ouverture, donc plus de
-   raccord de cadrage entre l'œuvre et le premier gros plan.
-4. **Résolution** : si la moyenne de 40 images dépasse 25 ms (moins de
+   ouverture en fondu au noir, de 0,25 à 0,85). La scène fixe remonte
+   ensuite avec la page et la salle d'exposition arrive par le bas, encore
+   sombre.
+4. **Glissé** : quand le défilement s'arrête (140 ms sans mouvement)
+   entre le haut de l'accueil et le haut de la salle, la page glisse
+   (GSAP ScrollToPlugin, 0,6 s + 0,7 s par hauteur d'écran, au plus
+   2,0 s) vers la galerie si le dernier geste descendait, vers l'ouverture
+   sinon. Un geste pendant le glissé l'interrompt (`autoKill`). Le lien
+   « Entrer dans la galerie » lance le même glissé. Le premier geste
+   termine aussi l'intro.
+5. **Galerie** : la salle se prépare (Three.js, photos) une hauteur
+   d'écran avant d'arriver, mais jamais pendant l'intro : elle attend
+   `galine:intro-finie` (`window.__galineIntro`). Elle s'allume
+   (`data-allumee`) quand elle occupe 90 % de l'écran : ambiance qui
+   monte en 3,2 s, projecteurs un à un, puis l'entête et l'aide en fondu
+   (1,4 s, après 1,6 s). En retour d'une page d'œuvre
+   (`/?oeuvre=…#galerie`), l'intro est sautée et la salle se prépare
+   tout de suite.
+6. **Résolution** : si la moyenne de 40 images dépasse 25 ms (moins de
    40 images par seconde), la 3D baisse sa densité de pixels de 20 %, par
    paliers, jusqu'à 0,6.
-5. **Matière** : `placer()` déplace la photo sous la fenêtre, pose la
-   lumière (dégradé radial qui n'assombrit que l'extérieur) et le cadre du
-   plan de situation ; `reveler()` ouvre le détail suivant depuis la
-   lumière, par un masque radial au bord doux (`BORD_LUMIERE`, 45 % du
-   rayon). Un détail pas encore révélé est effacé, pas masqué : ses
-   liens restent atteignables au clavier, et le focus l'amène à l'écran.
 
 ## Chargement de l'accueil
 
-- À l'arrivée : les polices, le premier gros plan (en priorité basse),
-  puis Three.js (183 Ko compressés). Aucune photo d'œuvre n'est attendue
-  par l'ouverture.
-- Les autres gros plans sont retirés du rendu (`display: none`, donc non
-  demandés) jusqu'à `data-proche`, posé une fois l'intro jouée, au premier
-  défilement ou au premier focus dans la matière. Sans JavaScript, s'il
-  échoue (`.intro-off`) ou en mouvement réduit, ils se chargent normalement
-  (chargement différé du navigateur).
+- À l'arrivée : les polices, puis Three.js (183 Ko compressés). Aucune
+  photo d'œuvre n'est attendue par l'ouverture.
+- La salle d'exposition et ses photos se chargent à la fin de l'intro (le
+  haut de la salle est alors à moins d'une hauteur d'écran sous l'écran) :
+  elles sont prêtes quand on y arrive. Sans JavaScript ou sans WebGL, la
+  galerie en salles (repli) charge ses photos en différé.
 
 ## L'art dans l'architecture (`/architecture/`)
 
@@ -226,9 +231,9 @@ docs/                    audits
   Architecture n'ont plus de fondu d'ensemble (seuls leurs textes du
   premier écran montent) ; les vignettes voisines sont assombries
   (`brightness`), pas rendues transparentes.
-- **Noms globaux** : `[data-lumiere]` et `--u` appartiennent à la scène
-  « La matière », `--recul` à la visualisation d'ambiance
-  (`BUGS_AND_FIXES.md`, n° 38).
+- **Noms globaux** : `--recul` appartient à la visualisation d'ambiance ;
+  `[data-lumiere]` et `--u` appartenaient à la scène « La matière »,
+  retirée (`BUGS_AND_FIXES.md`, n° 38).
 
 ## Le projecteur (`scene-3d.ts`)
 
@@ -270,7 +275,7 @@ l'unité de la salle : cm pour la 3D, em du titre pour le repli CSS.
 - `lumiere.ts` : la copie intacte n'est que découverte (masque) ; ailleurs,
   la photo est assombrie (multipliée), jamais éclaircie ; l'ombre et la
   flaque de lumière sont sur le mur.
-- `moteur.ts` et `visionneuse/` : un voile sombre transparent au centre.
+- `visionneuse/` : un voile sombre transparent au centre.
   Sur mur clair, l'exploration s'ouvre lumière éteinte : la photo est
   affichée telle quelle sur la craie.
 - `ambiance/` : rien n'est posé sur la photographie ; seules les faces de
@@ -316,7 +321,7 @@ présentation). Jamais d'agrandissement ni de retouche.
 `npm test` (vitest) : schéma et Worker du formulaire, matières et
 citations de la page L'artiste (mot pour mot dans les fiches), murs
 clairs mesurés sur les photos (`murs.test.ts`), caméra de face
-(`cadrage.test.ts`), scène Matière fidèle aux fiches
+(`cadrage.test.ts`), gros plans fidèles aux fiches
 (`matiere.test.ts`), prix, accrochage de la galerie (`galerie.test.ts`)
 et de la salle d'exposition (`plan.test.ts`),
 pièce de la visualisation d'ambiance (`ambiance.test.ts`), course de la

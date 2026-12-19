@@ -162,9 +162,18 @@ plusieurs textes ont été retirés des pages ; ils ne sont pas perdus :
   ouverture sans œuvre, réduite à l'animation du nom.
 - **Changement de « mouvement réduit » pendant la visite** : pris en compte
   au rechargement seulement.
-- **Scène fixe de l'accueil** : environ 3,5 écrans de défilement avant la
-  galerie (ouverture + matière). Le lien « Galerie » de la navigation (et,
-  sur écran large, « Entrer dans la galerie ») permet de passer.
+- **Glissé de l'accueil** : la page glisse seule vers la galerie (ou
+  vers l'ouverture) quand le défilement s'arrête entre les deux. Avec
+  une molette ou un pavé à inertie, il part après la fin de l'inertie
+  (140 ms sans mouvement) ; un nouveau geste l'interrompt. En
+  mouvement réduit, pas de glissé ni de fondu : le nom, puis la galerie
+  à la suite, comme une page ordinaire.
+- **Galerie préparée après l'intro** : la salle 3D ne se prépare qu'une
+  fois l'intro de l'ouverture finie (3,5 s, ou dès le premier geste, qui
+  la termine), pour ne pas la saccader. Sur une connexion lente, un
+  visiteur qui descend aussitôt peut arriver avant que la salle soit
+  prête : elle reste sombre jusqu'à ce que Three.js et les photos soient
+  là.
 - **Galerie, salles claires** : la navigation passe en clair au milieu du
   fondu, calculé sur 12 % de la hauteur de la fenêtre ; sur un téléphone
   dont la barre d'adresse se replie, ce point peut glisser de quelques
@@ -201,8 +210,8 @@ plusieurs textes ont été retirés des pages ; ils ne sont pas perdus :
   sont pas comparables.
 - **Navigation** : six rubriques ; le menu plein écran est utilisé jusqu'à
   1023 px de large.
-- **Gros plans de la matière** : à × 2, les photos actuelles sont un peu
-  douces sur écran Retina.
+- **Gros plan de « Qui suis-je ? »** : à × 1,45, les photos actuelles
+  sont un peu douces sur écran Retina.
 - **Lettres gravées** : dessinées avec la police du site (attendue avant
   la création de la scène) ; si elle n'arrive pas, la police de repli est
   utilisée pour la texture et le relais vers le titre HTML se verrait.

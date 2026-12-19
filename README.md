@@ -4,10 +4,10 @@ Site de l'artiste Martine Galhaut, dite Galine : œuvres originales et
 créations texturées, créations sur mesure pour l'architecture intérieure.
 
 Une galerie numérique sombre et contemplative : une lumière traverse une
-salle obscure et révèle le nom GALINE gravé sur le mur, s'approche jusqu'à
-la matière, puis éclaire les salles une à une (murs clairs pour les toiles
-sombres). Chaque œuvre peut être explorée en plein
-écran. Direction artistique : `ART_DIRECTION.md` ; architecture :
+salle obscure et révèle le nom GALINE gravé sur le mur ; un geste vers le
+bas, et la salle s'éteint pour laisser place à la galerie, une salle
+d'exposition en 3D où les œuvres s'allument une à une. Chaque œuvre peut
+être explorée en plein écran. Direction artistique : `ART_DIRECTION.md` ; architecture :
 `ARCHITECTURE.md`.
 
 ## Commandes
@@ -18,7 +18,7 @@ npm run dev        # développement sur http://localhost:3000
 npm run build      # export statique dans out/
 npm run lint
 npm run typecheck  # site + Worker du formulaire
-npm test           # formulaire, Worker, matières, murs, cadrage, scène Matière, extraits, salle 3D
+npm test           # formulaire, Worker, matières, murs, cadrage, gros plans, extraits, salle 3D
 npm run oeuvres    # régénère les images des œuvres (plusieurs minutes)
 npm run icones     # icônes de l'onglet et de l'écran d'accueil (après oeuvres)
 ```
@@ -42,8 +42,8 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
 ## Pages
 
 - **Accueil** (`/`) : l'entrée (le nom GALINE révélé par la lumière, en 3D
-  ou en CSS ; aucune œuvre), la matière (quatre gros plans), puis la
-  galerie (`/#galerie`) : une salle d'exposition en 3D où les quinze
+  ou en CSS ; aucune œuvre), puis la galerie (`/#galerie`), où l'on
+  arrive d'un geste (fondu au noir, la page glisse jusqu'à la salle) : une salle d'exposition en 3D où les quinze
   œuvres sont accrochées à leur taille réelle ; on y regarde autour de
   soi, on s'approche d'une œuvre en la touchant (cartel, zoom jusqu'à la
   résolution de la photographie). Index des œuvres à la fin (seul endroit
@@ -127,8 +127,9 @@ Mise en service, une fois l'adresse de l'artiste confirmée :
   par des fichiers de meilleure résolution dès qu'ils seront disponibles
   (même nom de fichier), puis `npm run oeuvres`. Le script recadre ou
   détoure l'œuvre sans jamais retoucher couleurs, contraste ou netteté.
-- **Matière** : `content/matiere.ts`, les quatre gros plans de l'accueil
-  (le nom affiché est vérifié contre la fiche par un test).
+- **Matière** : `content/matiere.ts`, les gros plans sur la matière (celui
+  d'*Horizon d'or* sert à « Qui suis-je ? » ; le nom affiché est vérifié
+  contre la fiche par un test).
 - **Murs clairs** : `content/murs.ts`, liste des œuvres accrochées sur un
   mur clair ; un test la vérifie contre les photos (au moins un tiers de
   la surface presque noire).

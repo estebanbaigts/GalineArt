@@ -169,6 +169,14 @@ Fournies par l'artiste (PDF, hors dépôt) :
   ? ») : pied de page « Galine Art », sous-titre de l'ouverture sans le
   nom. Il reste, invisible, dans la description pour les moteurs de
   recherche et la balise d'auteur.
+- **Accueil : l'ouverture, puis la galerie** (19 décembre 2026, « enlève
+  les matières et mets juste la salle de présentation de la galerie […]
+  on scrolle vers le bas et on arrive sur la galerie, avec un effet, un
+  fade ») : la scène « La matière » est retirée de l'accueil. Un geste
+  vers le bas suffit : le texte s'efface, la salle de l'ouverture
+  s'éteint (fondu au noir) et la page glisse jusqu'à la galerie, qui
+  s'allume ; un geste vers le haut ramène l'ouverture. Validé sur vidéo
+  (« ok parfait continue »).
 
 ## Audit des photographies (résumé)
 
@@ -222,7 +230,8 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - `assets/logo/monogramme-ga.svg` : le monogramme (icônes du site).
 - `components/galerie/Galerie.tsx` : l'ancienne galerie en salles,
   devenue le **repli** de la salle (sans WebGL, sans JavaScript).
-- `content/matiere.ts` : les gros plans de la scène « La matière ».
+- `content/matiere.ts` : gros plans sur la matière ; seul celui
+  d'*Horizon d'or* sert encore (page « Qui suis-je ? »).
 - `content/ambiance.ts` + `components/ambiance/Ambiance.tsx` : la pièce de
   « L'art dans l'architecture » (mesures, couleurs, cadrage ; testé).
 - `content/galerie.ts` : accrochage, salles claires (`salleClaire`,
@@ -231,7 +240,8 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   forme, la lumière lui donne vie ») ; utilisée par
   `galerie/Eclairage.tsx` et `oeuvre/Apparition.tsx` ; états de départ et
   ombre dans le bloc « Lumière des œuvres » de globals.css.
-- `components/scenes/` : scènes de l'accueil (voir `ARCHITECTURE.md`).
+- `components/scenes/entree/` : l'entrée de l'accueil (ouverture 3D ou
+  CSS, passage et glissé vers la galerie ; voir `ARCHITECTURE.md`).
 - `assets/oeuvres/source/` : photos extraites des PDF, **non retouchées**
   (11 découpée de sa page aplatie ; 12 = photo telle quelle).
 - `scripts/prepare-oeuvres.ts` (`npm run oeuvres`) : détecte le bord de
@@ -432,6 +442,11 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   (lettre sur `/contact/` : axe, clavier, copie,
                   préremplissage, mobile, mouvement réduit ; redirection
                   de la maquette ; « Galhaut » absent des autres pages).
+            - [x] accueil sans la matière : de l'ouverture à la galerie
+                  par un fondu au noir et un glissé ; vérifié en local
+                  (bureau, mobile, clavier, mouvement réduit, sans
+                  WebGL, sans JS, retour d'une œuvre) ; vidéos montrées
+                  (« ok parfait continue »).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -447,12 +462,12 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   Réécriture refusée (branche déjà poussée) ; laissé tel quel.
 - Règle react-hooks/refs : ne jamais lire `ref.current` pendant le rendu.
 - Noms de classes CSS globaux : `.entree` (template), `.matiere` (page
-  L'artiste) existaient déjà ; les scènes utilisent `.scenes-accueil`,
-  `.scene-matiere`. Chercher un nom dans globals.css avant de le créer.
+  L'artiste) existaient déjà ; l'accueil utilise `.scenes-accueil`.
+  Chercher un nom dans globals.css avant de le créer.
   **Même chose pour les attributs et les variables CSS** (globaux aussi) :
-  `[data-lumiere]` et `--u` sont à la matière, `--recul` à la
-  visualisation d'ambiance ; une règle `[data-lumiere]` ajoutée pour les
-  œuvres avait aplati le calque de lumière de la matière (BUGS n° 38).
+  `--recul` est à la visualisation d'ambiance ; une règle
+  `[data-lumiere]` ajoutée pour les œuvres avait aplati le calque de
+  lumière de l'ancienne scène « La matière » (BUGS n° 38).
   Chercher d'abord, et ne pas lancer de `sed` dans la même commande que la
   recherche.
 - Les trois scènes Three.js sont l'ouverture, la salle d'exposition et
@@ -475,9 +490,18 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - Mesures de performance : `python3 -m http.server` ne compresse pas
   (Three.js pèse alors 726 Ko au lieu de 183) ; servir `out/` avec gzip
   pour des chiffres proches de GitHub Pages.
-- Scène de l'accueil superposée : tout ce qu'elle contient est « dans
-  l'écran », le chargement différé des images ne joue pas (d'où
-  `data-proche`), et une ancre vers la matière ne fait pas défiler.
+- Entrée de l'accueil fixée à l'écran (sticky) : tout ce qu'elle
+  contient est « dans l'écran », le chargement différé n'y joue pas.
+  Le glissé vers la galerie (`Entree.tsx`) part quand le défilement
+  s'arrête **entre** le haut de l'accueil et le haut de la salle ; il
+  passe par `window` (ScrollToPlugin, `autoKill`) : pas de
+  `scroll-behavior: smooth` sur la page, qui le contrarierait. La salle
+  attend la fin de l'intro pour se préparer (`window.__galineIntro`,
+  évènement `galine:intro-finie`).
+- Clavier en headless avec la 3D : en rendu logiciel, le défilement doux
+  de « Page suivante » ou de l'espace n'avance pas (même chose sur le
+  site en ligne) ; lancer Chromium avec `--disable-smooth-scrolling`
+  pour tester ces touches.
 - Ne pas masquer un contenu avec `visibility: hidden` pour l'animer : il
   sort du clavier et des lecteurs d'écran. Effacer (opacité, `clip-path`).
   Pour lever un style en ligne qui contredit une règle CSS, écrire la

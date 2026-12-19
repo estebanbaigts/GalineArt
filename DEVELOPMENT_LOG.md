@@ -468,3 +468,35 @@ la signature, « La matière prend forme. La lumière lui donne vie. »
   devient « Œuvres originales et créations texturées. ». Le nom reste
   dans la description pour les moteurs de recherche (invisible), pour
   qu'on trouve le site en cherchant l'artiste.
+
+## 19 décembre 2026 — de l'ouverture à la galerie, sans la matière
+
+- « Quand on scrolle dans l'accueil, enlève les matières et mets juste la
+  salle de présentation de la galerie […] on scrolle vers le bas et on
+  arrive sur la galerie, avec un effet, un fade, une animation propre » :
+  la scène « La matière » (`components/scenes/matiere/`, son bloc de
+  globals.css) est retirée. `content/matiere.ts` reste pour le gros plan
+  d'*Horizon d'or* de « Qui suis-je ? ».
+- L'entrée ne dure plus que 1,9 écran : 0,9 écran de passage (le texte
+  s'efface, la caméra s'avance, la salle s'éteint au noir), puis la scène
+  fixe remonte et la salle d'exposition arrive par le bas, encore
+  sombre.
+- Un geste suffit : quand le défilement s'arrête entre le haut de
+  l'accueil et le haut de la salle, la page glisse (GSAP ScrollToPlugin)
+  vers la galerie si l'on descendait, vers l'ouverture sinon ; un geste
+  l'interrompt. Le lien « Entrer dans la galerie » (auparavant
+  « Approcher la matière ») lance le même glissé. Le passage étant lié au
+  défilement, le fondu se joue pendant le glissé, sans seconde animation
+  à synchroniser.
+- La salle se prépare toujours une hauteur d'écran avant d'arriver, ce
+  qui, avec une entrée plus courte, tombe dès le haut de la page : elle
+  attend donc la fin de l'intro (`galine:intro-finie`) pour ne pas
+  saccader l'animation du nom. Elle s'allume à 90 % de l'écran (au lieu
+  de 35 %), c'est-à-dire à la fin du glissé ; son titre
+  et son aide paraissent ensuite en fondu (`data-allumee`).
+- Point vérifié en chemin : en rendu logiciel, « Page suivante » et
+  l'espace ne font pas défiler l'accueil (le défilement doux n'avance
+  pas, le processeur graphique simulé étant saturé) ; le site publié fait
+  de même dans ces conditions. Avec `--disable-smooth-scrolling`, ou
+  sans WebGL, la touche fait défiler et le glissé mène à la galerie :
+  pas un défaut du site.

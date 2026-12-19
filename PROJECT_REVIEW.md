@@ -427,3 +427,30 @@ Export statique servi compressé, Chromium (rendu logiciel) :
   vérifiés) ;
 - icônes rendues depuis le SVG, regardées à 16, 32 et 180 px sur fonds
   clair et sombre ; lint, types, 43 tests, build.
+
+## Accueil sans la matière (19 décembre 2026) — contrôles
+
+Export statique servi compressé, Chromium (rendu logiciel) :
+
+- bureau (1280 × 800) : pendant l'intro, la salle reste en attente
+  (`data-rendu="attente"`) ; elle se prépare à la fin de l'intro. Un
+  geste de 120 px vers le bas : la page glisse de 120 à 1520 px, le haut
+  de la salle au haut de l'écran ; ouverture à l'opacité 0 ; salle
+  allumée, titre et aide à l'opacité 1. Un geste vers le haut : retour à
+  0, ouverture à 1. Lien « Entrer dans la galerie », lien « Galerie » de
+  la navigation, tabulation du lien vers la première œuvre de la salle :
+  tous arrivent à 1520 px. Plus bas dans la page, pas de glissé ;
+- retour d'une page d'œuvre (`/?oeuvre=nuit-sombre#galerie`) : intro
+  sautée, salle préparée et face à l'œuvre ;
+- mouvement réduit : entrée d'un écran, pas de glissé (défilement de
+  300 px laissé tel quel), salle allumée en y arrivant ;
+- sans WebGL : ouverture CSS, même glissé, puis le repli ; sans
+  JavaScript : entrée d'un écran, repli affiché, aucun reste de la
+  matière ;
+- iPhone 13 : un défilement de 80 px glisse jusqu'à la salle (1262 px),
+  pas de débordement (390 / 390) ;
+- vidéos image par image (bureau et téléphone, horloge de Playwright) :
+  le texte s'efface, la salle s'éteint, la galerie arrive sombre puis
+  s'allume, projecteur après projecteur ; retour à l'ouverture. Aucune
+  erreur ni requête en échec. « Qui suis-je ? » (gros plan) inchangée ;
+  lint, types, 43 tests, build.

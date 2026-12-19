@@ -13,7 +13,8 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
       œuvre vendue, ouverture désormais sans œuvre).
 - [x] Scène « La matière » : quatre gros plans, lumière au pointeur, plan
       de situation, révélation par la lumière.
-- [x] Passage continu ouverture → matière → galerie.
+- [x] Passage continu ouverture → matière → galerie (la matière est
+      retirée de l'accueil le 19 décembre 2026 : ouverture → galerie).
 
 ## Phase 4 — développée (12 décembre 2026), publiée le 18 décembre
 
@@ -26,8 +27,8 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
          faite. Les deux toiles ne sont disponibles qu'en une photo
          composée, et l'écart réel entre elles n'est pas connu ;
    - [ ] comparaison de détails entre deux œuvres : pas faite (à décider
-         avec l'utilisateur ; la scène « La matière » montre déjà les
-         gros plans).
+         avec l'utilisateur ; la salle d'exposition permet déjà de
+         s'approcher et de zoomer).
 2. **L'art dans l'architecture** (scène 04) : [x] page `/architecture/`,
    pièce dessinée en perspective (murs, sol, plafond, fenêtre, lumière du
    jour), œuvre réelle à l'échelle à côté d'une porte de 2,04 m, couleur du
@@ -125,6 +126,13 @@ son univers, son travail et qui elle est. »
       Art » ; le nom de l'artiste n'est plus affiché que dans « Qui
       suis-je ? » (sous-titre de l'ouverture : « Œuvres originales et
       créations texturées. »).
+- [x] « Enlève les matières et mets juste la salle de présentation de la
+      galerie […] on scrolle vers le bas et on arrive sur la galerie, avec
+      un effet, un fade » : la scène « La matière » est retirée de
+      l'accueil ; un geste vers le bas efface le texte, éteint la salle de
+      l'ouverture (fondu au noir) et fait glisser la page jusqu'à la
+      galerie, qui s'allume ; un geste vers le haut ramène l'ouverture.
+      Vidéos montrées (bureau, téléphone) : « ok parfait continue ».
 
 ## Phase 5 — validation
 
