@@ -22,7 +22,7 @@ export function Pied() {
             {[
               ['/#galerie', 'Galerie'],
               ['/architecture/', 'Architecture'],
-              ['/artiste/', 'L’artiste'],
+              ['/qui-suis-je/', 'Qui suis-je\u00a0?'],
               ['/sur-mesure/', 'Sur mesure'],
               ['/contact/', 'Contact'],
             ].map(([href, label]) => (

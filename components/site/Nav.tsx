@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 type Rubrique = { href: string; label: string; cle: Cle };
-type Cle = 'accueil' | 'galerie' | 'architecture' | 'artiste' | 'sur-mesure' | 'contact';
+type Cle = 'accueil' | 'galerie' | 'architecture' | 'qui-suis-je' | 'sur-mesure' | 'contact';
 
 const rubriques: Rubrique[] = [
   { href: '/', label: 'Accueil', cle: 'accueil' },
   { href: '/#galerie', label: 'Galerie', cle: 'galerie' },
   { href: '/architecture/', label: 'Architecture', cle: 'architecture' },
-  { href: '/artiste/', label: 'L’artiste', cle: 'artiste' },
+  { href: '/qui-suis-je/', label: 'Qui suis-je\u00a0?', cle: 'qui-suis-je' },
   { href: '/sur-mesure/', label: 'Sur mesure', cle: 'sur-mesure' },
   { href: '/contact/', label: 'Contact', cle: 'contact' },
 ];
@@ -72,7 +72,7 @@ function useRubrique(): Cle {
   if (chemin === '/') return dansGalerie ? 'galerie' : 'accueil';
   if (chemin.startsWith('/oeuvres')) return 'galerie';
   if (chemin.startsWith('/architecture')) return 'architecture';
-  if (chemin.startsWith('/artiste')) return 'artiste';
+  if (chemin.startsWith('/qui-suis-je') || chemin.startsWith('/artiste')) return 'qui-suis-je';
   if (chemin.startsWith('/sur-mesure')) return 'sur-mesure';
   if (chemin.startsWith('/contact')) return 'contact';
   return 'accueil';

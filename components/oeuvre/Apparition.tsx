@@ -3,10 +3,11 @@
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { arrivee, photoDe, photoPrete, rendre, type Source } from './lumiere';
 import { CLE_SENS, type Sens } from './NavigationClavier';
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** Sens du passage noté par NavigationClavier, lu une seule fois. */
 function lireSens(): Sens | null {
@@ -30,8 +31,11 @@ function lireSens(): Sens | null {
  * très légèrement, comme une caméra qui se pose (--echelle-arrivee, dont
  * l'état de départ est dans globals.css). La photographie n'est jamais
  * éclaircie et finit intacte. Rien avec « mouvement réduit ».
+ *
+ * `quandVisible` : pour une œuvre plus bas dans la page, l'arrivée attend
+ * qu'elle approche du milieu de l'écran (une seule fois).
  */
-export function Apparition({ children, className }: { children: React.ReactNode; className?: string }) {
+export function Apparition({ children, className, quandVisible }: { children: React.ReactNode; className?: string; quandVisible?: boolean }) {
   const racine = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -60,9 +64,12 @@ export function Apparition({ children, className }: { children: React.ReactNode;
             },
             0,
           );
-        void photoPrete(photoDe(porteur)).then(() => {
-          if (vivant) tl.play();
-        });
+        const jouer = () =>
+          void photoPrete(photoDe(porteur)).then(() => {
+            if (vivant) tl.play();
+          });
+        if (quandVisible) ScrollTrigger.create({ trigger: porteur, start: 'top 78%', once: true, onEnter: jouer });
+        else jouer();
 
         return () => {
           vivant = false;

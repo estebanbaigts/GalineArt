@@ -1026,7 +1026,7 @@
   color: var(--color-encre);
 }
 
-/* Page « L'artiste ». */
+/* Page « Qui suis-je ? » (anciennement « L'artiste ») : en-tête, signature, matières. */
 .artiste-entete {
   display: grid;
   gap: 4rem;
@@ -1038,17 +1038,6 @@
 .artiste-figure {
   width: min(86vw, 30rem);
   justify-self: center;
-}
-
-.artiste-section {
-  max-width: 1480px;
-  margin-inline: auto;
-  padding: 22svh 1.25rem 0;
-}
-
-.artiste-section-tete {
-  display: grid;
-  gap: 1.5rem;
 }
 
 .matiere {
@@ -1078,38 +1067,11 @@
   text-decoration-color: currentColor;
 }
 
-.artiste-paragraphes {
-  display: grid;
-  gap: 1.4rem;
-  max-width: 44rem;
-  margin-top: 2.5rem;
-  font-size: 1.0625rem;
-  line-height: 1.75;
-  color: rgb(236 231 222 / 0.86);
-}
-
-.artiste-chapeau {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
-  font-weight: 300;
-  line-height: 1.3;
-  color: var(--color-ivoire);
-  text-wrap: pretty;
-}
-
 .artiste-signature {
   margin-top: 2.5rem;
   font-family: var(--font-serif);
   font-size: clamp(1.9rem, 4vw, 3.9rem);
   line-height: 1.15;
-}
-
-.artiste-extraits {
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 3rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--color-trait);
 }
 
 .artiste-fin {
@@ -1129,24 +1091,187 @@
     justify-self: end;
   }
 
-  .artiste-section {
-    padding-inline: clamp(1.25rem, 3vw, 3rem);
-  }
-
-  .artiste-section-tete {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-  }
-
   .matiere {
     grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.6fr);
     align-items: baseline;
     column-gap: 2rem;
   }
+}
 
-  .artiste-extraits {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(2rem, 4vw, 4rem);
+/*
+  Page « Qui suis-je ? » : Galine parle d'elle (texte provisoire, voir
+  content/artiste.ts). Reprend l'en-tête, la signature et la liste des
+  matières de l'ancienne page L'artiste (.artiste-*, .matiere). Les toiles
+  sombres y sont sur un mur clair (.fiche--clair), à l'échelle les unes
+  des autres (--l : largeur en cm).
+*/
+.qui-section {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 20svh 1.25rem 0;
+}
+
+.qui-titre {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  line-height: 1;
+}
+
+.qui-texte {
+  display: grid;
+  gap: 1.3rem;
+  max-width: 44rem;
+  margin-top: 2.5rem;
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgb(236 231 222 / 0.86);
+}
+
+.qui-chapeau {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  line-height: 1.32;
+  color: var(--color-ivoire);
+  text-wrap: pretty;
+}
+
+.qui-matiere {
+  display: grid;
+  gap: 4rem;
+}
+
+.qui-gros-plan {
+  justify-self: center;
+}
+
+/* Une fenêtre sur la photographie, centrée sur le détail (--fx, --fy), sans
+   jamais laisser voir le bord de la photo. */
+.qui-gros-plan-fenetre {
+  position: relative;
+  overflow: hidden;
+  width: min(86vw, 27rem);
+  aspect-ratio: 4 / 5;
+  background: var(--color-ombre);
+}
+
+.qui-gros-plan-photo {
+  position: absolute;
+  max-width: none;
+  width: var(--gl);
+  height: var(--gh);
+  left: clamp(calc(100% - var(--gl)), calc(50% - var(--fx) * var(--gl)), 0px);
+  top: clamp(calc(100% - var(--gh)), calc(50% - var(--fy) * var(--gh)), 0px);
+}
+
+.qui-mur {
+  margin-top: 18svh;
+  padding: 14svh 1.25rem 16svh;
+}
+
+.qui-mur-tete {
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+.qui-oeuvres {
+  display: grid;
+  gap: 5rem;
+  justify-items: center;
+  max-width: 1480px;
+  margin: 3.5rem auto 0;
+}
+
+/* --k : un centimètre à l'écran. Les œuvres ont leur centre sur la même
+   ligne (la cimaise, à la hauteur de la plus grande) ; les légendes
+   commencent toutes à la même hauteur. */
+.qui-oeuvres {
+  --k: 0.72vw;
+}
+
+.qui-oeuvre {
+  width: max(calc(var(--l) * var(--k)), 17rem);
+  max-width: 100%;
+}
+
+.qui-oeuvre-cimaise {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qui-oeuvre-photo {
+  width: calc(var(--l) * var(--k));
+}
+
+.qui-etapes {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+
+.qui-etapes > li {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-trait);
+}
+
+.qui-signature {
+  margin-top: 16svh;
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 12vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  color: rgb(236 231 222 / 0.9);
+}
+
+@media (min-width: 900px) {
+  .qui-section,
+  .qui-mur {
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .qui-section--texte {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.6fr);
+    column-gap: 3rem;
+  }
+
+  .qui-section--texte .qui-texte {
+    margin-top: 0;
+  }
+
+  .qui-matiere {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+
+  .qui-gros-plan {
+    position: sticky;
+    top: 14svh;
+    justify-self: start;
+  }
+
+  .qui-gros-plan-fenetre {
+    width: min(36vw, 30rem);
+  }
+
+  .qui-oeuvres {
+    --k: 0.2vw;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .qui-oeuvre-cimaise {
+    height: calc(var(--hmax) * var(--k));
+    justify-content: flex-start;
+  }
+
+  .qui-etapes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
   }
 }
 
@@ -2023,10 +2148,12 @@ textarea.formulaire-champ {
   Transition entre les pages (app/template.tsx) : le contenu monte du noir.
   Pages au mur clair (toile noire, Sur mesure, Architecture) : le mur est
   posé d'emblée (sinon la page entière passait par le gris). Le pied de
-  page reste sombre.
+  page reste sombre. Une simple bande claire dans une page sombre (mur de
+  « Qui suis-je ? ») ne compte pas : seule la page d'une œuvre entière
+  (.fiche.fiche--clair) ou une page minérale.
 */
-html:has(main :is(.fiche--clair, .mineral)),
-html:has(main :is(.fiche--clair, .mineral)) body {
+html:has(main :is(.fiche.fiche--clair, .mineral)),
+html:has(main :is(.fiche.fiche--clair, .mineral)) body {
   background: var(--color-craie);
 }
 
