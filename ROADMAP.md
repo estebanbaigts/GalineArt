@@ -78,8 +78,27 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
       clair, puis la lumière la traverse (galerie, pages d'œuvres,
       L'artiste, Sur mesure, visualisation d'ambiance) ; matière révélée
       par une lumière au bord doux ; plus de passage par le gris sur les
-      pages claires. **Non publiées** : en attente de l'accord de
-      l'utilisateur.
+      pages claires. **Publiées** à la demande de l'utilisateur
+      (7b878d6) ; vérifiées en ligne.
+
+## Retours du 19 décembre 2026
+
+« Ça manque d'innovation pour la galerie, la page contact est basique,
+la page L'artiste devrait s'appeler “Qui suis-je ?” […] ça doit présenter
+son univers, son travail et qui elle est. »
+
+- [x] « Qui suis-je ? » (`/qui-suis-je/`), à la première personne, texte
+      **provisoire** autorisé par l'utilisateur ; `/artiste/` y redirige ;
+      questionnaire pour Galine (`docs/questionnaire-galine.md`).
+- [x] Galerie : d'abord une maquette « visite au défilement » sur un mur
+      d'atelier, remplacée à la demande de l'utilisateur (« fais vraiment
+      une pièce comme dans une galerie d'art, puis quand on touche une
+      toile on se rapproche, il y a les infos et on peut zoomer ») par une
+      **salle d'exposition en 3D** (`/maquette/galerie/`, non indexée,
+      hors navigation). Publiée pour être jugée en ligne. Si elle est
+      retenue : la mettre à la place de la galerie de l'accueil (lien
+      « Galerie »), garder la galerie actuelle comme repli sans WebGL.
+- [ ] Contact : maquette « écrire à Galine » (à faire).
 
 ## Phase 5 — validation
 

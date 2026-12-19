@@ -10,11 +10,12 @@
   aucun changement de code.
 - **Descriptions** de *Visage dans l'invisible*, *Résonance*, *Boule de
   feu*, *Éclat nocturne* : absentes des fiches, donc absentes du site.
-- **Biographie, portrait, démarche** : rien n'est publié tant que
-  l'artiste ne les a pas validés. La page L'artiste est rédigée
-  uniquement à partir des fiches (matériaux, compositions, palettes,
-  phrases de descriptions citées mot pour mot) : elle décrit les œuvres,
-  pas la personne. Un texte de l'artiste la compléterait.
+- **Biographie, portrait, démarche** : la page « Qui suis-je ? » porte un
+  texte **provisoire**, à la première personne, autorisé par
+  l'utilisateur en attendant les vraies réponses de l'artiste
+  (`docs/questionnaire-galine.md`) ; il n'avance aucun fait vérifiable
+  (dates, lieux, formation, expositions). Les phrases des fiches y sont
+  citées mot pour mot. Aucun portrait.
 - **Adresse e-mail et domaine Cloudflare** : formulaire en mode « fermé »
   (avis explicite) ; téléphone et Instagram sont affichés.
 - **Photographies d'œuvres installées** (scène 04) : aucune. La scène est
@@ -76,6 +77,25 @@
   photo source reste dans `assets/oeuvres/source/` (archive), sans image
   publiée. Pour retirer une autre œuvre : l'enlever de `oeuvres`, de
   l'accrochage et de `photos.json`, l'ajouter à `retirees`.
+
+## Salle d'exposition (maquette, `/maquette/galerie/`)
+
+- **Coût sur un vrai processeur graphique : non mesuré.** La salle est
+  calculée pixel par pixel (15 projecteurs, ombres, reflets du sol) ; en
+  rendu logiciel, une image prend environ 0,7 s, ce qui ne dit rien d'un
+  téléphone réel. La surface dessinée est plafonnée à 2,2 millions de
+  pixels ; le dessin s'arrête quand rien ne bouge.
+- **Zoom limité par les photographies** : un pixel de la photo pour un
+  pixel de l'écran, jamais au-delà. Les diptyques (338 px de haut au
+  plus) ne s'agrandissent presque pas : le cartel l'indique.
+- **Accrochage** (quel mur, quel ordre) : choix de mise en scène, non
+  validé par l'artiste. Les œuvres sont à leur taille réelle, centre à
+  1,50 m.
+- **Sans WebGL** : la salle laisse place à la liste des œuvres (liens vers
+  leurs pages) ; sans JavaScript, la liste seule.
+- **Téléphone** : en portrait, on voit peu de murs à la fois ; on tourne
+  le regard en glissant à l'horizontale (le glissé vertical fait défiler
+  la page).
 
 ## Technique
 

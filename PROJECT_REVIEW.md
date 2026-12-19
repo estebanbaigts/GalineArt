@@ -323,3 +323,24 @@ conditions de mesure que plus haut (Chromium headless, WebGL logiciel).
   pendant le défilement, au bureau et au téléphone.
 - Non fait : mesure sur un appareil réel ; vérification en ligne (non
   publié).
+
+## Salle d'exposition (maquette, 19 décembre 2026)
+
+Vérifié sur l'export statique servi compressé, Chromium en rendu logiciel
+(SwiftShader), horloge de Playwright avancée pas à pas :
+
+- bureau 1280 × 800 et iPhone 13 : salle rendue en 3D, quinze œuvres
+  accrochées, intro (les projecteurs s'allument, la lumière traverse les
+  toiles), approche de *Boule de feu* puis de *Nuit sombre*, zoom à la
+  molette (bureau) et aux boutons (téléphone) jusqu'à un pixel de photo
+  par pixel d'écran, retour dans la salle ;
+- clavier : Tab jusqu'à une œuvre (la caméra se tourne vers elle, titre
+  et contour visibles), Entrée (approche, focus sur le titre du cartel),
+  flèche droite (œuvre suivante), Échap (retour, focus rendu à l'œuvre) ;
+- mouvement réduit : tout est allumé d'emblée, sans trajet ;
+- sans WebGL : `data-rendu="aucun"`, liste des quinze œuvres ;
+- aucune erreur de page, aucun débordement horizontal (1280 / 1280,
+  390 / 390) ; lint, types, 36 tests, build.
+
+Non vérifié : images par seconde sur un vrai processeur graphique
+(ordinateur, téléphone), Safari et Firefox, lecteur d'écran.

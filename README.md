@@ -18,7 +18,7 @@ npm run dev        # développement sur http://localhost:3000
 npm run build      # export statique dans out/
 npm run lint
 npm run typecheck  # site + Worker du formulaire
-npm test           # formulaire, Worker, matières, murs, cadrage, scène Matière, page L'artiste
+npm test           # formulaire, Worker, matières, murs, cadrage, scène Matière, extraits, salle 3D
 npm run oeuvres    # régénère les images des œuvres (plusieurs minutes)
 ```
 
@@ -49,11 +49,17 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
   d'ambiance, non contractuelle. Une pièce dessinée en perspective où la
   photographie de l'œuvre choisie est accrochée à l'échelle, sur un mur de
   la couleur choisie. `?oeuvre=<slug>&mur=<rrggbb>` présélectionne.
-- **L'artiste** (`/artiste/`) : son travail (matériaux, compositions,
+- **Qui suis-je ?** (`/qui-suis-je/`, anciennement `/artiste/`, qui y
+  redirige) : texte provisoire à la première personne, en attendant les
+  réponses de l'artiste ; son travail (matériaux, compositions,
   palettes, certificat), la signature et trois phrases citées des fiches,
-  les matières, le sur-mesure. Tout vient des fiches : rien n'est inventé.
-  La biographie et le portrait s'affichent dès qu'ils sont renseignés dans
-  `content/artiste.ts` (vides pour l'instant).
+  les matières, le sur-mesure. Le texte provisoire (`quiSuisJe` dans
+  `content/artiste.ts`) n'avance aucun fait vérifiable ; les questions à
+  poser à l'artiste sont dans `docs/questionnaire-galine.md`. Portrait :
+  aucun pour l'instant.
+- **Maquette de la galerie en salle 3D** (`/maquette/galerie/`, non
+  indexée, hors navigation) : salle d'exposition, approche d'une œuvre au
+  toucher, cartel, zoom jusqu'à la résolution de la photographie.
 - **Créations sur mesure** (`/sur-mesure/`) : entrée par public (vers le
   formulaire pré-rempli), formats à l'échelle (diptyques à deux toiles),
   formes, palettes, matières et compositions, tous tirés des œuvres

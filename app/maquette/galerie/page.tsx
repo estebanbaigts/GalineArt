@@ -1,30 +1,18 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Visite } from '@/components/galerie/visite/Visite';
+import { Salle } from '@/components/galerie/salle/Salle';
 
 export const metadata: Metadata = {
-  title: 'Maquette : la visite',
+  title: 'Maquette : la salle',
   robots: { index: false, follow: false },
 };
 
 /**
  * MAQUETTE, à montrer avant de construire (19 décembre 2026) : la galerie
- * comme une visite du mur d'atelier, pistes « La visite » et « Le mur
- * d'atelier » retenues par l'utilisateur. Hors navigation, non indexée.
+ * comme une vraie salle d'exposition, à la demande de l'utilisateur
+ * (« fais vraiment une pièce comme dans une galerie d'art ; quand on
+ * touche une toile, on se rapproche, il y a les infos et on peut zoomer »).
+ * Hors navigation, non indexée.
  */
 export default function MaquetteGalerie() {
-  return (
-    <>
-      <Visite />
-      <div className="visite-suite">
-        <p className="rubrique">Maquette</p>
-        <p className="mt-6 max-w-[40ch] text-pierre">Fin de la visite.</p>
-        <p className="mt-8">
-          <Link href="/#galerie" className="lien">
-            Galerie actuelle <span aria-hidden="true">→</span>
-          </Link>
-        </p>
-      </div>
-    </>
-  );
+  return <Salle />;
 }

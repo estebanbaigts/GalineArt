@@ -133,8 +133,12 @@ Fournies par l'artiste (PDF, hors dépôt) :
 - Le site doit présenter l'univers, le travail et la personne de l'artiste,
   pas faire « démonstration » : il sera vraiment mis en ligne (19 décembre
   2026). Galerie jugée peu innovante : pistes « La visite » + « Le mur
-  d'atelier » retenues **pour une maquette animée** (à montrer avant de
-  tout construire) ; page Contact jugée basique (maquette à faire).
+  d'atelier » retenues pour une maquette, puis (même jour) « fais
+  vraiment une pièce comme dans une galerie d'art ; quand on touche une
+  toile on se rapproche, il y a les infos et on peut zoomer » : **salle
+  d'exposition en 3D**, `/maquette/galerie/`, publiée pour être jugée
+  (« mets à jour main […] que je vois le rendu »). Page Contact jugée
+  basique (maquette à faire).
   Domaine : l'artiste en aurait un, **à confirmer avec elle**.
 
 ## Audit des photographies (résumé)
@@ -174,10 +178,13 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - `content/artiste.ts` : texte **provisoire** de « Qui suis-je ? »
   (`quiSuisJe`), portrait (vide), extraits cités des fiches (testés mot
   pour mot), matières.
-- `components/galerie/visite/` : **maquette** de la galerie en visite
-  (`/maquette/galerie/`, non indexée) : accrochage d'un seul mur à
-  l'échelle (`accrochage.ts`, testé), salle Three.js plein écran
-  (`piece-3d.ts`), caméra et cartels au défilement (`Visite.tsx`).
+- `components/galerie/salle/` : **maquette** de la galerie en salle 3D
+  (`/maquette/galerie/`, non indexée, hors navigation) : `plan.ts`
+  (salle de 9 × 14 m, murs, accrochage à taille réelle, testé),
+  `rendu-salle.ts` (Three.js : salle éclairée par calcul, photos en
+  plaques jamais éclairées), `Salle.tsx` (regard, approche, cartel, zoom
+  plafonné à la résolution, clavier, repli). La maquette « visite au
+  défilement » qui l'a précédée est supprimée.
 - `content/matiere.ts` : les gros plans de la scène « La matière ».
 - `content/ambiance.ts` + `components/ambiance/Ambiance.tsx` : la pièce de
   « L'art dans l'architecture » (mesures, couleurs, cadrage ; testé).
@@ -351,10 +358,12 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             basique, « Qui suis-je ? », site qui doit présenter l'artiste) :
             - [x] « Qui suis-je ? » (texte provisoire, voir Décisions),
                   redirection de `/artiste/`, questionnaire pour Galine ;
-            - [ ] maquette de la galerie (visite + mur d'atelier) :
-                  construite, à filmer et à montrer ;
-            - [ ] maquette du contact (« écrire à Galine ») ;
-            - non publiées : attendre l'accord de l'utilisateur.
+            - [x] galerie : salle d'exposition en 3D (maquette),
+                  vérifiée en rendu logiciel (bureau, iPhone 13, clavier,
+                  mouvement réduit, sans WebGL) et **publiée** avec
+                  « Qui suis-je ? » à la demande de l'utilisateur ;
+                  attendre son avis avant d'en faire la galerie ;
+            - [ ] maquette du contact (« écrire à Galine »).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -479,11 +488,16 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   `.fiche.fiche--clair` et `.mineral`, pas un simple `.fiche--clair` : une
   bande claire dans une page sombre (« Qui suis-je ? ») passait sinon toute
   la page en craie, texte ivoire compris.
-- Maquette de la visite : variables `--visite-longueur` et `--visite-cm`
-  (`--longueur` est déjà à la scène de l'accueil). En rendu logiciel, une
-  image de la salle coûte ~0,7 s : filmer en avançant l'horloge de
-  Playwright image par image (`clock.fastForward`), sinon GSAP et le
-  lissage de la caméra paraissent figés.
+- Salle d'exposition : préfixe `expo-` (`.salle` et `[data-salle]` sont à
+  la galerie actuelle). Les photos y sont des `ShaderMaterial` qui
+  écrivent la texture telle quelle (`NoColorSpace`, alpha prémultiplié) :
+  ne pas les passer en matériau éclairé. Projection décentrée faite à la
+  main (`makePerspective`) pour laisser la place au cartel sans incliner
+  le regard. En rendu logiciel, une image coûte ~0,7 s : capturer en
+  avançant l'horloge de Playwright pas à pas (`clock.fastForward`).
+- Clavier dans la salle : un focus rendu par le script ne doit pas
+  retourner la caméra (`focusRendu`) ; un élément qui a le focus ne doit
+  pas être remonté (pas de `key` sur le cartel).
 
 ## Commandes
 

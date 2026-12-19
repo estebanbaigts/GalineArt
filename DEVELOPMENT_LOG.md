@@ -333,5 +333,39 @@ la signature, « La matière prend forme. La lumière lui donne vie. »
 - Vidéos (images rendues une à une, horloge arrêtée) de la galerie et des
   pages d'œuvres, au bureau et sur téléphone, montrées à l'utilisateur ;
   pas de retour à ce jour.
-- Vérifié : voir `PROJECT_REVIEW.md`, « Lumière des œuvres ». Non publié :
-  en attente de l'accord de l'utilisateur.
+- Vérifié : voir `PROJECT_REVIEW.md`, « Lumière des œuvres ». Publié
+  ensuite à la demande de l'utilisateur (7b878d6), vérifié en ligne ;
+  sur téléphone : « ça marche très bien ».
+
+## 19 décembre 2026 — « Qui suis-je ? » et une vraie salle
+
+- Demande : galerie « qui manque d'innovation », contact « basique »,
+  « L'artiste » à renommer « Qui suis-je ? », un site qui présente
+  l'univers, le travail et la personne. Réponses à nos questions : texte
+  provisoire accepté (« on remplacera une fois qu'on a les vraies
+  réponses »), aucune image pour l'instant, domaine à confirmer avec
+  l'artiste, galerie « la visite » et « le mur d'atelier » en maquette.
+- « Qui suis-je ? » : page à la première personne (son histoire, la
+  matière, la lumière, trois œuvres et les phrases de leurs fiches,
+  comment naît une toile, sur mesure) ; texte marqué `provisoire` ;
+  questionnaire de 35 questions pour l'artiste. Problème : la bande
+  claire passait toute la page en craie (`BUGS_AND_FIXES.md`, n° 41).
+- Maquette « visite au défilement » (toutes les œuvres sur un mur, la
+  caméra de l'une à l'autre), puis, sur la demande « fais vraiment une
+  pièce comme dans une galerie d'art », une **salle en 3D** :
+  `components/galerie/salle/` (plan testé, rendu Three.js, composant).
+  Salle de 9 × 14 m, murs de plâtre clair, sol ciré, rail et un
+  projecteur par œuvre ; les photos sont des plaques à leur taille
+  réelle, jamais éclairées par la salle. Toucher une œuvre : la caméra
+  s'en approche de face, le cartel paraît ; molette, pincement ou
+  boutons : zoom plafonné à la résolution de la photo.
+- Itérations : une salle de 12 × 9 m ne montrait que le mur du fond
+  depuis l'entrée (salle rendue plus profonde que large) ; reflets des
+  toiles trop nets sur le sol (adoucis, flou croissant avec la
+  distance) ; au retour par Échap, le focus rendu à l'œuvre retournait
+  la caméra vers elle ; après « œuvre suivante » au clavier, le cartel
+  remonté perdait le focus et Échap ne répondait plus (n° 42 et 43).
+- Vérifié en rendu logiciel (bureau 1280 × 800, iPhone 13) : intro,
+  approche, zoom, retour, clavier, mouvement réduit, repli sans WebGL,
+  aucun débordement, aucune erreur. Publié à la demande de l'utilisateur
+  pour le juger en ligne.
