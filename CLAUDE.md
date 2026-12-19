@@ -361,8 +361,11 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             - [x] galerie : salle d'exposition en 3D (maquette),
                   vérifiée en rendu logiciel (bureau, iPhone 13, clavier,
                   mouvement réduit, sans WebGL) et **publiée** avec
-                  « Qui suis-je ? » à la demande de l'utilisateur ;
-                  attendre son avis avant d'en faire la galerie ;
+                  « Qui suis-je ? » à la demande de l'utilisateur (avance
+                  rapide de `main` jusqu'à a982583) ; vérifiée en ligne
+                  (3D au bureau et sur mobile, `/artiste/` redirige,
+                  aucune erreur ni requête en échec) ; attendre son avis
+                  avant d'en faire la galerie ;
             - [ ] maquette du contact (« écrire à Galine »).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
