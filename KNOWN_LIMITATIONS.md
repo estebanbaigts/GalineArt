@@ -100,6 +100,33 @@
 - **Passage entre œuvres voisines** : le sens est noté dans le stockage de
   session ; s'il est indisponible (navigation privée stricte), l'œuvre
   apparaît sans direction, comme avant.
+- **Lumière des œuvres** : pendant l'arrivée d'une œuvre (2,2 s), le
+  masque de la copie et, sur mur clair, les deux ombres sont redessinés à
+  chaque image. 58 à 60 images par seconde mesurées en rendu logiciel
+  dans les derniers passages, mais 35 à 50 dans deux premiers passages au
+  bureau, non reproduits ; aucune mesure sur un appareil réel bas de
+  gamme.
+- **La lumière attend la photographie** (chargée et décodée) : sur une
+  connexion lente, une salle de la galerie peut rester éteinte un moment
+  après son arrivée à l'écran, la silhouette et le cartel en attente.
+- **Si le script de la galerie échouait** alors que celui de l'ouverture
+  a démarré, ses œuvres resteraient éteintes : la sécurité `.intro-off` ne
+  joue que si l'ouverture elle-même ne démarre pas (même limite qu'avec
+  l'ancien voile).
+- **Page L'artiste** : la copie de lumière est parfois comptée comme plus
+  grand élément affiché (LCP 0,29 s au lieu de 0,10 s au bureau, un
+  passage sur trois).
+- **Navigateurs sans `:has()`** (Firefox avant 121, Safari avant 15.4) : le
+  fond des pages claires n'est pas posé en craie, et la page d'une œuvre,
+  Sur mesure et Architecture gardent le fondu d'entrée de toute la page :
+  sur un mur clair, l'œuvre repasse par le gris au changement de page.
+  L'arrivée des œuvres elle-même ne dépend pas de `:has()`.
+- **LCP des pages claires** : sur Architecture (et sur Sur mesure au
+  téléphone), le plus grand élément est le titre, qui monte en 0,7 s :
+  0,8 s au bureau, 1,2 s sur mobile bridé. Avec l'ancien fondu de toute la
+  page, Chrome ne comptait que de petits éléments (la marque, une
+  mention), le contenu étant d'abord peint transparent : les chiffres ne
+  sont pas comparables.
 - **Navigation** : six rubriques ; le menu plein écran est utilisé jusqu'à
   1023 px de large.
 - **Gros plans de la matière** : à × 2, les photos actuelles sont un peu

@@ -289,3 +289,49 @@ projecteur la c'est cheap ».
   les toiles en noir sur un fond où l'on voit bien les bords et les
   reliefs », puis l'inspiration : « La matière prend forme. La lumière lui
   donne vie. » (la signature du site).
+
+## 19 décembre 2026 — la matière prend forme, la lumière lui donne vie
+
+Demande de l'utilisateur : « pour tout ce qui est animations dans le site
+je pense qu'on peut faire mieux, surtout pour les toiles en noir sur un
+fond où l'on voit bien les bords et les reliefs » ; inspiration donnée :
+la signature, « La matière prend forme. La lumière lui donne vie. »
+
+- Relevé des animations existantes, sur captures à des instants fixés :
+  dans la galerie, un voile de la couleur du mur s'effaçait en fondu ;
+  sur la page d'une œuvre, un voile balayé et le fondu d'entrée de toute
+  la page ; dans la visualisation d'ambiance, un fondu d'opacité ; les
+  vignettes voisines à 85 % d'opacité. Sur un mur clair, chacun de ces
+  fondus faisait passer les toiles noires par le gris : une lumière
+  ajoutée, et des bords qui ne se lisaient qu'à la fin. Dans la matière,
+  un cercle à bord net découpait le détail suivant, et les deux noms se
+  superposaient pendant le changement.
+- Un module commun, `components/oeuvre/lumiere.ts` (voir
+  `ARCHITECTURE.md`, « Lumière des œuvres ») : l'œuvre est là, éteinte ;
+  sur un mur clair, son ombre se forme sur le mur ; puis une lumière
+  traverse sa surface (copie intacte de la photo découverte par un
+  masque au bord doux) ; à la fin, la photo telle quelle. Employé par la
+  galerie (chaque salle, une fois, à l'approche) et par la page d'une
+  œuvre et la page L'artiste (lumière venue du côté où l'on avance).
+- Matière : révélation par un masque au bord doux depuis la lumière ; le
+  nom précédent s'efface avant que le suivant paraisse. Visualisation
+  d'ambiance : l'œuvre accrochée paraît éteinte, son ombre se forme, puis
+  la lumière monte sur elle (animation CSS). Sur mesure : le tondo doré
+  arrive comme dans la galerie. Pages claires : fond du document en craie,
+  plus de fondu d'ensemble sur la page d'une œuvre, Sur mesure et
+  Architecture (seuls leurs textes montent), vignettes voisines assombries
+  au lieu d'être transparentes.
+- Itérations : la traversée, d'abord adoucie au départ et à l'arrivée, ne
+  se voyait que 0,6 s ; elle va désormais à vitesse constante (2 s), du
+  coin le plus proche de la source au plus éloigné. Les premières
+  captures trompaient (l'horloge de Playwright continuait de tourner) :
+  horloge arrêtée puis avancée par pas de 16 ms.
+- Problèmes : la nouvelle règle de position touchait le calque de lumière
+  de la matière (même nom d'attribut) ; la copie de lumière était comptée
+  comme plus grand élément affiché ; le halo autour de l'œuvre élargissait
+  la page sur téléphone : `BUGS_AND_FIXES.md`, n° 33 à 40.
+- Vidéos (images rendues une à une, horloge arrêtée) de la galerie et des
+  pages d'œuvres, au bureau et sur téléphone, montrées à l'utilisateur ;
+  pas de retour à ce jour.
+- Vérifié : voir `PROJECT_REVIEW.md`, « Lumière des œuvres ». Non publié :
+  en attente de l'accord de l'utilisateur.

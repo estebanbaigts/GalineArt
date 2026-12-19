@@ -264,3 +264,62 @@ conditions de mesure que plus haut (Chromium headless, WebGL logiciel).
   servi est le nouveau ; 3D à 1440 et 390 px, repli CSS (WebGL coupé),
   mouvement réduit ; au repos, nom à l'opacité 1 sans masque ; aucune
   erreur ni requête en échec.
+
+## Lumière des œuvres (19 décembre 2026) — contrôles
+
+- `npm run lint`, `npm run typecheck`, `npm test` (9 fichiers, 32 tests,
+  dont `lumiere.test.ts`) et `npm run build` : sans erreur.
+- Porteur = photo, au pixel près, à 1440 × 900, 1024 × 768, 390 × 844 et
+  844 × 390 : huit pages d'œuvres (rectangles, tondo, diptyques), la page
+  L'artiste, Sur mesure et toute la galerie.
+- États, vérifiés dans le DOM : en mouvement réduit et sans JavaScript,
+  photos sans filtre, sans masque ni copie, halos visibles ; ombre sur
+  les 11 œuvres des murs clairs de la galerie, aucune sur les 4 des murs
+  sombres ; Sur mesure de même (ombre, pas d'échelle, fondu de page
+  absent). Après l'animation : le même état, `data-eclaire` sur les 15.
+- Captures à des instants fixés (horloge de Playwright arrêtée, avancée
+  par pas de 16 ms), relues : *Nuit sombre* (silhouette, ombre qui se
+  forme, lumière d'en haut à gauche, photo intacte) ; un tondo atteint
+  par « œuvre suivante » (lumière par la droite) ; *Résonance* (deux
+  toiles, deux ombres) ; salles de la galerie (*Feu d'intérieur*, le duo
+  des tondos, *Éclat* sur mur sombre) ; matière au bureau et sur
+  téléphone (bord doux, jamais deux noms à la fois) ; visualisation
+  d'ambiance (œuvre éteinte avec son ombre, puis éclairée) ; entrée sur
+  Sur mesure (fond craie dès la première image, aucun gris), puis le
+  tondo doré (éteint, ombre, lumière). Chargement d'Architecture avec
+  *Nuit sombre*, animations CSS figées par l'API Web Animations à 0, 300,
+  600, 900 et 1200 ms : la pièce et l'œuvre éteinte d'emblée, le titre qui
+  monte, l'œuvre éclairée à 1,2 s. Aucune erreur dans la console.
+- Mesures comparées à la version publiée (même serveur local compressé,
+  Chromium headless, rendu logiciel ; mobile : 390 × 844, réseau et
+  processeur bridés) :
+  - LCP des pages d'œuvres : 0,05 à 0,16 s au bureau (avant : 0,09 à
+    0,14 s), 0,47 à 0,82 s sur mobile (avant : 0,58 à 0,83 s) ; l'élément
+    est la photo. Page L'artiste au bureau : 0,10 s, ou 0,29 s dans un
+    passage sur trois, où la copie de lumière est comptée ;
+  - CLS : 0 partout ;
+  - images par seconde pendant l'arrivée : 58 à 60 dans les derniers
+    passages (deux passages complets, puis trois par page sur *Nuit
+    sombre* et le tondo noir) ; les deux premiers passages, juste après
+    une compilation, ont donné 35 à 50 au bureau sur les pages à mur
+    clair, chiffres non reproduits depuis. Version publiée : 58 à 60 ;
+  - axe-core : aucune violation (cinq pages touchées par la lumière, et
+    les sept pages habituelles, au bureau et sur mobile) ;
+  - ordre du clavier (14 premiers arrêts) : identique à la version
+    publiée sur cinq pages, au bureau et sur mobile ; sur Sur mesure et
+    Architecture (18 premiers arrêts), identique au site en ligne ;
+  - LCP de Sur mesure : la photo, 0,08 s au bureau ; au téléphone et sur
+    Architecture, le titre qui monte (0,8 s au bureau, 1,2 s sur mobile).
+    La version publiée ne comptait que de petits éléments (son fondu de
+    page peignait d'abord le contenu transparent) ;
+  - accueil : LCP 3,5 s au bureau, 5,0 s sur mobile (le nom, à la fin de
+    l'intro), inchangé.
+- Scène « La matière » : calque de lumière de 835 × 720 px, comme dans la
+  version publiée (0 px de haut dans une version intermédiaire,
+  `BUGS_AND_FIXES.md`, n° 38).
+- Débordements : aucun sur dix pages, de 320 à 1920 px, mobile émulé sous
+  600 px (une version intermédiaire élargissait trois pages au téléphone,
+  n° 40) ; scène fixe de l'accueil toujours collée en haut de l'écran
+  pendant le défilement, au bureau et au téléphone.
+- Non fait : mesure sur un appareil réel ; vérification en ligne (non
+  publié).

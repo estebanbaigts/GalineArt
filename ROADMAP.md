@@ -70,10 +70,16 @@ de police (Instrument Serif et Instrument Sans retenues, appliquées).
       taillées, repli CSS sur la même chorégraphie. **Publié** le même
       jour, à la demande de l'utilisateur, après une vidéo (ef13718) ;
       vérifié en ligne.
-- [ ] Animations du site : « on peut faire mieux, surtout pour les toiles
+- [x] Animations du site : « on peut faire mieux, surtout pour les toiles
       en noir sur un fond où l'on voit bien les bords et les reliefs ».
       Inspiration donnée par l'utilisateur : la signature, « La matière
-      prend forme. La lumière lui donne vie. »
+      prend forme. La lumière lui donne vie. » Faites le 19 décembre
+      2026 : chaque œuvre arrive éteinte, son ombre se forme sur le mur
+      clair, puis la lumière la traverse (galerie, pages d'œuvres,
+      L'artiste, Sur mesure, visualisation d'ambiance) ; matière révélée
+      par une lumière au bord doux ; plus de passage par le gris sur les
+      pages claires. **Non publiées** : en attente de l'accord de
+      l'utilisateur.
 
 ## Phase 5 — validation
 

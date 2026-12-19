@@ -34,7 +34,7 @@ components/
       moteur.ts          caméra sur la surface, lumière, révélation, plan de situation
   galerie/               salles de la galerie, éclairage au défilement
   ambiance/              pièce dessinée de « L'art dans l'architecture »
-  oeuvre/                photo, apparition, navigation entre œuvres
+  oeuvre/                photo, lumière des œuvres (lumiere.ts), apparition, navigation entre œuvres
   visionneuse/           exploration plein écran (WebGL + repli DOM)
   site/                  navigation, pied de page, coordonnées
   contact/               formulaire
@@ -83,8 +83,9 @@ docs/                    audits
    paliers, jusqu'à 0,6.
 5. **Matière** : `placer()` déplace la photo sous la fenêtre, pose la
    lumière (dégradé radial qui n'assombrit que l'extérieur) et le cadre du
-   plan de situation ; `reveler()` ouvre le détail suivant en cercle depuis
-   la lumière. Un détail pas encore révélé est effacé, pas masqué : ses
+   plan de situation ; `reveler()` ouvre le détail suivant depuis la
+   lumière, par un masque radial au bord doux (`BORD_LUMIERE`, 45 % du
+   rayon). Un détail pas encore révélé est effacé, pas masqué : ses
    liens restent atteignables au clavier, et le focus l'amène à l'écran.
 
 ## Chargement de l'accueil
@@ -130,7 +131,7 @@ docs/                    audits
 - `content/galerie.ts` : `salleClaire()` (une salle est claire si l'une de
   ses œuvres l'est) ; `sequences()` regroupe les salles claires
   consécutives dans un bloc `.galerie-clair` (fondu de 24 svh à l'entrée
-  et à la sortie, voile de la couleur du mur).
+  et à la sortie).
 - Page d'une œuvre sur mur clair : `.fiche--clair` (bloc de `globals.css`)
   et `data-fond="clair"` ; exploration plein écran claire (`clair` de
   `Visionneuse`, couleur de fond passée au rendu WebGL).
@@ -139,8 +140,64 @@ docs/                    audits
   fondu s'il en a un, `data-fondu`).
 - `NavigationClavier.tsx` note le sens du passage (flèches, liens
   `rel="next"` / `rel="prev"`) dans `sessionStorage`, avec l'heure ;
-  `Apparition.tsx` le lit une fois (moins de 5 s) et efface le voile par
-  un bord doux (`mask-image`, `--balayage`) venu de ce côté.
+  `Apparition.tsx` le lit une fois (moins de 5 s) : la lumière vient de ce
+  côté (source `droite` ou `gauche` de `lumiere.ts`).
+
+## Lumière des œuvres (`components/oeuvre/lumiere.ts`)
+
+« La matière prend forme. La lumière lui donne vie. » (voir
+`ART_DIRECTION.md`). Un module pour toutes les arrivées d'œuvres :
+
+- **Le porteur** (`[data-porteur]`) entoure exactement la photographie :
+  dans la galerie, le lien autour de la photo ; sur la page d'une œuvre,
+  la page L'artiste et Sur mesure, un bloc à la largeur de son contenu
+  dans `Apparition`. Vérifié à quatre tailles d'écran, sur huit pages
+  d'œuvres, la page L'artiste, Sur mesure et toute la galerie : boîte du
+  porteur = boîte de la photo.
+- **États de départ en CSS** (bloc « Lumière des œuvres » de
+  `globals.css`), pour le premier affichage, seulement avec JavaScript et
+  sans « mouvement réduit » : photo assombrie (`brightness(0.1)`), ombre à
+  zéro (`--ombre: 0`), et pour `Apparition`, l'échelle de départ
+  (`--echelle-arrivee: 1.035`). Levés par `data-eclaire` (posé par
+  `rendre()`) ou par `.intro-off` si le script ne démarre pas.
+- **`arrivee(porteur, { source })`** rend une timeline en pause : l'ombre
+  se forme (`--ombre` 0 → 1, 1,1 s) ; à 0,15 s, une copie de la photo
+  (`img.lumiere-copie`, même fichier que `currentSrc`, donc servie par le
+  cache ; texte alternatif vide, `aria-hidden`) se pose sur elle ; un
+  masque radial, centré sur la source (`SOURCES`, hors de l'œuvre), la
+  découvre par un bord doux de 38 % du rayon (`BORD`) ; son rayon `--r`
+  va, à vitesse constante en 2 s, du coin le plus proche de la source à
+  au-delà du plus éloigné (`rayons()`, testé). À la fin, `rendre()` retire
+  la copie : la photo est rendue telle quelle.
+- Pourquoi une copie : la zone éclairée est faite des pixels de la photo
+  eux-mêmes, découverts par un masque ; la zone éteinte est la photo
+  multipliée par 0,1. Rien n'est jamais éclairci.
+- **`photoPrete()`** : la timeline ne part qu'une fois la photo chargée et
+  décodée ; sinon la lumière traverserait un cadre vide.
+- **Ombre** : deux `drop-shadow` sur le porteur des murs clairs
+  (`.galerie-clair`, `.fiche--clair`, `.mineral`), pilotées par `--ombre` et
+  `--unite-ombre` (un centimètre à l'écran : `--cm` dans la galerie). Elles
+  suivent le canal alpha de la photo (tondo, diptyque).
+- **Utilisateurs** : `galerie/Eclairage.tsx` (une timeline par salle,
+  ScrollTrigger à 72 % de l'écran, une fois ; la seconde œuvre d'un duo
+  0,35 s après ; halo et cartel) et `oeuvre/Apparition.tsx` (page d'une
+  œuvre, page L'artiste, Sur mesure : source selon le sens du passage,
+  halo, recul de la caméra 1,035 → 1 en 2,4 s). Le halo déborde de
+  l'œuvre de 30 % : `.entree` (le contenu de chaque page) coupe tout
+  débordement horizontal (`overflow-x: clip`), sans quoi un téléphone
+  élargirait toute la page.
+- **Visualisation d'ambiance** : animation CSS seule (`ambiance-accroche`,
+  `brightness` et `drop-shadow` dans les deux listes de filtres, pour
+  qu'elles s'interpolent).
+- **Pages claires** : `html:has(main :is(.fiche--clair, .mineral))` donne
+  la couleur craie au fond du document, pour que le fondu d'entrée de page
+  parte du mur et non du noir ; la page d'une œuvre, Sur mesure et
+  Architecture n'ont plus de fondu d'ensemble (seuls leurs textes du
+  premier écran montent) ; les vignettes voisines sont assombries
+  (`brightness`), pas rendues transparentes.
+- **Noms globaux** : `[data-lumiere]` et `--u` appartiennent à la scène
+  « La matière », `--recul` à la visualisation d'ambiance
+  (`BUGS_AND_FIXES.md`, n° 38).
 
 ## Le projecteur (`scene-3d.ts`)
 
@@ -179,6 +236,9 @@ l'unité de la salle : cm pour la 3D, em du titre pour le repli CSS.
 - `scene-3d.ts` : aucune photo d'œuvre depuis le 18 décembre 2026 ; seuls
   le mur, le sol et l'air reçoivent la lumière, et le seul relief dessiné
   (plâtre, lettres taillées) est celui de cette salle.
+- `lumiere.ts` : la copie intacte n'est que découverte (masque) ; ailleurs,
+  la photo est assombrie (multipliée), jamais éclaircie ; l'ombre et la
+  flaque de lumière sont sur le mur.
 - `moteur.ts` et `visionneuse/` : un voile sombre transparent au centre.
   Sur mur clair, l'exploration s'ouvre lumière éteinte : la photo est
   affichée telle quelle sur la craie.
@@ -201,5 +261,7 @@ citations de la page L'artiste (mot pour mot dans les fiches), murs
 clairs mesurés sur les photos (`murs.test.ts`), caméra de face
 (`cadrage.test.ts`), scène Matière fidèle aux fiches
 (`matiere.test.ts`), prix, accrochage de la galerie (`galerie.test.ts`),
-pièce de la visualisation d'ambiance (`ambiance.test.ts`). Les rendus sont vérifiés à la main dans Chromium
+pièce de la visualisation d'ambiance (`ambiance.test.ts`), course de la
+lumière des œuvres et bord du masque identique en CSS et en TypeScript
+(`lumiere.test.ts`). Les rendus sont vérifiés à la main dans Chromium
 (Playwright) : voir `DEVELOPMENT_LOG.md`.

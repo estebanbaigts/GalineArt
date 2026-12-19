@@ -38,7 +38,9 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
 - **Accueil** (`/`) : l'entrée (le nom GALINE révélé par la lumière, en 3D
   ou en CSS ; aucune œuvre), la matière (quatre gros plans), puis la
   galerie (`/#galerie`) : salles à murs clairs pour les toiles sombres,
-  index des œuvres à la fin (seul endroit numéroté).
+  éclairées une à une (l'œuvre éteinte, son ombre sur le mur, puis la
+  lumière qui la traverse), index des œuvres à la fin (seul endroit
+  numéroté).
 - **Œuvres** (`/oeuvres/<slug>/`) : une page par œuvre (claire pour les
   toiles sombres), exploration plein écran, lien vers le formulaire avec
   l'œuvre déjà choisie et vers la visualisation d'ambiance. L'adresse d'une

@@ -162,6 +162,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   « L'art dans l'architecture » (mesures, couleurs, cadrage ; testé).
 - `content/galerie.ts` : accrochage, salles claires (`salleClaire`,
   `sequences`, d'après `murs.ts`).
+- `components/oeuvre/lumiere.ts` : arrivée des œuvres (« la matière prend
+  forme, la lumière lui donne vie ») ; utilisée par
+  `galerie/Eclairage.tsx` et `oeuvre/Apparition.tsx` ; états de départ et
+  ombre dans le bloc « Lumière des œuvres » de globals.css.
 - `components/scenes/` : scènes de l'accueil (voir `ARCHITECTURE.md`).
 - `assets/oeuvres/source/` : photos extraites des PDF, **non retouchées**
   (11 découpée de sa page aplatie ; 12 = photo telle quelle).
@@ -309,9 +313,17 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             WebGL, mouvement réduit, aucune erreur). La branche de travail
             a été renommée sur GitHub en `refonte/effects-shader-animations`
             (même commit) : nom à confirmer avec l'utilisateur.
-      - [ ] animations du site (même jour) : « on peut faire mieux,
+      - [x] animations du site (même jour) : « on peut faire mieux,
             surtout pour les toiles en noir sur un fond où l'on voit bien
             les bords et les reliefs », d'après la signature (ci-dessus).
+            Faites le 19 décembre 2026 (`components/oeuvre/lumiere.ts`) :
+            l'œuvre arrive éteinte, son ombre se forme sur le mur clair,
+            puis la lumière la traverse (copie intacte de la photo
+            découverte par un masque) ; galerie, pages d'œuvres,
+            L'artiste, Sur mesure ; visualisation d'ambiance en CSS ;
+            matière révélée au bord doux ; pages claires sans passage par
+            le gris. Vérifiées (`PROJECT_REVIEW.md`) ; vidéos montrées ;
+            **non publiées** : attendre l'accord de l'utilisateur.
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -329,6 +341,12 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - Noms de classes CSS globaux : `.entree` (template), `.matiere` (page
   L'artiste) existaient déjà ; les scènes utilisent `.scenes-accueil`,
   `.scene-matiere`. Chercher un nom dans globals.css avant de le créer.
+  **Même chose pour les attributs et les variables CSS** (globaux aussi) :
+  `[data-lumiere]` et `--u` sont à la matière, `--recul` à la
+  visualisation d'ambiance ; une règle `[data-lumiere]` ajoutée pour les
+  œuvres avait aplati le calque de lumière de la matière (BUGS n° 38).
+  Chercher d'abord, et ne pas lancer de `sed` dans la même commande que la
+  recherche.
 - Les deux scènes Three.js sont l'ouverture et la visionneuse ; la
   visualisation d'ambiance n'en a pas besoin (voir ARCHITECTURE.md).
 - Le projecteur de l'ouverture est **un seul shader plein écran**
@@ -397,6 +415,31 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - Captures pleine page (`fullPage`) : les images en chargement différé
   sous l'écran n'y figurent pas (vignettes voisines vides) ; faire
   défiler la page avant de conclure à un défaut.
+- **Jamais de fondu d'opacité sur une photo d'œuvre** posée sur un mur
+  clair : à demi transparente, une toile noire se mélange à la craie et
+  passe par le gris (lumière ajoutée). Assombrir (`brightness`) ou
+  découvrir (masque) ; pour la page, le fond du document est en craie
+  (`:has()`) et les pages à œuvre n'ont pas de fondu d'ensemble.
+- Lumière des œuvres : le porteur (`[data-porteur]`) doit entourer
+  exactement la photo (la copie s'y pose en `inset: 0`) ; vérifier les
+  boîtes après toute retouche de mise en page. Un état de départ qui
+  change la taille de l'œuvre (échelle) se pose en CSS, pas à
+  l'hydratation : sinon la copie, peinte plus tard et plus grande, devient
+  le LCP (BUGS n° 39).
+- Halos et débordements : `.entree` et `.galerie` coupent le débordement
+  horizontal (`overflow-x: clip`) ; celui de `body` n'empêche pas un
+  téléphone d'élargir la page. Tester les débordements avec `isMobile`.
+- Animations CSS de `filter` : les deux listes de fonctions doivent être
+  les mêmes, dans le même ordre (`brightness(…) drop-shadow(…)` des deux
+  côtés), sinon pas d'interpolation.
+- Captures d'animation : `page.clock.install()` laisse le temps s'écouler ;
+  `clock.pauseAt()` puis `clock.runFor(16)` image par image. Les
+  animations CSS n'obéissent pas à cette horloge : les figer par
+  `document.getAnimations()` (pause, `currentTime`). Les images par
+  seconde en rendu logiciel varient d'un passage à l'autre : répéter.
+- LCP et fondus : un élément peint d'abord à l'opacité 0 n'est pas compté
+  par Chrome ; comparer les chiffres d'une version à l'autre en regardant
+  quel élément est compté.
 - Couleurs claires : `.lien`, `.rubrique`, `.bouton` sont dans
   `@layer components` ; une utilitaire `!important` (`!text-ivoire/80`)
   l'emporte sur toute règle non `!important`, même hors couche : rendre la

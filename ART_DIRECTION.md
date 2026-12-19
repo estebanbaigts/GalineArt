@@ -40,6 +40,35 @@ centre (`rgb(64 60 54)`, sur le noir `#0c0b0a`) et de 0,059 au plus clair,
 du côté de la lampe : le nom reste à 7,8:1 au moins, et le sous-titre
 gris, hors de la lumière, à 5,5:1.
 
+## Arrivée d'une œuvre : « La matière prend forme. La lumière lui donne vie. »
+
+Le langage de toutes les animations d'œuvres (19 décembre 2026), d'après
+la signature, donnée par l'utilisateur comme inspiration, et sa demande :
+mieux montrer « les toiles en noir sur un fond où l'on voit bien les bords
+et les reliefs ». Galerie, page d'une œuvre, page L'artiste, Sur mesure :
+
+1. **La matière prend forme** : l'œuvre est déjà là, éteinte (sa photo
+   assombrie à 10 %, jamais éclaircie). Sur un mur clair, sa silhouette se
+   détache et son **ombre se forme sur le mur** en 1,1 s : une ombre de
+   contact serrée, puis l'ombre portée d'une lumière venue d'en haut à
+   gauche (celle de l'ouverture). On lit les bords et l'épaisseur de la
+   toile avant sa surface ; l'ombre suit la forme exacte de la photo
+   (disque d'un tondo, deux toiles d'un diptyque).
+2. **La lumière lui donne vie** : une lumière traverse la surface, à
+   vitesse constante, en 2 s, par un bord doux. Là où elle est passée, la
+   photo est intacte ; devant elle, encore éteinte. Elle vient d'en haut à
+   gauche ou, d'une œuvre voisine, du côté où l'on avance.
+3. **État final** : la photographie telle quelle (ni filtre ni masque),
+   son ombre sur le mur clair, et autour d'elle une flaque de lumière **sur
+   le mur** (à peine plus claire que la craie, ou 4,5 % d'ivoire sur le mur
+   sombre). Jamais de lumière sur l'œuvre.
+
+Plus aucun fondu d'opacité sur une photo d'œuvre : sur un mur clair, une
+toile noire à demi transparente se mélange à la craie, donc s'éclaircit
+(du gris) ; c'est une lumière ajoutée. Les apparitions assombrissent ou
+découvrent, elles n'éclaircissent jamais. Mouvement réduit et sans
+JavaScript : l'état final d'emblée.
+
 ## Palette
 
 | Rôle | Couleur | Usage |
@@ -54,7 +83,8 @@ gris, hors de la lumière, à 5,5:1.
 Le bleu profond et les nuances froides ne sont pas une couleur de
 l'interface : ils arrivent avec *Nuit sombre*, *Nuit d'hiver*, *Éclat
 nocturne*. Aucun dégradé décoratif : les seuls dégradés sont des lumières
-(tache du projecteur, faisceau dans la brume, voiles des salles).
+(tache du projecteur, faisceau dans la brume, bord de la lumière qui
+traverse les œuvres, flaques de lumière sur les murs).
 
 ## Typographie
 
@@ -154,15 +184,17 @@ l'état final (ovale et faisceau) est posé d'emblée, pas de passage.
 Une scène fixe à l'écran pendant que l'on défile. À droite, une grande
 **fenêtre** sur la surface d'une œuvre, en gros plan (× 2 au plus : jamais
 plus de 2 pixels d'écran par pixel de photo, voir limites). À gauche, le
-nom de la matière en grand italique, l'œuvre d'où vient le détail, et un
+nom de la matière en grand, l'œuvre d'où vient le détail, et un
 **plan de situation** (l'œuvre entière, le cadre du gros plan).
 
 - Le défilement fait glisser la caméra sur la surface (exploration).
 - Le pointeur porte la lumière : là où il est, la photo est intacte ;
   autour, une pénombre légère (− 38 %). Au repos, la lumière dérive
   lentement ; sur écran tactile, elle suit le défilement.
-- Passage d'un détail à l'autre : le suivant est **révélé par la lumière**
-  (cercle qui s'ouvre depuis la position du faisceau).
+- Passage d'un détail à l'autre : le suivant est **révélé par la lumière**,
+  qui s'étend depuis la position du faisceau par un bord doux (jusqu'au
+  19 décembre 2026, un cercle à bord net, comme un emporte-pièce). Le nom
+  du détail précédent s'efface avant que le suivant paraisse.
 - Quatre détails, quatre palettes : feuille d'or (*Horizon d'or*, à la
   place de *L'origine du cercle*, vendue),
   noir et or (*Feu d'intérieur*), noir brillant sur noir mat (*Cercle
@@ -180,9 +212,12 @@ choisie à l'œil : une œuvre a un mur clair si au moins un tiers de sa
 surface est presque noir (luminance relative < 0,02 ; le fond du site est
 à 0,004), soit 10 œuvres sur 15 (`content/murs.ts`, testé). Une salle est
 claire si l'une de ses œuvres l'est ; des salles claires consécutives
-forment une séquence : fondu du noir au jour, retour au noir après ; le
-voile qui attend la lumière prend la couleur du mur, la navigation
-s'inverse au-dessus. La page de ces œuvres et leur exploration plein
+forment une séquence : fondu du noir au jour, retour au noir après ; la
+navigation s'inverse au-dessus. Chaque salle s'éclaire une fois, à
+l'approche : l'œuvre éteinte, son ombre qui se forme, la lumière qui la
+traverse (voir « Arrivée d'une œuvre »), la flaque sur le mur, puis le
+cartel ; dans une salle à deux œuvres, la seconde un tiers de seconde
+après la première. La page de ces œuvres et leur exploration plein
 écran sont claires aussi (lumière d'exploration éteinte au départ : la
 pénombre assombrirait le mur). Au clic : page de l'œuvre (photo,
 dimensions, matériaux, description, prix, contact) ; d'une œuvre à sa
@@ -204,7 +239,10 @@ face au regard : l'œuvre n'est jamais vue de biais. Au survol, c'est le
 regard qui bouge (± 34 cm) : les murs fuient autrement, l'œuvre reste de
 face. Libellée partout « Visualisation d'ambiance, non contractuelle » ;
 la légende donne les mesures de la pièce et précise qu'il ne s'agit pas
-d'une installation réalisée.
+d'une installation réalisée. Une œuvre que l'on accroche paraît éteinte,
+son ombre se forme sur le mur, puis la lumière de la pièce monte sur elle
+(1,2 s ; avant, un fondu d'opacité qui la faisait passer par le gris du
+mur).
 
 ### Scène 05 — L'artiste (construite le 18 décembre 2026)
 
@@ -224,7 +262,8 @@ commander des toiles uniques sur mesure, dans la couleur de votre intérieur
 et de votre choix. » Publics nommés, chacun menant au formulaire avec
 l'objet qui lui correspond ; formats à l'échelle, les diptyques dessinés en
 deux toiles ; lien vers la visualisation d'ambiance ; téléphone,
-Instagram.
+Instagram. Le *Tondo doré aux arcs striés* arrive comme dans la galerie :
+éteint, son ombre sur le mur, puis la lumière fait paraître l'or.
 
 ## Interactions et transitions (résumé)
 
@@ -234,10 +273,13 @@ Instagram.
 | Pointeur | parallaxe de caméra (ouverture), lumière sur la matière |
 | Défilement | caméra qui avance (passage), exploration (matière), salles qui s'éclairent (galerie) |
 | Clic sur une œuvre | page de l'œuvre ; clic sur la photo : exploration plein écran |
+| Arrivée d'une œuvre | éteinte ; sur mur clair, son ombre se forme ; puis la lumière la traverse (2,2 s) |
 | Œuvre voisine | la lumière entre par la droite (suivante) ou par la gauche (précédente) |
 | Salles claires | fondu du noir au jour sur 24 svh, et retour |
 | Visualisation d'ambiance | pointeur : le regard se déplace, la pièce fuit autrement, l'œuvre reste de face |
 | Clavier | tous les liens, flèches entre œuvres, exploration complète |
 
-Durées : 0,6 à 1,6 s pour une révélation, 3,5 s pour l'ouverture complète ;
-courbes douces (`power2`), jamais de rebond.
+Durées : 2,2 s pour l'arrivée d'une œuvre (ombre en 1,1 s, traversée de
+la lumière en 2 s), 1,2 s pour une œuvre accrochée dans la visualisation,
+3,5 s pour l'ouverture complète ; courbes douces (`power2`), lumière à
+vitesse constante, jamais de rebond.
