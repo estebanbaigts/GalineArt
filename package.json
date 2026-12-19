@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
     "oeuvres": "node scripts/prepare-oeuvres.ts",
+    "icones": "node scripts/icones.ts",
     "test": "vitest run"
   },
   "dependencies": {

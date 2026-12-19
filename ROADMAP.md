@@ -115,6 +115,12 @@ son univers, son travail et qui elle est. »
       proposer : simplifier la navigation (« Accueil » redondant avec le
       nom du site, « Architecture » peu parlant).
 
+- [x] « Une photo ou un logo pour le site dans la barre de recherche ; le
+      site doit juste s'appeler Galine Art » : onglet « Galine Art »
+      (« Contact · Galine Art » sur les autres pages), icône tirée de la
+      photo de *Tondo doré aux arcs striés*, nom déclaré aux moteurs de
+      recherche sur l'accueil.
+
 ## Phase 5 — validation
 
 Fidélité, proportions, responsive (360 → 2560 px), performances sur

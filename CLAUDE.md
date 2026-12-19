@@ -153,6 +153,13 @@ Fournies par l'artiste (PDF, hors dépôt) :
   rubrique ou une aide, se demander si un visiteur quelconque en a
   besoin. Textes retirés listés dans `KNOWN_LIMITATIONS.md` (« Site
   allégé »).
+- **Nom dans l'onglet : « Galine Art »** (19 décembre 2026, « ça doit
+  juste être Galine Art ») : `site.nomCourt` ; « Page · Galine Art » hors
+  de l'accueil. La navigation garde « Galine Art Concept ». **Icône** :
+  photo de *Tondo doré aux arcs striés*, seulement réduite
+  (`npm run icones`, `scripts/icones.ts` → `app/icon1.png`, `icon2.png`,
+  `apple-icon.png`) ; l'utilisateur avait laissé le choix entre une photo
+  et un logo.
 
 ## Audit des photographies (résumé)
 
@@ -555,6 +562,7 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 ```bash
 npm install
 npm run oeuvres    # régénère les images des œuvres (long)
+npm run icones     # icônes du site, d'après la photo d'un tondo (après oeuvres)
 npm run dev        # http://localhost:3000
 npm run build      # export statique dans out/
 npm run lint && npm run typecheck && npm test

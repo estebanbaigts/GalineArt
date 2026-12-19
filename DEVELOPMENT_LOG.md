@@ -425,3 +425,23 @@ la signature, « La matière prend forme. La lumière lui donne vie. »
 - Au passage, espaces ordinaires devant « : » (un deux-points se
   retrouvait en début de ligne, n° 48) remplacés par des espaces
   insécables.
+
+## 19 décembre 2026 — nom et icône de l'onglet
+
+- Demande, avant la mise en ligne : « une photo ou un logo pour le site
+  dans la barre de recherche », et le nom « juste Galine Art ».
+- Onglet : « Galine Art » sur l'accueil (« Galine Art Concept · Galine »
+  avant), « Contact · Galine Art » ailleurs, pour qu'on reconnaisse
+  encore la page ; même nom pour le partage (`og:site_name`), le nom
+  d'application et, sur l'accueil, la déclaration aux moteurs de
+  recherche (schema.org `WebSite`). La navigation garde le nom complet.
+- Icône : cinq tondos et un monogramme « G » en Marcellus comparés dans
+  de fausses barres d'onglets, claire et sombre. Les tondos noirs
+  disparaissent sur fond sombre ; le monogramme est net mais générique.
+  Retenu : *Tondo doré aux arcs striés*, lisible sur les deux fonds et
+  tiré d'une œuvre. La photo détourée est seulement réduite (32, 192 et
+  180 px, cette dernière sur le noir du site pour l'iPhone) par
+  `npm run icones`.
+- Vérifié sur un export construit avec le chemin `/GalineArt` : liens
+  des icônes préfixés, trois icônes servies (200, image/png), titres
+  des pages, aucune erreur.

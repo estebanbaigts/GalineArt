@@ -44,6 +44,7 @@ components/
 content/                 données : œuvres, accrochage, murs clairs, matière, ambiance, artiste, site
 lib/                     photos (srcset, échelle), schéma du formulaire
 scripts/prepare-oeuvres.ts   images des œuvres
+scripts/icones.ts            icônes (app/icon1.png, icon2.png, apple-icon.png) d'après la photo d'un tondo
 worker/                  Worker Cloudflare du formulaire
 docs/                    audits
 ```

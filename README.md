@@ -20,7 +20,13 @@ npm run lint
 npm run typecheck  # site + Worker du formulaire
 npm test           # formulaire, Worker, matières, murs, cadrage, scène Matière, extraits, salle 3D
 npm run oeuvres    # régénère les images des œuvres (plusieurs minutes)
+npm run icones     # icônes de l'onglet et de l'écran d'accueil (après oeuvres)
 ```
+
+Nom dans l'onglet et les résultats de recherche : « Galine Art »
+(`site.nomCourt`) ; la navigation garde « Galine Art Concept ». Icône : la
+photographie de *Tondo doré aux arcs striés*, seulement réduite
+(`scripts/icones.ts`).
 
 ## Publication
 

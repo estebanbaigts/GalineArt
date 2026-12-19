@@ -135,6 +135,17 @@ plusieurs textes ont été retirés des pages ; ils ne sont pas perdus :
   la ligne des matériaux et de la palette ;
 - pied de page : plus de liens vers les rubriques.
 
+## Nom et icône du site
+
+- Google n'affiche le nom d'un site (« Galine Art », déclaré sur
+  l'accueil) que pour un site à la racine d'un domaine ou d'un
+  sous-domaine : sous `estebanbaigts.github.io/GalineArt`, il montrera
+  l'adresse. Avec le domaine de l'artiste, rien à changer.
+- L'icône n'apparaît dans les résultats de Google qu'une fois le site
+  exploré de nouveau ; les navigateurs la prennent tout de suite.
+- Pas de `favicon.ico` : la racine de `github.io` n'est pas au site ; les
+  navigateurs suivent les balises `<link rel="icon">` des pages.
+
 ## Technique
 
 - **Ouverture 3D** : si Three.js et la police du titre ne sont pas prêts en 1,6 s,

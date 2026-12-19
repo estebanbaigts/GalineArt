@@ -29,11 +29,14 @@ const texte = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.nom} · Galine`, template: `%s · ${site.nom}` },
+  // Onglet : « Galine Art » sur l'accueil, « Contact · Galine Art » ailleurs.
+  // Icônes : app/icon1.png, icon2.png, apple-icon.png (npm run icones).
+  title: { default: site.nomCourt, template: `%s · ${site.nomCourt}` },
+  applicationName: site.nomCourt,
   description: site.description,
   authors: [{ name: `${site.artiste} (${site.signatureArtiste})` }],
   formatDetection: { telephone: false },
-  openGraph: { type: 'website', locale: 'fr_FR', siteName: site.nom },
+  openGraph: { type: 'website', locale: 'fr_FR', siteName: site.nomCourt },
 };
 
 export const viewport: Viewport = {

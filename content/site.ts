@@ -9,6 +9,12 @@
  */
 export const site = {
   nom: 'Galine Art Concept',
+  /**
+   * Nom dans l'onglet du navigateur, les favoris et les résultats de
+   * recherche : « Galine Art », à la demande de l'utilisateur
+   * (19 décembre 2026). La navigation garde le nom complet.
+   */
+  nomCourt: 'Galine Art',
   artiste: 'Martine Galhaut',
   signatureArtiste: 'Galine',
   signature: 'La matière prend forme. La lumière lui donne vie.',
