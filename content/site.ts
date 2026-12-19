@@ -18,7 +18,8 @@ export const site = {
   artiste: 'Martine Galhaut',
   signatureArtiste: 'Galine',
   signature: 'La matière prend forme. La lumière lui donne vie.',
-  sousTitre: 'Œuvres originales et créations texturées de Martine Galhaut.',
+  /** Sans le nom de l'artiste, réservé à « Qui suis-je ? » (19 décembre 2026). */
+  sousTitre: 'Œuvres originales et créations texturées.',
   description:
     'Œuvres originales et créations texturées de Martine Galhaut, dite Galine. Créations sur mesure pour les projets d’architecture intérieure.',
   /** Adresse publique du site, pour les liens de partage. */
