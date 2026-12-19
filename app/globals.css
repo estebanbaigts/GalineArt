@@ -1989,6 +1989,550 @@ textarea.formulaire-champ {
 }
 
 /*
+  Écrire à Galine (MAQUETTE du contact, /maquette/contact/,
+  components/contact/Lettre.tsx) : une lettre sur une feuille claire, et à
+  côté un mur où l'œuvre choisie et la toile demandée sont à l'échelle d'une
+  porte. Préfixe lettre- (.contact et .formulaire- sont à la page Contact
+  actuelle ; --lampe est à l'ouverture).
+*/
+.lettre-page {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 8rem 1.25rem 16svh;
+}
+
+.lettre-entete {
+  display: grid;
+  gap: 2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+/* minmax(0, …) : sans quoi la frise (une ligne d'images qui défile)
+   imposerait sa largeur à la feuille. */
+.lettre {
+  --lettre-erreur: #a3402a;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .lettre-page {
+    padding: 9rem clamp(1.25rem, 3vw, 3rem) 16svh;
+  }
+
+  .lettre-entete,
+  .lettre {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .lettre-entete {
+    align-items: end;
+  }
+
+  .lettre-feuille--haut {
+    grid-area: 1 / 1 / 2 / 2;
+  }
+
+  .lettre-feuille--bas {
+    grid-area: 2 / 1 / 3 / 2;
+  }
+
+  .lettre-mur {
+    grid-area: 1 / 2 / 3 / 3;
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+  }
+}
+
+/* La feuille : craie, un peu plus claire en haut à gauche, d'où vient la
+   lumière de l'ouverture. */
+.lettre-feuille {
+  position: relative;
+  padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.75rem);
+  background: var(--color-craie);
+  color: var(--color-encre);
+}
+
+.lettre-feuille--haut {
+  padding-bottom: 0.5rem;
+  background: radial-gradient(ellipse 95% 75% at 12% 0%, #efebe4, var(--color-craie) 70%);
+}
+
+.lettre-feuille--bas {
+  padding-top: 0.5rem;
+  background: linear-gradient(var(--color-craie) 40%, #ded8cd);
+}
+
+.lettre-feuille ::selection {
+  background: rgb(26 23 20 / 0.15);
+  color: var(--color-encre);
+}
+
+.lettre-feuille :focus-visible {
+  outline-color: var(--color-encre);
+}
+
+.lettre-feuille .lien {
+  color: var(--color-encre);
+}
+
+.lettre-feuille .lien::after {
+  background: var(--color-encre);
+}
+
+.lettre-feuille .bouton {
+  border-color: rgb(26 23 20 / 0.35);
+  color: var(--color-encre);
+}
+
+.lettre-feuille .bouton:hover {
+  border-color: var(--color-encre);
+  background: rgb(26 23 20 / 0.04);
+}
+
+.lettre-bouton[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: progress;
+}
+
+.lettre-salut {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  line-height: 1.1;
+}
+
+/* Chaque ligne de la lettre ; celle où l'on écrit est un peu plus éclairée. */
+.lettre-ligne {
+  position: relative;
+  padding-block: 1.1rem;
+}
+
+.lettre-ligne::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -2rem;
+  background: radial-gradient(closest-side, rgb(255 253 248 / 0.75), rgb(255 253 248 / 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.1s var(--ease-lent);
+}
+
+.lettre-ligne:focus-within::before {
+  opacity: 1;
+}
+
+.lettre-ligne > * {
+  position: relative;
+}
+
+.lettre-ligne fieldset {
+  min-width: 0;
+}
+
+.lettre-amorce {
+  display: block;
+  margin-bottom: 0.7rem;
+  padding: 0;
+  font-size: 1.05rem;
+  color: var(--color-schiste);
+}
+
+.lettre-facultatif {
+  font-size: 0.85em;
+}
+
+/* L'objet, choisi en mots dans la phrase. */
+.lettre-mots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.lettre-mot {
+  position: relative;
+}
+
+/* Au-dessus de l'image ou du mot : tout le choix est cliquable. */
+.lettre-radio {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lettre-mot span {
+  display: inline-block;
+  padding-block: 0.4rem 0.2rem;
+  border-bottom: 1px solid rgb(26 23 20 / 0.2);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  color: var(--color-schiste);
+  transition:
+    color 0.4s var(--ease-lent),
+    border-color 0.4s var(--ease-lent);
+}
+
+.lettre-mot:hover span {
+  color: var(--color-encre);
+}
+
+.lettre-mot input:checked + span {
+  border-bottom-color: var(--color-encre);
+  color: var(--color-encre);
+}
+
+.lettre-mot input:focus-visible + span {
+  outline: 1px solid var(--color-encre);
+  outline-offset: 4px;
+}
+
+.lettre-mots[data-invalide] .lettre-mot span {
+  border-bottom-color: var(--lettre-erreur);
+}
+
+/* L'œuvre, choisie par son image : la frise, à l'échelle (--h : hauteur en px). */
+.lettre-frise {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-inline: -0.25rem;
+  padding: 0.75rem 0.25rem 1rem;
+  overflow-x: auto;
+  scrollbar-color: rgb(26 23 20 / 0.25) transparent;
+  scrollbar-width: thin;
+}
+
+.lettre-aucune {
+  flex: none;
+  max-width: 8.5rem;
+}
+
+.lettre-aucune span {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.lettre-vignette {
+  position: relative;
+  flex: none;
+  display: block;
+  padding-bottom: 0.6rem;
+  cursor: pointer;
+}
+
+.lettre-vignette img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: calc(var(--h) * 1px);
+  filter: drop-shadow(0 1px 1.5px rgb(26 23 20 / 0.35));
+}
+
+.lettre-vignette::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--color-encre);
+  scale: 0 1;
+  transition: scale 0.5s var(--ease-lent);
+}
+
+.lettre-vignette:hover::after {
+  scale: 0.35 1;
+}
+
+.lettre-vignette:has(input:checked)::after {
+  scale: 1 1;
+}
+
+.lettre-vignette:has(input:focus-visible) {
+  outline: 1px solid var(--color-encre);
+  outline-offset: 4px;
+}
+
+.lettre-choisie {
+  min-height: 1.6em;
+  font-size: 0.95rem;
+  color: var(--color-schiste);
+}
+
+/* Champs : un filet, comme une ligne d'écriture. */
+.lettre-champ {
+  min-height: 44px;
+  padding: 0.4rem 0;
+  border: 0;
+  border-bottom: 1px solid rgb(26 23 20 / 0.3);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 1.05rem;
+  transition: border-color 0.4s var(--ease-lent);
+}
+
+.lettre-champ::placeholder {
+  color: rgb(94 90 83 / 0.75);
+}
+
+.lettre-champ:hover {
+  border-bottom-color: rgb(26 23 20 / 0.55);
+}
+
+.lettre-champ:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-encre);
+  box-shadow: 0 1px 0 var(--color-encre);
+}
+
+.lettre-champ[aria-invalid="true"] {
+  border-bottom-color: var(--lettre-erreur);
+}
+
+.lettre-dimensions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  font-size: 1.1rem;
+}
+
+.lettre-nombre {
+  width: 4.5ch;
+  text-align: center;
+}
+
+/* Le message, sur des lignes qui défilent avec le texte. */
+.lettre-message {
+  display: block;
+  width: 100%;
+  min-height: calc(2rem * 7);
+  padding: 0;
+  border-bottom: 0;
+  background-image: repeating-linear-gradient(transparent 0 calc(2rem - 1px), rgb(26 23 20 / 0.16) calc(2rem - 1px) 2rem);
+  background-attachment: local;
+  line-height: 2rem;
+  resize: vertical;
+}
+
+.lettre-message:focus-visible {
+  box-shadow: none;
+}
+
+.lettre-reponse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.lettre-reponse .lettre-amorce {
+  margin-bottom: 0;
+}
+
+.lettre-reponse input {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.lettre-signature {
+  width: min(100%, 22rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+}
+
+.lettre-erreur {
+  margin-top: 0.5rem;
+  font-size: 14px;
+  color: var(--lettre-erreur);
+}
+
+.lettre-envoi {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-block: 2rem 0.5rem;
+  border-top: 1px solid rgb(26 23 20 / 0.14);
+}
+
+.lettre-avis {
+  max-width: 54ch;
+  font-size: 15px;
+  color: var(--color-schiste);
+}
+
+.lettre-alerte {
+  padding: 0.75rem 1rem;
+  border-left: 1px solid var(--lettre-erreur);
+  font-size: 15px;
+  color: var(--color-schiste);
+}
+
+.lettre-statut:empty {
+  display: none;
+}
+
+.lettre-statut {
+  font-size: 15px;
+}
+
+/* Lettre partie (seulement si le Worker l'a confirmé) : la lumière passe sur la feuille. */
+.lettre-partie {
+  scroll-margin-top: 6.5rem;
+  overflow: hidden;
+  padding-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.lettre-partie::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(255 253 248 / 0), rgb(255 253 248 / 0.8), rgb(255 253 248 / 0)) no-repeat;
+  background-size: 100% 45%;
+  pointer-events: none;
+  animation: lettre-lumiere 1.8s var(--ease-lent) both;
+}
+
+@keyframes lettre-lumiere {
+  from {
+    background-position: 0 -120%;
+  }
+
+  to {
+    background-position: 0 220%;
+  }
+}
+
+/* Le mur : craie pour les toiles sombres (et à vide), sombre pour les ors.
+   --ratio : largeur / hauteur du mur ; --total-cm : sa largeur en cm. Un
+   centimètre à l'écran (--unite-ombre, pour l'ombre des œuvres) se déduit
+   de la largeur du cadre (unités de conteneur). */
+.lettre-mur {
+  margin: 0;
+  --mur: #e0dacf;
+  --mur-trait: rgb(26 23 20 / 0.45);
+  --mur-lumiere: rgb(255 252 246 / 0.4);
+}
+
+.lettre-mur:not([data-clair]) {
+  --mur: #1b1815;
+  --mur-trait: rgb(236 231 222 / 0.35);
+  --mur-lumiere: rgb(236 221 198 / 0.07);
+}
+
+.lettre-mur-cadre {
+  --unite-ombre: calc(100cqw / var(--total-cm));
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, calc(62svh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  margin-inline: auto;
+  background-color: var(--mur);
+  box-shadow: inset 0 -1px 0 var(--mur-trait);
+  transition: background-color 0.8s var(--ease-lent);
+}
+
+.lettre-mur-cadre::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 60% at 55% 38%, var(--mur-lumiere), transparent 75%);
+  pointer-events: none;
+}
+
+/* Sélecteur plus précis que [data-porteur] (position: relative, bloc
+   « Lumière des œuvres », plus bas) : l'œuvre est placée sur le mur. */
+.lettre-mur-cadre > :is(.lettre-porte, .lettre-toile, .lettre-mur-oeuvre) {
+  position: absolute;
+}
+
+.lettre-porte {
+  border: 1px solid var(--mur-trait);
+  border-bottom: 0;
+}
+
+.lettre-toile {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--mur-trait);
+  font-size: clamp(10px, 2.8cqw, 13px);
+  color: var(--color-schiste);
+}
+
+.lettre-mur:not([data-clair]) .lettre-toile {
+  color: var(--color-pierre);
+}
+
+.lettre-mur-oeuvre :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lettre-legende {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  font-size: 14px;
+  color: var(--color-pierre);
+}
+
+.lettre-legende-titre {
+  font-size: 1.35rem;
+  color: var(--color-ivoire);
+}
+
+/* Téléphone et tablette : le mur s'insère dans la feuille, sous le choix de
+   l'œuvre, seulement quand il a quelque chose à montrer. */
+@media (max-width: 1023px) {
+  .lettre-mur {
+    padding: 0.5rem clamp(1.25rem, 4vw, 3.75rem) 1.5rem;
+    background: var(--color-craie);
+  }
+
+  .lettre-mur[data-vide] {
+    display: none;
+  }
+
+  .lettre-mur-cadre {
+    width: min(100%, calc(46svh * var(--ratio)));
+  }
+
+  .lettre-legende {
+    color: var(--color-schiste);
+  }
+
+  .lettre-legende-titre {
+    color: var(--color-encre);
+  }
+
+  .lettre-mur .lien {
+    color: var(--color-encre);
+  }
+
+  .lettre-mur .lien::after {
+    background: var(--color-encre);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lettre-ligne::before,
+  .lettre-mur-cadre {
+    transition: none;
+  }
+
+  .lettre-partie::after {
+    display: none;
+  }
+}
+
+/*
   Ouverture : états de départ de l'intro, posés en CSS pour éviter que le
   contenu s'affiche une fraction de seconde avant l'animation.
   Uniquement avec JavaScript (classe .js) et sans « mouvement réduit ».
@@ -2039,7 +2583,7 @@ textarea.formulaire-champ {
   scale: var(--echelle-arrivee, none);
 }
 
-:is(.galerie-clair, .fiche--clair, .mineral) [data-porteur] {
+:is(.galerie-clair, .fiche--clair, .mineral, .lettre-mur[data-clair]) [data-porteur] {
   filter:
     drop-shadow(0 calc(var(--unite-ombre) * 0.18 * var(--ombre, 1)) calc(var(--unite-ombre) * 0.35) rgb(26 23 20 / calc(0.32 * var(--ombre, 1))))
     drop-shadow(

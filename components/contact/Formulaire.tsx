@@ -12,29 +12,20 @@ import {
   type ContactSaisie,
   type Objet,
 } from '@/lib/contact-schema';
+import { envoyerAuWorker, ERREURS, lireAdresse, mailto as preparer, VIDE, type Valeurs } from './envoi';
 
 type Champ = keyof ContactSaisie;
-type Valeurs = { objet: Objet | ''; nom: string; email: string; oeuvre: string; dimensions: string; message: string };
 type Etat =
   | { type: 'repos' }
   | { type: 'envoi' }
   | { type: 'envoye'; email: string }
   | { type: 'erreur'; code: string };
 
-const VIDE: Valeurs = { objet: '', nom: '', email: '', oeuvre: '', dimensions: '', message: '' };
 const ORDRE: Champ[] = ['objet', 'oeuvre', 'dimensions', 'nom', 'email', 'message'];
-const DELAI_MAX_MS = 15_000;
 
 const ENDPOINT = site.contactEndpoint;
 const EMAIL = site.contactEmail;
-
-const ERREURS: Record<string, string> = {
-  rate: 'Plusieurs messages viennent de partir depuis votre connexion. Patientez une minute avant de réessayer.',
-  spam: 'L’envoi a été bloqué par la protection contre les robots.',
-  invalid: 'Certains champs n’ont pas été acceptés. Vérifiez-les, puis réessayez.',
-  unavailable: 'L’envoi en ligne est momentanément indisponible.',
-  network: 'La connexion n’a pas abouti.',
-};
+const mailto = (v: Valeurs) => preparer(EMAIL, v);
 
 /**
  * Formulaire de contact.
@@ -63,12 +54,7 @@ export function Formulaire() {
   // Horodatage d'affichage et pré-remplissage depuis l'adresse de la page.
   useEffect(() => {
     affichage.current = Date.now();
-    const q = new URLSearchParams(window.location.search);
-    const objet = q.get('objet');
-    const oeuvre = q.get('oeuvre');
-    const prerempli: Partial<Valeurs> = {};
-    if (objet && objet in objets) prerempli.objet = objet as Objet;
-    if (oeuvre && oeuvres.some((o) => o.slug === oeuvre)) prerempli.oeuvre = oeuvre;
+    const prerempli = lireAdresse(window.location.search);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture unique de l'adresse au montage
     if (Object.keys(prerempli).length) setValeurs((v) => ({ ...v, ...prerempli }));
   }, []);
@@ -112,31 +98,8 @@ export function Formulaire() {
 
     setEtat({ type: 'envoi' });
     if (Date.now() - affichage.current > 23 * 3600_000) affichage.current = Date.now() - DELAI_MIN_MS;
-    const attente = DELAI_MIN_MS - (Date.now() - affichage.current);
-    if (attente > 0) await new Promise((r) => setTimeout(r, attente));
-
-    const controle = new AbortController();
-    const minuterie = setTimeout(() => controle.abort(), DELAI_MAX_MS);
-    let code = 'network';
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...valeurs, site_web: piege, t: affichage.current }),
-        signal: controle.signal,
-      });
-      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-      if (res.ok && data?.ok === true) {
-        setEtat({ type: 'envoye', email: valeurs.email.trim() });
-        return;
-      }
-      code = data?.error ?? 'unavailable';
-    } catch {
-      code = 'network';
-    } finally {
-      clearTimeout(minuterie);
-    }
-    setEtat({ type: 'erreur', code });
+    const code = await envoyerAuWorker(ENDPOINT, valeurs, { piege, affichage: affichage.current, delaiMin: DELAI_MIN_MS });
+    setEtat(code === null ? { type: 'envoye', email: valeurs.email.trim() } : { type: 'erreur', code });
   }
 
   const recommencer = () => {
@@ -367,18 +330,4 @@ function Erreur({ champ, erreurs }: { champ: Champ; erreurs: Partial<Record<Cham
       {erreurs[champ]}
     </p>
   );
-}
-
-/** E-mail prêt à partir depuis la messagerie du visiteur, avec ses réponses. */
-function mailto(v: Valeurs) {
-  const oeuvre = oeuvres.find((o) => o.slug === v.oeuvre)?.titre;
-  const objet = `${v.objet ? objets[v.objet] : 'Demande'}${oeuvre ? ` : ${oeuvre}` : ''}`;
-  const corps = [
-    v.nom && `Nom : ${v.nom}`,
-    v.dimensions && `Dimensions souhaitées : ${v.dimensions}`,
-    v.message && `\n${v.message.slice(0, 1500)}`,
-  ]
-    .filter(Boolean)
-    .join('\n');
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
 }

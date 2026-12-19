@@ -74,7 +74,7 @@ function useRubrique(): Cle {
   if (chemin.startsWith('/architecture')) return 'architecture';
   if (chemin.startsWith('/qui-suis-je') || chemin.startsWith('/artiste')) return 'qui-suis-je';
   if (chemin.startsWith('/sur-mesure')) return 'sur-mesure';
-  if (chemin.startsWith('/contact')) return 'contact';
+  if (chemin.startsWith('/contact') || chemin.startsWith('/maquette/contact')) return 'contact';
   return 'accueil';
 }
 
