@@ -442,11 +442,17 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   (lettre sur `/contact/` : axe, clavier, copie,
                   préremplissage, mobile, mouvement réduit ; redirection
                   de la maquette ; « Galhaut » absent des autres pages).
+                  **Publiés** avec l'accueil ci-dessous.
             - [x] accueil sans la matière : de l'ouverture à la galerie
                   par un fondu au noir et un glissé ; vérifié en local
                   (bureau, mobile, clavier, mouvement réduit, sans
                   WebGL, sans JS, retour d'une œuvre) ; vidéos montrées
-                  (« ok parfait continue »).
+                  (« ok parfait continue »). **Publié** (« Mettre en
+                  ligne » ; avance rapide de `main` jusqu'à 3546796) et
+                  vérifié en ligne (mêmes contrôles qu'en local, lettre
+                  sur `/contact/`, icônes « Ga » servies, « Galhaut »
+                  seulement dans « Qui suis-je ? », aucune erreur ni
+                  requête en échec).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus

@@ -454,3 +454,19 @@ Export statique servi compressé, Chromium (rendu logiciel) :
   s'allume, projecteur après projecteur ; retour à l'ouverture. Aucune
   erreur ni requête en échec. « Qui suis-je ? » (gros plan) inchangée ;
   lint, types, 43 tests, build.
+
+## Publication du 19 décembre 2026 (accueil, contact, monogramme) — en ligne
+
+Avance rapide de `main` jusqu'à 3546796 ; workflow de publication réussi
+(build, deploy). Sur https://estebanbaigts.github.io/GalineArt/ :
+
+- accueil : mêmes contrôles qu'en local, mêmes résultats (glissé de 120
+  à 1520 px, retour en haut, lien « Entrer dans la galerie », retour
+  d'une œuvre, mouvement réduit, sans WebGL, sans JavaScript, iPhone 13
+  sans débordement) ;
+- `/contact/` est la lettre ; `/maquette/contact/` y renvoie ; titres
+  « Page · Galine Art » ; pied de page « Galine Art » partout ;
+  « Galhaut » seulement dans « Qui suis-je ? » ; les trois icônes
+  servies sont celles du monogramme (mêmes empreintes que les fichiers
+  du dépôt) ;
+- aucune erreur, aucune requête en échec ni réponse ≥ 400.
