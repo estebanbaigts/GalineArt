@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { arrivee, photoDe, photoPrete, rendre, type Source } from './lumiere';
 import { CLE_SENS, type Sens } from './NavigationClavier';
 
 gsap.registerPlugin(useGSAP);
@@ -20,22 +21,17 @@ function lireSens(): Sens | null {
 }
 
 /**
- * Arrivée d'une œuvre : la lumière monte sur la photographie.
- * Un voile noir se lève (la photo n'est jamais filtrée) et l'œuvre recule
- * très légèrement, comme une caméra qui se pose. Venue d'une œuvre voisine,
- * la lumière entre du côté où l'on avance : par la droite vers la suivante,
- * par la gauche vers la précédente (le voile s'efface derrière un bord
- * doux qui traverse l'œuvre). Rien avec « mouvement réduit ».
+ * Arrivée d'une œuvre sur sa page : la matière prend forme, la lumière lui
+ * donne vie (components/oeuvre/lumiere.ts). L'œuvre est là, éteinte ; sur
+ * un mur clair, son ombre se forme sur le mur ; puis la lumière traverse sa
+ * surface et se pose sur le mur autour d'elle. La lumière vient d'en haut à
+ * gauche, ou, venue d'une œuvre voisine, du côté où l'on avance : par la
+ * droite vers la suivante, par la gauche vers la précédente. L'œuvre recule
+ * très légèrement, comme une caméra qui se pose (--echelle-arrivee, dont
+ * l'état de départ est dans globals.css). La photographie n'est jamais
+ * éclaircie et finit intacte. Rien avec « mouvement réduit ».
  */
-export function Apparition({
-  children,
-  rond,
-  className,
-}: {
-  children: React.ReactNode;
-  rond: boolean;
-  className?: string;
-}) {
+export function Apparition({ children, className }: { children: React.ReactNode; className?: string }) {
   const racine = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -44,28 +40,34 @@ export function Apparition({
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const q = gsap.utils.selector(racine);
-        const voile = q('[data-voile]')[0] as HTMLElement | undefined;
+        const porteur = q('[data-porteur]')[0] as HTMLElement | undefined;
+        if (!porteur) return;
         const sens = lireSens();
-        if (voile && sens) {
-          // Bord de lumière : de -45 % (voile entier) à 100 % (voile effacé).
-          voile.dataset.sens = sens;
-          gsap.fromTo(
-            voile,
-            { '--balayage': '-45%' },
+        const source: Source = sens === 'suivante' ? 'droite' : sens === 'precedente' ? 'gauche' : 'haut-gauche';
+        let vivant = true;
+
+        const tl = gsap.timeline({ paused: true });
+        tl.add(arrivee(porteur, { source }).paused(false), 0)
+          .fromTo(q('[data-halo]'), { opacity: 0 }, { opacity: 1, duration: 1.8, ease: 'power1.inOut' }, 0.2)
+          .fromTo(
+            porteur,
+            { '--echelle-arrivee': 1.035 },
             {
-              '--balayage': '100%',
-              duration: 1.5,
-              ease: 'power1.inOut',
-              onComplete: () => {
-                voile.style.opacity = '0';
-                delete voile.dataset.sens;
-              },
+              '--echelle-arrivee': 1,
+              duration: 2.4,
+              ease: 'power2.out',
+              onComplete: () => porteur.style.removeProperty('--echelle-arrivee'),
             },
+            0,
           );
-        } else {
-          gsap.fromTo(q('[data-voile]'), { opacity: 1 }, { opacity: 0, duration: 1.6, ease: 'power1.inOut' });
-        }
-        gsap.fromTo(q('[data-camera]'), { scale: 1.035 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
+        void photoPrete(photoDe(porteur)).then(() => {
+          if (vivant) tl.play();
+        });
+
+        return () => {
+          vivant = false;
+          rendre(porteur);
+        };
       });
       return () => mm.revert();
     },
@@ -74,15 +76,13 @@ export function Apparition({
 
   return (
     <div ref={racine} className={className}>
-      <div className="relative">
-        <div data-camera>{children}</div>
-        {/* Un peu plus grand que l'œuvre : au départ, la caméra l'agrandit de
-            3,5 % ; un voile à sa taille laissait voir ses bords éclairés. */}
-        <div
-          data-voile
-          aria-hidden="true"
-          className={`pointer-events-none absolute -inset-[2%] bg-nuit opacity-0 ${rond ? 'rounded-full' : ''}`}
-        />
+      <div className="oeuvre-salle">
+        <div data-halo aria-hidden="true" className="oeuvre-halo" />
+        {/* Le porteur entoure exactement la photographie (largeur ajustée à
+            son contenu) : la copie de lumière s'y pose au pixel près. */}
+        <div data-porteur className="w-fit max-w-full">
+          {children}
+        </div>
       </div>
     </div>
   );

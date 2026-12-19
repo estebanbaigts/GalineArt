@@ -65,7 +65,7 @@ export default function PageArtiste() {
             />
           ) : (
             <>
-              <Apparition rond={o.format.type === 'tondo'}>
+              <Apparition>
                 <Photo oeuvre={o} priorite sizes="(min-width: 900px) 38vw, 86vw" imgClassName="h-auto w-full" />
               </Apparition>
               <figcaption className="mt-6 text-sm text-pierre">

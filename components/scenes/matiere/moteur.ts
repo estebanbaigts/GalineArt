@@ -98,16 +98,32 @@ export function placer(m: MesureDetail, q: number, lumiere: { x: number; y: numb
   }
 }
 
+/** Largeur du bord de la lumière qui révèle un détail, en part de la diagonale de la fenêtre. */
+export const BORD_LUMIERE = 0.45;
+
 /**
- * Révélation d'un détail par la lumière : un cercle qui s'ouvre depuis le
- * faisceau (r de 0 à 1). À 1, plus aucun masque.
+ * Révélation d'un détail par la lumière (r de 0 à 1) : depuis le faisceau,
+ * une lumière au bord doux s'étend sur la fenêtre, et le détail précédent
+ * s'efface sous elle (avant : un cercle net qui s'ouvrait, comme un trou
+ * découpé dans la photo). À 1, plus aucun masque : le détail est intact.
  */
 export function reveler(m: MesureDetail, r: number, lumiere: { x: number; y: number }) {
+  const f = m.fenetre.style;
+  // Et non '' : le CSS ferme la fenêtre par défaut (clip-path).
+  f.clipPath = 'none';
   if (r >= 1) {
-    m.fenetre.style.clipPath = 'none'; // et non '' : le CSS ferme la fenêtre par défaut
+    f.setProperty('-webkit-mask-image', 'none');
+    f.setProperty('mask-image', 'none');
   } else {
     const diagonale = Math.hypot(m.fl, m.fh);
-    m.fenetre.style.clipPath = `circle(${(doux(r) * diagonale).toFixed(1)}px at ${lumiere.x.toFixed(1)}px ${lumiere.y.toFixed(1)}px)`;
+    const bord = BORD_LUMIERE * diagonale;
+    // À r = 1, la partie pleinement éclairée couvre la fenêtre depuis
+    // n'importe quel point de la fenêtre (au plus une diagonale du coin opposé).
+    const rayon = doux(r) * (diagonale + bord);
+    const a = (v: number) => `${v.toFixed(1)}px`;
+    const masque = `radial-gradient(circle farthest-corner at ${a(lumiere.x)} ${a(lumiere.y)}, #000 ${a(rayon - bord)}, rgb(0 0 0 / 0.55) ${a(rayon - bord / 2)}, transparent ${a(rayon)})`;
+    f.setProperty('-webkit-mask-image', masque);
+    f.setProperty('mask-image', masque);
   }
   // Pas de visibility: hidden : un détail pas encore révélé reste dans la
   // page pour le clavier et les lecteurs d'écran ; il est seulement effacé.

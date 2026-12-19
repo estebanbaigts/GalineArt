@@ -368,7 +368,8 @@ export function Entree() {
           reveler(d, borne(r), lumiere);
           if (r <= 0) return;
           placer(d, m - i, lumiere);
-          d.texte.style.opacity = String(doux(r * 1.6 - 0.6) * (1 - doux(suivante * 1.6)));
+          // Le nom précédent s'efface avant que le suivant paraisse : jamais deux titres l'un sur l'autre.
+          d.texte.style.opacity = String(doux((r - 0.55) / 0.45) * (1 - doux(suivante / 0.45)));
         });
       }
     };

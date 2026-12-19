@@ -15,11 +15,12 @@ import { largeurCm, photo } from '@/lib/photos';
  * occupe presque toute la hauteur de l'écran ; un tondo de 80 cm paraît plus
  * petit qu'un tondo de 100 cm.
  *
- * Chaque salle s'éclaire à l'approche du visiteur (Eclairage). Sans
- * JavaScript ou avec « mouvement réduit », tout est éclairé d'emblée.
+ * Chaque salle s'éclaire à l'approche du visiteur (Eclairage) : l'œuvre
+ * prend forme, puis la lumière la traverse (components/oeuvre/lumiere.ts).
+ * Sans JavaScript ou avec « mouvement réduit », tout est éclairé d'emblée.
  * Les toiles en grande partie noires ont un mur clair (content/murs.ts) :
  * on y passe par un fondu, comme d'une pièce sombre à une pièce où entre
- * le jour.
+ * le jour ; elles y portent leur ombre.
  */
 export function Galerie() {
   return (
@@ -83,7 +84,6 @@ function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
   const lien = `/oeuvres/${o.slug}/`;
   const id = `salle-${o.slug}`;
   const editorial = mise === 'gauche' || mise === 'droite';
-  const rond = o.format.type === 'tondo';
 
   return (
     <article
@@ -93,8 +93,10 @@ function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
     >
       <figure className="accroche-oeuvre">
         <div data-eclairage="halo" aria-hidden="true" className="accroche-halo" />
-        {/* L'image mène aussi à l'œuvre ; le lien accessible est le titre. */}
-        <Link href={lien} tabIndex={-1} aria-hidden="true" className="block">
+        {/* L'image mène aussi à l'œuvre ; le lien accessible est le titre.
+            Le lien entoure exactement la photo : c'est le porteur de la
+            lumière (data-porteur). */}
+        <Link href={lien} tabIndex={-1} aria-hidden="true" className="block" data-porteur>
           <Photo
             oeuvre={o}
             decorative
@@ -102,11 +104,6 @@ function Accroche({ oeuvre: o, mise }: { oeuvre: Oeuvre; mise: Mise }) {
             imgClassName="h-auto w-full"
           />
         </Link>
-        <div
-          data-eclairage="voile"
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-nuit opacity-0 ${rond ? 'rounded-full' : ''}`}
-        />
       </figure>
 
       <div data-eclairage="cartel" className="accroche-cartel">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Apparition } from '@/components/oeuvre/Apparition';
 import { Photo } from '@/components/oeuvre/Photo';
 import { matieres } from '@/content/artiste';
 import { dimensions, oeuvreParSlug, oeuvres, type Format } from '@/content/oeuvres';
@@ -95,7 +96,9 @@ export default function PageSurMesure() {
             </nav>
           </div>
           <figure className="mesure-figure">
-            <Photo oeuvre={o} priorite sizes="(min-width: 900px) 34vw, 80vw" imgClassName="h-auto w-full" />
+            <Apparition>
+              <Photo oeuvre={o} priorite sizes="(min-width: 900px) 34vw, 80vw" imgClassName="h-auto w-full" />
+            </Apparition>
             <figcaption className="mt-5 text-sm">
               <Link href={`/oeuvres/${o.slug}/`} className="lien">
                 <span className="titre-oeuvre text-base">{o.titre}</span>

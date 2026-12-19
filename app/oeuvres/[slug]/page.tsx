@@ -111,7 +111,7 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
           classeApercu="fiche-oeuvre"
           classeBouton="fiche-explorer"
           apercu={
-            <Apparition rond={f.type === 'tondo'}>
+            <Apparition>
               <Photo oeuvre={o} priorite sizes="(min-aspect-ratio: 5/4) 46vw, 92vw" imgClassName="fiche-photo" />
             </Apparition>
           }
