@@ -1,40 +1,38 @@
 import type { Metadata } from 'next';
-import { Formulaire } from '@/components/contact/Formulaire';
 import { Coordonnees } from '@/components/site/Coordonnees';
-import { site } from '@/content/site';
+import { Lettre } from '@/components/contact/Lettre';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Imaginons une œuvre pour votre espace. Information, disponibilité, création sur mesure, architecture intérieure.',
+  description: 'Écrire à Galine : une information sur une œuvre ou sa disponibilité, un projet de création sur mesure ou d’architecture intérieure.',
   alternates: { canonical: '/contact/' },
 };
 
 /**
- * Contact. Téléphone et Instagram viennent des fiches de l'artiste ;
+ * Contact : écrire à Galine comme on écrit une lettre
+ * (components/contact/Lettre.tsx). Maquette du 19 décembre 2026, choisie
+ * par l'utilisateur le même jour (« remplace la page contact par la
+ * maquette »). Téléphone et Instagram viennent des fiches de l'artiste ;
  * l'adresse e-mail n'apparaît que lorsqu'elle est confirmée
  * (site.contactEmail). Aucune coordonnée n'est inventée.
  */
 export default function PageContact() {
   return (
-    <article aria-labelledby="titre-contact" className="contact">
-      <header className="contact-entete">
-        <p className="rubrique">Contact</p>
-        <h1 id="titre-contact" className="mt-6 max-w-[16ch] font-serif text-[clamp(2rem,3vw,2.75rem)] leading-[1.1]">
-          Imaginons une œuvre pour votre espace.
-        </h1>
-        <ul className="mt-10 grid gap-2 text-pierre">
-          <li>Une information sur une œuvre ou sa disponibilité.</li>
-          <li>Un projet de création sur mesure ou d’architecture intérieure.</li>
-        </ul>
-        <Coordonnees className="mt-10 text-lg text-ivoire" />
-        <div className="mt-10 grid gap-2 text-sm text-pierre">
-          <p>{site.mentionDisponibilite}.</p>
-          <p>{site.mentionCertificat}</p>
+    <article aria-labelledby="lettre-titre" className="lettre-page">
+      <header className="lettre-entete">
+        <div>
+          <p className="rubrique">Contact</p>
+          <h1 id="lettre-titre" className="mt-5 font-serif text-[clamp(2rem,3vw,2.75rem)] leading-[1.1]">
+            Écrire à Galine
+          </h1>
+          <p className="mt-5 max-w-[46ch] text-pierre">
+            Une information sur une œuvre ou sa disponibilité, un projet de création sur mesure ou d’architecture
+            intérieure.
+          </p>
         </div>
+        <Coordonnees className="text-ivoire lg:justify-self-end" />
       </header>
-      <div className="contact-formulaire">
-        <Formulaire />
-      </div>
+      <Lettre />
     </article>
   );
 }

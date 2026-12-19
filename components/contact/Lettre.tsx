@@ -48,7 +48,8 @@ function taille(o: Oeuvre): Taille {
 }
 
 /**
- * MAQUETTE — « Écrire à Galine » : le contact comme une lettre.
+ * « Écrire à Galine » : la page Contact, comme une lettre (maquette du
+ * 19 décembre 2026, devenue la page Contact le même jour).
  *
  * Une feuille claire, « Bonjour Galine, » ; l'objet se choisit en mots, dans
  * la phrase ; l'œuvre, par son image, dans une frise à l'échelle. À côté, un
@@ -375,7 +376,7 @@ export function Lettre() {
         </div>
 
         {/* Piège à robots : invisible et ignoré par les personnes. */}
-        <div className="formulaire-piege" aria-hidden="true">
+        <div className="lettre-piege" aria-hidden="true">
           <label htmlFor="lettre-site-web">Laissez ce champ vide</label>
           <input id="lettre-site-web" name="site_web" tabIndex={-1} autoComplete="off" value={piege} onChange={(e) => setPiege(e.target.value)} />
         </div>

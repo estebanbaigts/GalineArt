@@ -2,9 +2,9 @@ import { oeuvres } from '@/content/oeuvres';
 import { objets, type Objet } from '@/lib/contact-schema';
 
 /**
- * Ce que partagent le formulaire de contact et la lettre (maquette) : les
- * réponses, le pré-remplissage depuis l'adresse, l'envoi au Worker et
- * l'e-mail préparé. Le succès ne s'annonce que si le Worker confirme.
+ * L'envoi de la lettre (page Contact) : les réponses, le pré-remplissage
+ * depuis l'adresse (?objet=&oeuvre=), l'envoi au Worker et l'e-mail
+ * préparé. Le succès ne s'annonce que si le Worker confirme.
  */
 
 export type Valeurs = { objet: Objet | ''; nom: string; email: string; oeuvre: string; dimensions: string; message: string };

@@ -1,36 +1,29 @@
 import type { Metadata } from 'next';
-import { Coordonnees } from '@/components/site/Coordonnees';
-import { Lettre } from '@/components/contact/Lettre';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Écrire à Galine',
-  description: 'Une information sur une œuvre ou sa disponibilité, un projet de création sur mesure ou d’architecture intérieure.',
+  title: 'Contact',
   robots: { index: false },
 };
 
+const cible = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/contact/`;
+
 /**
- * MAQUETTE du contact (19 décembre 2026, « la page contact est basique ») :
- * écrire à Galine comme on écrit une lettre (components/contact/Lettre.tsx).
- * Non indexée, hors navigation, en attendant l'avis de l'utilisateur ; la
- * page Contact actuelle reste en place.
+ * Ancienne adresse de la maquette « Écrire à Galine » (19 décembre 2026),
+ * devenue la page Contact. L'export statique n'a pas de redirection côté
+ * serveur : une balise meta « refresh », et un lien pour qui l'aurait
+ * désactivée.
  */
-export default function MaquetteContact() {
+export default function AncienneMaquette() {
   return (
-    <article aria-labelledby="lettre-titre" className="lettre-page">
-      <header className="lettre-entete">
-        <div>
-          <p className="rubrique">Contact</p>
-          <h1 id="lettre-titre" className="mt-5 font-serif text-[clamp(2rem,3vw,2.75rem)] leading-[1.1]">
-            Écrire à Galine
-          </h1>
-          <p className="mt-5 max-w-[46ch] text-pierre">
-            Une information sur une œuvre ou sa disponibilité, un projet de création sur mesure ou d’architecture
-            intérieure.
-          </p>
-        </div>
-        <Coordonnees className="text-ivoire lg:justify-self-end" />
-      </header>
-      <Lettre />
-    </article>
+    <div className="mx-auto max-w-xl px-5 py-40">
+      <meta httpEquiv="refresh" content={`0; url=${cible}`} />
+      <p className="text-2xl font-light">
+        La lettre est désormais la page Contact.{' '}
+        <Link href="/contact/" className="lien">
+          Écrire à Galine
+        </Link>
+      </p>
+    </div>
   );
 }

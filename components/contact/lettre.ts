@@ -2,7 +2,7 @@ import type { Objet } from '@/lib/contact-schema';
 import type { Valeurs } from './envoi';
 
 /**
- * La lettre à Galine (maquette du contact) : les mots de la lettre, les
+ * La lettre à Galine (page Contact) : les mots de la lettre, les
  * dimensions souhaitées et le mur où l'œuvre et la toile demandée sont
  * dessinées à l'échelle d'une porte. Fonctions pures, testées.
  */
