@@ -157,7 +157,11 @@ Fournies par l'artiste (PDF, hors dépôt) :
   allégé »).
 - **Nom dans l'onglet : « Galine Art »** (19 décembre 2026, « ça doit
   juste être Galine Art ») : `site.nomCourt` ; « Page · Galine Art » hors
-  de l'accueil. La navigation garde « Galine Art Concept ». **Icône** :
+  de l'accueil. Navigation aussi en « Galine Art » depuis le même jour
+  (« enlève juste ça, Galine Art Concept, mets Galine Art à la place ») ;
+  le nom complet ne reste qu'en nom alternatif pour les moteurs de
+  recherche et dans une phrase du texte provisoire de « Qui suis-je ? ».
+  **Icône** :
   le monogramme « Ga », « un grand G et un petit a » (demande de
   l'utilisateur, après un premier essai avec la photo d'un tondo) :
   contours de Marcellus, ivoire sur nuit, a à la moitié du G sur la même
@@ -453,6 +457,9 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   sur `/contact/`, icônes « Ga » servies, « Galhaut »
                   seulement dans « Qui suis-je ? », aucune erreur ni
                   requête en échec).
+            - [x] navigation : « Galine Art » au lieu de « Galine Art
+                  Concept » (barre et menu du téléphone) ; vérifiée en
+                  local (bureau, page claire, téléphone, menu).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus

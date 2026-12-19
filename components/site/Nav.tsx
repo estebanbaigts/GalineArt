@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { site } from '@/content/site';
 
 type Rubrique = { href: string; label: string; cle: Cle };
 type Cle = 'accueil' | 'galerie' | 'architecture' | 'qui-suis-je' | 'sur-mesure' | 'contact';
@@ -119,7 +120,7 @@ export function Nav() {
         className="pointer-events-auto relative flex items-center justify-between gap-6 px-5 py-4 sm:px-8"
       >
         <Link href="/" className="nav-marque rubrique">
-          Galine Art Concept
+          {site.nomCourt}
         </Link>
 
         <ul className="hidden items-center gap-7 min-[1024px]:flex">
@@ -151,7 +152,7 @@ export function Nav() {
       >
         <div className="flex h-full flex-col px-5 py-4">
           <div className="flex items-center justify-between">
-            <span className="rubrique !text-ivoire/80">Galine Art Concept</span>
+            <span className="rubrique !text-ivoire/80">{site.nomCourt}</span>
             <button type="button" className="rubrique min-h-11 !text-ivoire" onClick={fermer}>
               Fermer
             </button>

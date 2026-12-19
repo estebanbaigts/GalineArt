@@ -23,8 +23,8 @@ npm run oeuvres    # régénère les images des œuvres (plusieurs minutes)
 npm run icones     # icônes de l'onglet et de l'écran d'accueil (après oeuvres)
 ```
 
-Nom dans l'onglet et les résultats de recherche : « Galine Art »
-(`site.nomCourt`) ; la navigation garde « Galine Art Concept ». Icône : le
+Nom affiché partout (onglet, navigation, pied de page, résultats de
+recherche) : « Galine Art » (`site.nomCourt`). Icône : le
 monogramme « Ga », un grand G et un petit a en Marcellus, ivoire sur noir
 (`assets/logo/monogramme-ga.svg`, rendu par `scripts/icones.ts`).
 

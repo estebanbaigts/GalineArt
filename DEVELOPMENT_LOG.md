@@ -500,3 +500,12 @@ la signature, « La matière prend forme. La lumière lui donne vie. »
   de même dans ces conditions. Avec `--disable-smooth-scrolling`, ou
   sans WebGL, la touche fait défiler et le glissé mène à la galerie :
   pas un défaut du site.
+
+## 19 décembre 2026 — « Galine Art » dans la navigation
+
+- « Enlève juste ça, Galine Art Concept, et mets Galine Art à la place »
+  (le lien vers l'accueil, en haut à gauche) : la navigation et l'en-tête
+  du menu sur téléphone affichent `site.nomCourt`, comme l'onglet et le
+  pied de page. Le nom complet reste en nom alternatif pour les moteurs
+  de recherche (schema.org, accueil) et dans une phrase du texte
+  provisoire de « Qui suis-je ? », que la demande ne visait pas.

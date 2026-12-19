@@ -133,6 +133,9 @@ son univers, son travail et qui elle est. »
       l'ouverture (fondu au noir) et fait glisser la page jusqu'à la
       galerie, qui s'allume ; un geste vers le haut ramène l'ouverture.
       Vidéos montrées (bureau, téléphone) : « ok parfait continue ».
+- [x] « Enlève juste ça, Galine Art Concept, et mets Galine Art à la
+      place » : la navigation (et l'en-tête du menu sur téléphone)
+      affiche « Galine Art ».
 
 ## Phase 5 — validation
 

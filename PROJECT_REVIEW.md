@@ -470,3 +470,11 @@ Avance rapide de `main` jusqu'à 3546796 ; workflow de publication réussi
   servies sont celles du monogramme (mêmes empreintes que les fichiers
   du dépôt) ;
 - aucune erreur, aucune requête en échec ni réponse ≥ 400.
+
+## « Galine Art » dans la navigation (19 décembre 2026) — contrôles
+
+Export statique servi compressé, Chromium : lien « Galine Art » vers
+l'accueil sur l'accueil, Sur mesure (page claire), une page d'œuvre et
+Contact ; « Galine Art Concept » absent du texte de ces pages ; en-tête
+du menu sur iPhone 13 ; captures regardées ; aucune erreur. Lint, types,
+43 tests, build.

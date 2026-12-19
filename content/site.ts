@@ -10,9 +10,10 @@
 export const site = {
   nom: 'Galine Art Concept',
   /**
-   * Nom dans l'onglet du navigateur, les favoris et les résultats de
-   * recherche : « Galine Art », à la demande de l'utilisateur
-   * (19 décembre 2026). La navigation garde le nom complet.
+   * Nom affiché : onglet du navigateur, favoris, résultats de recherche,
+   * navigation et pied de page : « Galine Art », à la demande de
+   * l'utilisateur (19 décembre 2026). Le nom complet ne sert plus qu'aux
+   * moteurs de recherche (nom alternatif, sur l'accueil).
    */
   nomCourt: 'Galine Art',
   artiste: 'Martine Galhaut',
