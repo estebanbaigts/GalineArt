@@ -478,3 +478,8 @@ l'accueil sur l'accueil, Sur mesure (page claire), une page d'œuvre et
 Contact ; « Galine Art Concept » absent du texte de ces pages ; en-tête
 du menu sur iPhone 13 ; captures regardées ; aucune erreur. Lint, types,
 43 tests, build.
+
+Publiée le même jour (avance rapide de `main` jusqu'à 9a72f0f, workflow
+réussi) ; en ligne, mêmes contrôles et mêmes résultats : lien
+« Galine Art » vers `/GalineArt/` sur les quatre pages, menu du
+téléphone, aucune erreur.

@@ -459,7 +459,9 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   requête en échec).
             - [x] navigation : « Galine Art » au lieu de « Galine Art
                   Concept » (barre et menu du téléphone) ; vérifiée en
-                  local (bureau, page claire, téléphone, menu).
+                  local (bureau, page claire, téléphone, menu) ;
+                  **publiée** (« Oui » ; avance rapide de `main` jusqu'à
+                  9a72f0f) et vérifiée en ligne, sans erreur.
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
