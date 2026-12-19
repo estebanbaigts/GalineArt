@@ -366,3 +366,33 @@ Vérifié sur l'export statique servi compressé, même méthode :
 
 Non vérifié : les mêmes points que la salle (processeur graphique réel,
 Safari, Firefox, lecteur d'écran).
+
+## « Écrire à Galine » et site allégé (19 décembre 2026) — contrôles
+
+Export statique servi compressé, Chromium (rendu logiciel), bureau
+1280 × 800 et iPhone 13 :
+
+- maquette du contact, mode fermé (celui du site publié) : rubrique
+  « Contact » marquée ; envoi à vide : focus sur le message, erreur
+  « Écrivez au moins 10 caractères. » ; mur décrit en mots (porte,
+  œuvre, toile demandée) ; « Copier la lettre » : texte copié exact,
+  message d'état ; `?objet=information&oeuvre=boule-de-feu` pré-remplit
+  (mur sombre pour cette œuvre) ; axe (WCAG 2 A et AA, bonnes
+  pratiques) sans violation ; flèches du clavier dans la frise ;
+  téléphone sans débordement (390 / 390) ; mouvement réduit : œuvre
+  éclairée d'emblée, sans filtre ; aucune erreur ;
+- mode envoi direct, avec un faux Worker local : bouton « Envoyer la
+  lettre », champs manquants signalés (focus sur le premier), refus
+  « trop de demandes » affiché, lettre gardée ; réussite : « Votre
+  lettre est partie. », focus sur ce titre, œuvre du mur toujours
+  éclairée ; contenu reçu par le Worker conforme ;
+- site allégé : captures de toutes les pages au bureau et sur téléphone,
+  regardées ; mots par page et tailles de texte mesurés (voir
+  `DEVELOPMENT_LOG.md`) ; galerie de l'accueil revérifiée (salle non
+  préparée en haut, 3D en y descendant, approche, retour face à
+  l'œuvre, repli sans JavaScript et sans WebGL, téléphone sans
+  débordement, aucune erreur) ;
+- lint, types, 43 tests, build.
+
+Non vérifié : le vrai Worker (non déployé), Safari et Firefox, lecteur
+d'écran.

@@ -19,7 +19,8 @@ app/                     pages (App Router) et styles
   page.tsx               accueil : <Entree> (scènes 01-02) puis <Salle> (galerie, repli <Galerie>)
   oeuvres/[slug]/        page d'une œuvre (+ redirection des anciens titres)
   architecture/          scène 04 : visualisation d'ambiance
-  artiste/ sur-mesure/ contact/
+  qui-suis-je/ sur-mesure/ contact/
+  artiste/ maquette/      redirections (anciennes adresses) ; maquette/contact : « Écrire à Galine »
   globals.css            jetons, puis un bloc par scène ou composant
 components/
   scenes/                scènes immersives
@@ -38,8 +39,8 @@ components/
   ambiance/              pièce dessinée de « L'art dans l'architecture »
   oeuvre/                photo, lumière des œuvres (lumiere.ts), apparition, navigation entre œuvres
   visionneuse/           exploration plein écran (WebGL + repli DOM)
-  site/                  navigation, pied de page, coordonnées
-  contact/               formulaire
+  site/                  navigation, pied de page (une ligne, sans liens), coordonnées
+  contact/               formulaire ; maquette « Écrire à Galine » (Lettre.tsx, lettre.ts testé) ; envoi.ts commun aux deux
 content/                 données : œuvres, accrochage, murs clairs, matière, ambiance, artiste, site
 lib/                     photos (srcset, échelle), schéma du formulaire
 scripts/prepare-oeuvres.ts   images des œuvres
@@ -274,6 +275,29 @@ l'unité de la salle : cm pour la 3D, em du titre pour le repli CSS.
   la pièce portent la lumière du jour (dégradés), et l'ombre portée de
   l'œuvre tombe sur le mur (`drop-shadow`, hors de l'image).
 
+## Contact : « Écrire à Galine » (maquette, `/maquette/contact/`)
+
+- `components/contact/envoi.ts` : ce que le formulaire actuel et la
+  maquette partagent (valeurs, lecture de `?objet=&oeuvre=`, envoi au
+  Worker avec ses codes d'erreur, `mailto`). Le mode se lit au build,
+  comme avant : `NEXT_PUBLIC_CONTACT_ENDPOINT` (envoi), sinon
+  `NEXT_PUBLIC_CONTACT_EMAIL` (messagerie), sinon fermé.
+- `components/contact/lettre.ts` (fonctions pures, testées) : la phrase
+  de chaque objet, les dimensions saisies en deux nombres (1 à 1000 cm),
+  le texte de la lettre, et le mur : largeur et hauteur calculées pour
+  que la porte (204 × 83 cm), l'œuvre et la toile demandée y tiennent à
+  l'échelle, centrées à 150 cm du sol.
+- `components/contact/Lettre.tsx` : la feuille (objet en mots, frise
+  d'œuvres en boutons radio, champs soulignés, signature) et le mur. Le
+  mur est un `role="img"` décrit en mots ; l'œuvre y arrive par la
+  lumière des œuvres (`arrivee`), sur mur clair si sa photo est sombre
+  (`murClair`). Fermé, la lettre se copie (presse-papiers, ou une zone
+  de texte à sélectionner si la copie échoue) ; elle n'est jamais dite
+  « envoyée ». Après un envoi réussi, la feuille cède la place à la
+  confirmation dans le même `<form>`, pour que le mur ne soit pas
+  remonté (l'œuvre resterait sinon éteinte).
+- CSS : bloc « Écrire à Galine » de globals.css, préfixe `lettre-`.
+
 ## Images
 
 `npm run oeuvres` lit `assets/oeuvres/source/` (photos extraites des PDF,
@@ -292,5 +316,6 @@ clairs mesurés sur les photos (`murs.test.ts`), caméra de face
 et de la salle d'exposition (`plan.test.ts`),
 pièce de la visualisation d'ambiance (`ambiance.test.ts`), course de la
 lumière des œuvres et bord du masque identique en CSS et en TypeScript
-(`lumiere.test.ts`). Les rendus sont vérifiés à la main dans Chromium
+(`lumiere.test.ts`), lettre de contact et mur à l'échelle
+(`lettre.test.ts`). Les rendus sont vérifiés à la main dans Chromium
 (Playwright) : voir `DEVELOPMENT_LOG.md`.

@@ -103,6 +103,38 @@
   le regard en glissant à l'horizontale (le glissé vertical fait défiler
   la page).
 
+## Contact : maquette « Écrire à Galine » (`/maquette/contact/`)
+
+- Maquette, hors navigation et non indexée : la page Contact actuelle
+  reste en place tant que l'utilisateur ne l'a pas choisie.
+- Le site publié est en mode **fermé** (ni adresse ni Worker) : la
+  lettre ne part pas, elle se copie, à coller dans un message Instagram.
+  C'est un pas de plus pour le visiteur, en attendant l'adresse de
+  l'artiste.
+- L'envoi direct n'a été essayé qu'avec un faux Worker local (réponses
+  « envoyé » et « trop de demandes ») : le vrai Worker et Email Routing
+  restent à mettre en service.
+- Le mur est une indication d'échelle (porte de 2,04 m dessinée au
+  trait), pas une visualisation : celle-ci est sur `/architecture/`.
+
+## Site allégé (19 décembre 2026)
+
+À la demande de l'utilisateur (« trop rempli d'infos », « trop gros »),
+plusieurs textes ont été retirés des pages ; ils ne sont pas perdus :
+
+- « Qui suis-je ? » : les textes de « Mes matières », « Comment naît une
+  toile » et du second paragraphe du sur-mesure restent dans
+  `content/artiste.ts` (non affichés) ; la ligne « Mon travail sur
+  Instagram » et la grande signature « Galine » sont retirées de la page
+  (Instagram reste au pied de page) ;
+- Sur mesure : l'entrée par public et la section « Les repères »
+  (formes, palettes, matières, compositions) sont retirées du code,
+  récupérables dans l'historique Git (avant ce changement) ;
+- cartel de la salle et page d'une œuvre : présentation et composition
+  ne sont plus affichées (toujours dans `content/oeuvres.ts`) ; matière :
+  la ligne des matériaux et de la palette ;
+- pied de page : plus de liens vers les rubriques.
+
 ## Technique
 
 - **Ouverture 3D** : si Three.js et la police du titre ne sont pas prêts en 1,6 s,

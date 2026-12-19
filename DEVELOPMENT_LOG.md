@@ -383,3 +383,45 @@ la signature, « La matière prend forme. La lumière lui donne vie. »
   montage (règle des effets de React) ; quand le repli paraît après
   coup, un `resize` est émis pour que ScrollTrigger reprenne ses mesures
   (l'éclairage des salles du repli en dépend).
+
+## 19 décembre 2026 — « Écrire à Galine » et un site plus léger
+
+- Maquette du contact (« Maquette contact ») : `/maquette/contact/`, hors
+  navigation. La demande s'écrit comme une lettre sur une feuille
+  claire : « Bonjour Galine, je vous écris pour… » (l'objet en mots à
+  choisir), l'œuvre choisie sur une frise de vignettes, le message sur
+  des lignes, l'adresse de réponse, la signature. À côté, un mur : la
+  porte de 2,04 m au trait, l'œuvre choisie à l'échelle, arrivée par la
+  lumière des œuvres (mur clair pour les toiles sombres), ou, pour un
+  sur-mesure, la toile aux dimensions saisies en pointillés. La page
+  Contact actuelle reste en place.
+- Ce que le formulaire et la maquette partagent est sorti de
+  `Formulaire.tsx` dans `envoi.ts` (comportement du formulaire
+  inchangé) ; la lettre et le mur sont des fonctions pures testées
+  (`lettre.ts`, 7 tests).
+- Problèmes : vignette qui ne se choisissait pas au clic, feuille de
+  1503 px sur téléphone, œuvre posée hors du mur, confirmation d'envoi
+  cachée sous la navigation et œuvre éteinte à nouveau
+  (`BUGS_AND_FIXES.md`, n° 44 à 47).
+- Retour de l'utilisateur pendant ce travail : « enlève les boutons du
+  site tout en bas », « ça fait trop bouffi, trop gros, pas aéré, trop
+  rempli d'infos ; faut que n'importe qui puisse l'utiliser ». Mesures
+  avant de toucher à quoi que ce soit (nombre de mots et tailles de
+  texte de chaque page) : « Qui suis-je ? » faisait 557 mots sur
+  7 écrans au bureau (12 sur téléphone), les titres montaient à 77 px,
+  la grande signature à 154 px.
+- Pied de page réduit à une ligne (nom, téléphone, Instagram), sans liens
+  vers les rubriques. Titres de page ramenés à 2–2,75 rem, sous-titres à
+  1,5–2 rem. Textes retirés : liste des publics et « Les repères » (Sur
+  mesure), « Mes matières », « Comment naît une toile », ligne Instagram
+  et grande signature (Qui suis-je ?), présentation et composition
+  (cartel de la salle, page d'œuvre), ligne des matériaux (matière),
+  légende longue (visualisation), aide clavier (page d'œuvre). Les
+  textes de `content/` sont gardés ; la liste est dans
+  `KNOWN_LIMITATIONS.md`.
+- Après : 367 mots et 4,8 écrans pour « Qui suis-je ? », 122 mots pour
+  Sur mesure (223), 123 pour la visualisation (196), 94 pour une page
+  d'œuvre (116) ; plus grand texte hors ouverture : 41 px (noms de la matière).
+- Au passage, espaces ordinaires devant « : » (un deux-points se
+  retrouvait en début de ligne, n° 48) remplacés par des espaces
+  insécables.

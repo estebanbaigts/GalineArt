@@ -102,7 +102,18 @@ son univers, son travail et qui elle est. »
       d'une page d'œuvre entre dans la salle face à l'œuvre ;
       `/maquette/galerie/` renvoie à `/#galerie`. À faire valider par
       l'artiste : l'accrochage (quel mur, quel ordre).
-- [ ] Contact : maquette « écrire à Galine » (à faire).
+- [x] Contact : maquette « Écrire à Galine » (`/maquette/contact/`, non
+      indexée, hors navigation) : la demande s'écrit comme une lettre,
+      l'œuvre choisie (ou la toile aux dimensions demandées) se pose sur
+      un mur à l'échelle d'une porte. À juger par l'utilisateur ; si elle
+      est retenue, elle remplace `/contact/`.
+- [x] « Enlève les boutons du site tout en bas », « trop bouffi, trop
+      gros, pas aéré, trop rempli d'infos ; il faut que n'importe qui
+      puisse l'utiliser » : pied de page sur une ligne sans liens ;
+      titres ramenés à 2–2,75 rem ; textes retirés (voir
+      `KNOWN_LIMITATIONS.md`, « Site allégé »). Piste non faite, à
+      proposer : simplifier la navigation (« Accueil » redondant avec le
+      nom du site, « Architecture » peu parlant).
 
 ## Phase 5 — validation
 

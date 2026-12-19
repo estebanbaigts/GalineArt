@@ -55,22 +55,30 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
   la couleur choisie. `?oeuvre=<slug>&mur=<rrggbb>` présélectionne.
 - **Qui suis-je ?** (`/qui-suis-je/`, anciennement `/artiste/`, qui y
   redirige) : texte provisoire à la première personne, en attendant les
-  réponses de l'artiste ; son travail (matériaux, compositions,
-  palettes, certificat), la signature et trois phrases citées des fiches,
-  les matières, le sur-mesure. Le texte provisoire (`quiSuisJe` dans
+  réponses de l'artiste : son histoire, la matière, la lumière (avec la
+  signature), trois œuvres et les phrases citées de leurs fiches, une
+  phrase sur le sur-mesure. Le texte provisoire (`quiSuisJe` dans
   `content/artiste.ts`) n'avance aucun fait vérifiable ; les questions à
   poser à l'artiste sont dans `docs/questionnaire-galine.md`. Portrait :
   aucun pour l'instant.
 - `/maquette/galerie/` (ancienne maquette de la salle) renvoie à
   `/#galerie`.
-- **Créations sur mesure** (`/sur-mesure/`) : entrée par public (vers le
-  formulaire pré-rempli), formats à l'échelle (diptyques à deux toiles),
-  formes, palettes, matières et compositions, tous tirés des œuvres
-  existantes.
+- **Créations sur mesure** (`/sur-mesure/`) : le texte des fiches sur le
+  sur-mesure, les formats des œuvres à l'échelle les uns des autres
+  (diptyques à deux toiles), puis deux liens : décrire son projet
+  (formulaire pré-rempli) et voir une œuvre sur son mur.
 - **Contact** (`/contact/`) : formulaire (voir ci-dessous). Les liens
   `?objet=information|disponibilite|sur-mesure|architecture&oeuvre=<slug>`
   le pré-remplissent.
+- `/maquette/contact/` (non indexée, hors navigation) : maquette
+  « Écrire à Galine », le contact comme une lettre (objet en mots, œuvre
+  choisie sur une frise de vignettes, message, signature) ; à côté, un
+  mur où l'œuvre choisie, ou la toile aux dimensions demandées, se pose à
+  l'échelle d'une porte. Mêmes trois modes que le formulaire ; fermé, la
+  lettre se copie pour l'envoyer sur Instagram.
 
+Pied de page : une ligne, le nom de l'artiste, le téléphone et Instagram ;
+pas de liens vers les rubriques (retirés à la demande de l'utilisateur).
 ## Formulaire de contact
 
 Le téléphone et le compte Instagram viennent des fiches de l'artiste

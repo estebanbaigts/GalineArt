@@ -140,9 +140,19 @@ Fournies par l'artiste (PDF, hors dépôt) :
   (« mets à jour main […] que je vois le rendu »), puis **choisie comme
   galerie** (« Remplacer la galerie », même jour) : la salle est sur
   l'accueil (`#galerie`), la galerie en salles n'est plus que son repli
-  (sans WebGL ni JavaScript). Page Contact jugée basique (maquette à
-  faire).
+  (sans WebGL ni JavaScript). Page Contact jugée basique : maquette
+  « Écrire à Galine » (`/maquette/contact/`, la demande comme une
+  lettre, l'œuvre sur un mur à l'échelle d'une porte), **à faire juger** ;
+  `/contact/` reste en place d'ici là.
   Domaine : l'artiste en aurait un, **à confirmer avec elle**.
+- **Site simple et aéré** (19 décembre 2026, « trop bouffi, trop gros,
+  pas aéré, trop rempli d'infos […] faut que n'importe qui puisse
+  l'utiliser ») : pied de page sur une ligne, **sans liens** vers les
+  rubriques (« enlève-les ») ; titres de page de 2 à 2,75 rem, sous-titres
+  de 1,5 à 2 rem ; peu de texte par page. Avant d'ajouter un texte, une
+  rubrique ou une aide, se demander si un visiteur quelconque en a
+  besoin. Textes retirés listés dans `KNOWN_LIMITATIONS.md` (« Site
+  allégé »).
 
 ## Audit des photographies (résumé)
 
@@ -190,6 +200,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   résolution, clavier, index des œuvres ; `?oeuvre=<slug>` y entre face
   à l'œuvre, c'est le retour des pages d'œuvre). `/maquette/galerie/`
   renvoie à `/#galerie`.
+- `components/contact/` : `Formulaire.tsx` (page Contact actuelle),
+  `Lettre.tsx` + `lettre.ts` (maquette « Écrire à Galine » ; lettre et
+  mur testés), `envoi.ts` (commun : valeurs, préremplissage, envoi au
+  Worker, `mailto`).
 - `components/galerie/Galerie.tsx` : l'ancienne galerie en salles,
   devenue le **repli** de la salle (sans WebGL, sans JavaScript).
 - `content/matiere.ts` : les gros plans de la scène « La matière ».
@@ -381,7 +395,13 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   l'accueil, 3D en y descendant, retour face à l'œuvre,
                   repli sans JS et sans WebGL, mobile sans débordement,
                   aucune erreur ni requête en échec) ;
-            - [ ] maquette du contact (« écrire à Galine »).
+            - [x] maquette du contact « Écrire à Galine »
+                  (`/maquette/contact/`), vérifiée en mode fermé et en
+                  envoi direct (faux Worker local) ; **à faire juger** ;
+            - [x] site allégé et pied de page sans liens (demande faite
+                  pendant la maquette du contact) ; vérifié (captures
+                  de toutes les pages, mots et tailles mesurés).
+                  Proposition en attente : simplifier la navigation.
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -448,6 +468,16 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   Le bouton fermé est `aria-disabled` : `click({ force: true })`.
 - `worker/` est exclu du tsconfig du site (types Workers séparés,
   `worker/tsconfig.json`) ; `npm run typecheck` vérifie les deux.
+- `[data-porteur] { position: relative }` (lumière des œuvres) est loin
+  dans globals.css : un porteur à placer en `absolute` a besoin d'un
+  sélecteur plus précis (BUGS n° 46).
+- Grille qui contient un élément à défilement horizontal (frise) :
+  colonnes en `minmax(0, 1fr)`, sinon sa largeur minimale élargit la
+  page sur téléphone (BUGS n° 45).
+- Les sources contiennent des espaces insécables (U+00A0) : un
+  remplacement par script qui cherche « mot : » avec une espace
+  ordinaire échoue ; écrire `\u00a0`. Et taper soi-même U+00A0 devant
+  « : ; ? ! » et dans « » (BUGS n° 48).
 - **Pas de CSS 3D pour des plans tournés à 90°** (`preserve-3d`) :
   Chromium rognait ou omettait des faces de la pièce selon leur position
   et leur sens de rotation. La visualisation calcule la perspective et
