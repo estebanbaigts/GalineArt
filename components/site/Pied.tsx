@@ -1,39 +1,20 @@
-import Link from 'next/link';
 import { Coordonnees } from '@/components/site/Coordonnees';
 import { site } from '@/content/site';
 
 /**
- * Pied de page : le nom, l'artiste et les rubriques, pour ne jamais être
- * perdu en bas d'une page. Aucune mention inventée.
+ * Pied de page : une ligne discrète, le nom de l'artiste et ses
+ * coordonnées. Plus de liens vers les rubriques (« les boutons du site »,
+ * retirés à la demande de l'utilisateur le 19 décembre 2026) : la
+ * navigation, en haut, suffit.
  */
 export function Pied() {
   return (
     <footer className="pied border-t border-trait">
-      <div className="mx-auto grid max-w-[1480px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1fr_auto] md:items-end">
-        <div>
-          <p className="rubrique !text-ivoire/80">{site.nom}</p>
-          <p className="mt-4 font-serif text-2xl font-light">
-            {site.artiste} — {site.signatureArtiste}
-          </p>
-          <Coordonnees className="mt-4 text-sm text-pierre" />
-        </div>
-        <nav aria-label="Pied de page">
-          <ul className="flex flex-wrap gap-x-7 gap-y-2">
-            {[
-              ['/#galerie', 'Galerie'],
-              ['/architecture/', 'Architecture'],
-              ['/qui-suis-je/', 'Qui suis-je\u00a0?'],
-              ['/sur-mesure/', 'Sur mesure'],
-              ['/contact/', 'Contact'],
-            ].map(([href, label]) => (
-              <li key={href}>
-                <Link href={href!} className="lien rubrique !text-pierre hover:!text-ivoire">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <div className="mx-auto flex max-w-[1480px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-5 py-8 text-sm text-pierre sm:px-8">
+        <p>
+          {site.artiste} — {site.signatureArtiste}
+        </p>
+        <Coordonnees enLigne />
       </div>
     </footer>
   );

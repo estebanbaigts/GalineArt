@@ -4,9 +4,9 @@ import { site } from '@/content/site';
  * Téléphone et Instagram de l'artiste, tels qu'ils figurent au pied de ses
  * fiches. L'adresse e-mail ne s'affiche que lorsqu'elle est confirmée.
  */
-export function Coordonnees({ className = '' }: { className?: string }) {
+export function Coordonnees({ className = '', enLigne }: { className?: string; enLigne?: boolean }) {
   return (
-    <ul className={`grid gap-1 ${className}`}>
+    <ul className={`${enLigne ? 'flex flex-wrap gap-x-6 gap-y-1' : 'grid gap-1'} ${className}`}>
       <li>
         <a href={site.telephone.lien} className="lien">
           <span className="sr-only">Téléphone : </span>
