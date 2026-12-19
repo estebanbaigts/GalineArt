@@ -409,6 +409,13 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   pendant la maquette du contact) ; vérifié (captures
                   de toutes les pages, mots et tailles mesurés).
                   Proposition en attente : simplifier la navigation.
+            - [x] onglet « Galine Art » et icône (tondo doré) ;
+                  **publiés** avec la maquette du contact et le site
+                  allégé (« Mettre en ligne » ; avance rapide de `main`
+                  jusqu'à c09a456) ; vérifiés en ligne (titres, icônes
+                  servies, pied de page, salle 3D, repli sans JS et sans
+                  WebGL, mobile sans débordement, aucune erreur ni
+                  requête en échec).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus

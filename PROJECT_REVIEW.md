@@ -396,3 +396,15 @@ Export statique servi compressé, Chromium (rendu logiciel), bureau
 
 Non vérifié : le vrai Worker (non déployé), Safari et Firefox, lecteur
 d'écran.
+
+## Publication du 19 décembre 2026 (site allégé, contact, onglet) — en ligne
+
+Avance rapide de `main` jusqu'à c09a456, déploiement réussi. Vérifié sur
+https://estebanbaigts.github.io/GalineArt/ (bureau 1280 × 800 et iPhone
+13) : titres « Galine Art » et « Page · Galine Art », trois icônes
+déclarées, icône servie (200, image/png) ; pied de page d'une ligne (deux
+liens : téléphone et Instagram) ; titres de 32 à 38 px hors ouverture ;
+maquette du contact servie ; galerie de l'accueil (salle non préparée en
+haut, 3D en y descendant, approche, retour face à l'œuvre, repli sans
+JavaScript et sans WebGL) ; aucun débordement, aucune erreur, aucune
+requête en échec.
