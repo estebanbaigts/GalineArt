@@ -376,6 +376,11 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   (« Remplacer la galerie ») : préparée à l'approche,
                   repli = ancienne galerie, retour des pages d'œuvre face
                   à l'œuvre, `/maquette/galerie/` redirigée ;
+                  **publiée** (avance rapide de `main` jusqu'à 91c2eba) et
+                  vérifiée en ligne (salle non préparée en haut de
+                  l'accueil, 3D en y descendant, retour face à l'œuvre,
+                  repli sans JS et sans WebGL, mobile sans débordement,
+                  aucune erreur ni requête en échec) ;
             - [ ] maquette du contact (« écrire à Galine »).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
