@@ -8,7 +8,7 @@
 | React 19, TypeScript strict | — |
 | Tailwind 4 + `app/globals.css` | jetons de couleur et de police dans `@theme` ; les compositions de scène sont en CSS écrit à la main, par blocs commentés |
 | GSAP + ScrollTrigger | chorégraphies datées (intro), déclencheurs de défilement |
-| **Three.js direct** (et non React Three Fiber) | deux scènes seulement, impératives, chargées à la demande : R3F ajouterait une dépendance et une couche de réconciliation sans bénéfice ici |
+| **Three.js direct** (et non React Three Fiber) | trois scènes seulement (ouverture, salle d'exposition, exploration), impératives, chargées à la demande : R3F ajouterait une dépendance et une couche de réconciliation sans bénéfice ici |
 | **Pas de Lenis** | le défilement natif reste fluide ; la scène lisse elle-même sa position (interpolation dans la boucle de rendu). Lenis aurait modifié le comportement du défilement au clavier et des lecteurs d'écran |
 | sharp | préparation des photos (recadrage, détourage, AVIF/WebP) |
 
@@ -16,7 +16,7 @@
 
 ```
 app/                     pages (App Router) et styles
-  page.tsx               accueil : <Entree> (scènes 01-02) puis <Galerie>
+  page.tsx               accueil : <Entree> (scènes 01-02) puis <Salle> (galerie, repli <Galerie>)
   oeuvres/[slug]/        page d'une œuvre (+ redirection des anciens titres)
   architecture/          scène 04 : visualisation d'ambiance
   artiste/ sur-mesure/ contact/
@@ -32,7 +32,9 @@ components/
     matiere/
       Matiere.tsx        scène 02 (DOM), lisible sans JavaScript
       moteur.ts          caméra sur la surface, lumière, révélation, plan de situation
-  galerie/               salles de la galerie, éclairage au défilement
+  galerie/
+    salle/               la galerie : salle d'exposition 3D (plan, rendu, interface)
+    Galerie.tsx …        galerie en salles, éclairage au défilement (repli de la salle)
   ambiance/              pièce dessinée de « L'art dans l'architecture »
   oeuvre/                photo, lumière des œuvres (lumiere.ts), apparition, navigation entre œuvres
   visionneuse/           exploration plein écran (WebGL + repli DOM)
@@ -122,7 +124,33 @@ docs/                    audits
 - Three.js n'est pas utilisé ici : une pièce frontale n'en a pas besoin, et
   la page reste lisible sans WebGL.
 
-## Galerie : salles claires, passage entre voisines
+## Galerie : la salle d'exposition
+
+- `components/galerie/salle/plan.ts` : salle de 9 × 14 m, plafond à
+  4,20 m, porte au milieu du mur d'entrée ; les quinze œuvres réparties
+  sur les quatre murs, à leur taille réelle, centre à 1,50 m, espacées
+  également (`accrocherSalle`, testé : chaque œuvre une fois, taille et
+  proportion de la photo, écarts aux angles et à la porte).
+- `rendu-salle.ts` : un `ShaderMaterial` par famille de surfaces (murs,
+  sol, plafond) éclairées par calcul : quinze projecteurs (cône, n·l/d²,
+  normalisés à 1 au centre de chaque œuvre), ombre de chaque toile sur
+  son mur, occlusion dessinée, reflet des murs dans le sol. Les photos
+  sont des plaques qui écrivent la texture telle quelle (jamais
+  éclairées) ; leur apparition est un balayage qui laisse le facteur
+  exactement à 1. Projection décentrée (`makePerspective`) pour laisser
+  la place au cartel ; dessin à la demande.
+- `Salle.tsx` : préparation quand la salle arrive à un écran de distance
+  (test WebGL, import de Three.js et du rendu), allumage quand elle entre
+  à 35 % (œuvres éclairées dans l'ordre où le regard les rencontre).
+  Boutons transparents posés sur chaque œuvre projetée (clavier, lecteurs
+  d'écran), approche par une courbe, cartel, zoom plafonné à un pixel de
+  la photo par pixel CSS. `?oeuvre=<slug>` : entrée face à l'œuvre.
+- **Repli** : `<Galerie>` est rendue dans la salle (`.expo-repli`) et
+  affichée par CSS sans JavaScript (`html:not(.js)`) ou sans WebGL
+  (`[data-rendu="aucun"]`), la scène et l'index étant alors masqués. Un
+  seul `id="galerie"`, sur la salle.
+
+## Galerie en salles (repli) : salles claires, passage entre voisines
 
 - `content/murs.ts` : les œuvres accrochées sur un mur clair (toiles
   sombres). `murs.test.ts` recalcule la règle sur les photos : au moins un
@@ -260,7 +288,8 @@ présentation). Jamais d'agrandissement ni de retouche.
 citations de la page L'artiste (mot pour mot dans les fiches), murs
 clairs mesurés sur les photos (`murs.test.ts`), caméra de face
 (`cadrage.test.ts`), scène Matière fidèle aux fiches
-(`matiere.test.ts`), prix, accrochage de la galerie (`galerie.test.ts`),
+(`matiere.test.ts`), prix, accrochage de la galerie (`galerie.test.ts`)
+et de la salle d'exposition (`plan.test.ts`),
 pièce de la visualisation d'ambiance (`ambiance.test.ts`), course de la
 lumière des œuvres et bord du masque identique en CSS et en TypeScript
 (`lumiere.test.ts`). Les rendus sont vérifiés à la main dans Chromium

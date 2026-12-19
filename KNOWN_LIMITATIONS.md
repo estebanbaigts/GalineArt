@@ -78,7 +78,7 @@
   publiée. Pour retirer une autre œuvre : l'enlever de `oeuvres`, de
   l'accrochage et de `photos.json`, l'ajouter à `retirees`.
 
-## Salle d'exposition (maquette, `/maquette/galerie/`)
+## Galerie : la salle d'exposition (accueil, `#galerie`)
 
 - **Coût sur un vrai processeur graphique : non mesuré.** La salle est
   calculée pixel par pixel (15 projecteurs, ombres, reflets du sol) ; en
@@ -91,8 +91,14 @@
 - **Accrochage** (quel mur, quel ordre) : choix de mise en scène, non
   validé par l'artiste. Les œuvres sont à leur taille réelle, centre à
   1,50 m.
-- **Sans WebGL** : la salle laisse place à la liste des œuvres (liens vers
-  leurs pages) ; sans JavaScript, la liste seule.
+- **Sans WebGL ou sans JavaScript** : la galerie en salles (l'ancienne
+  galerie) prend la place de la salle et de son index. Elle est dans la
+  page dans tous les cas (masquée par CSS quand la salle s'affiche) : le
+  HTML de l'accueil est plus lourd d'autant.
+- **Préparation à l'approche** : Three.js et les photos ne se chargent
+  que lorsque la salle arrive à un écran de distance ; un visiteur qui
+  descend très vite peut la voir s'allumer après coup (fond sombre le
+  temps de la préparation).
 - **Téléphone** : en portrait, on voit peu de murs à la fois ; on tourne
   le regard en glissant à l'horizontale (le glissé vertical fait défiler
   la page).

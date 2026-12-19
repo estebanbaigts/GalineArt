@@ -369,3 +369,17 @@ la signature, « La matière prend forme. La lumière lui donne vie. »
   approche, zoom, retour, clavier, mouvement réduit, repli sans WebGL,
   aucun débordement, aucune erreur. Publié à la demande de l'utilisateur
   pour le juger en ligne.
+- Retenue par l'utilisateur (« Remplacer la galerie ») : la salle est la
+  galerie de l'accueil, après l'ouverture et la matière. Préparée quand
+  elle arrive à un écran de distance (Three.js et photos ne pèsent pas
+  sur l'ouverture), allumée quand elle entre. L'ancienne galerie en
+  salles devient son repli (sans WebGL, sans JavaScript), affiché par
+  CSS. Le lien « ← Galerie » d'une page d'œuvre entre dans la salle face
+  à l'œuvre (`?oeuvre=`) ; `/maquette/galerie/` renvoie à `/#galerie`.
+  Points de vigilance : la salle et son repli sont tous deux dans la
+  page, l'identifiant `galerie` ne reste que sur la salle (sans quoi
+  l'ancre et la navigation viseraient deux sections) ; l'abandon de la
+  3D (pas de WebGL) se décide dans le rappel de l'observateur, pas au
+  montage (règle des effets de React) ; quand le repli paraît après
+  coup, un `resize` est émis pour que ScrollTrigger reprenne ses mesures
+  (l'éclairage des salles du repli en dépend).

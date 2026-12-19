@@ -1,5 +1,5 @@
 /**
- * Plan de la salle d'exposition (maquette) : dimensions, murs, accrochage.
+ * Plan de la salle d'exposition (la galerie) : dimensions, murs, accrochage.
  *
  * Unités : centimètres. Repère : x vers la droite de qui entre, y vers le
  * haut (0 au sol), z vers l'entrée. On entre par une porte au milieu du mur

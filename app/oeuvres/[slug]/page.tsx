@@ -89,7 +89,8 @@ export default async function PageOeuvre({ params }: { params: Promise<Params> }
 
       <section className="fiche-salle" aria-label="L’œuvre">
         <div className="fiche-repere">
-          <Link href="/#galerie" className={`lien rubrique ${clair ? '' : '!text-ivoire/80'}`}>
+          {/* Retour dans la salle, face à cette œuvre. */}
+          <Link href={`/?oeuvre=${o.slug}#galerie`} className={`lien rubrique ${clair ? '' : '!text-ivoire/80'}`}>
             <span aria-hidden="true">←</span> Galerie
           </Link>
         </div>

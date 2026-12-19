@@ -7,7 +7,9 @@ import { dimensions, oeuvreParSlug, oeuvres, type Oeuvre } from '@/content/oeuvr
 import { largeurCm, photo } from '@/lib/photos';
 
 /**
- * La galerie : une suite de salles, une ou deux œuvres par salle.
+ * La galerie en salles successives, une ou deux œuvres par salle : depuis le
+ * 19 décembre 2026, le repli de la salle d'exposition 3D (galerie/salle/),
+ * pour les navigateurs sans WebGL ou sans JavaScript.
  *
  * Toutes les œuvres sont à l'échelle les unes des autres : la largeur
  * affichée vaut `--cm` × la largeur réelle en centimètres (voir globals.css),
@@ -24,7 +26,7 @@ import { largeurCm, photo } from '@/lib/photos';
  */
 export function Galerie() {
   return (
-    <section id="galerie" aria-labelledby="galerie-titre" className="galerie">
+    <section aria-labelledby="galerie-titre" className="galerie">
       <header className="galerie-entete">
         <p className="rubrique">Galerie</p>
         <h2 id="galerie-titre" className="mt-4 font-serif text-[clamp(2.4rem,4vw,3.6rem)] leading-none font-light">

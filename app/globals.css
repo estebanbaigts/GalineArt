@@ -2193,11 +2193,11 @@ html:has(main :is(.fiche.fiche--clair, .mineral)) body {
 }
 
 /*
-  MAQUETTE — la galerie comme une salle d'exposition
-  (components/galerie/salle/, page /maquette/galerie/). La salle occupe
+  Galerie : une salle d'exposition en 3D (components/galerie/salle/, sur
+  l'accueil, #galerie). La salle occupe
   l'écran ; les œuvres sont des boutons transparents posés sur leur place à
   l'écran (clavier, lecteurs d'écran, focus visible). Préfixe `expo-` :
-  `.salle` et `[data-salle]` sont à la galerie actuelle.
+  `.salle` et `[data-salle]` sont à la galerie en salles (son repli).
 */
 .expo-scene {
   position: relative;
@@ -2365,56 +2365,25 @@ html:has(main :is(.fiche.fiche--clair, .mineral)) body {
   }
 }
 
-.expo-sans-3d {
-  padding: 9rem clamp(1.25rem, 3vw, 3rem) 2rem;
-  max-width: 44ch;
-  color: var(--color-pierre);
-}
-
-.expo[data-rendu="aucun"] .expo-scene {
-  height: auto;
-  cursor: default;
-}
-
-.expo[data-rendu="aucun"] :is(.expo-canvas, .expo-oeuvres, .expo-aide) {
+/* Repli : sans JavaScript ou sans WebGL, la galerie en salles successives
+   prend la place de la salle et de son index. */
+.expo-repli {
   display: none;
 }
 
-.expo[data-rendu="aucun"] .expo-entete {
-  position: static;
-  padding: 7rem clamp(1.25rem, 3vw, 3rem) 0;
+html:not(.js) .expo-repli,
+.expo[data-rendu="aucun"] .expo-repli {
+  display: block;
 }
 
-.expo[data-rendu="aucun"] .expo-sans-3d {
-  padding-top: 1.5rem;
+html:not(.js) .expo :is(.expo-scene, .expo-index),
+.expo[data-rendu="aucun"] :is(.expo-scene, .expo-index) {
+  display: none;
 }
 
 .expo-index {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding: 5rem clamp(1.25rem, 3vw, 3rem) 6rem;
-}
-
-.expo-index ul {
-  display: grid;
-  border-top: 1px solid var(--color-trait);
-}
-
-.expo-index-lien {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  min-height: 44px;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--color-trait);
-  font-size: 1.15rem;
-  transition: color 0.4s var(--ease-lent);
-}
-
-.expo-index-lien:hover {
-  color: var(--color-champagne);
+  margin-top: 0;
+  padding-block: 6rem 7rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

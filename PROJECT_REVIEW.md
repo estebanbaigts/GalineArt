@@ -344,3 +344,25 @@ Vérifié sur l'export statique servi compressé, Chromium en rendu logiciel
 
 Non vérifié : images par seconde sur un vrai processeur graphique
 (ordinateur, téléphone), Safari et Firefox, lecteur d'écran.
+
+## La salle devient la galerie de l'accueil (19 décembre 2026)
+
+Vérifié sur l'export statique servi compressé, même méthode :
+
+- en haut de l'accueil, la salle n'est pas préparée (`data-rendu`
+  « attente » : ni Three.js ni photos demandés) ; un seul `#galerie` ;
+  le repli est masqué ;
+- en descendant jusqu'à elle : rendu 3D, rubrique « Galerie » marquée
+  dans la navigation, huit œuvres dans le champ depuis l'entrée ;
+  approche d'une œuvre : la salle se cale en haut de l'écran ;
+- depuis `/oeuvres/nuit-sombre/`, le lien « ← Galerie » mène à
+  `/?oeuvre=nuit-sombre#galerie` : la salle en haut de l'écran, face à
+  *Nuit sombre* ;
+- `/maquette/galerie/` renvoie à `/#galerie` ;
+- sans JavaScript : la scène est masquée, la galerie en salles (treize
+  salles) s'affiche ; sans WebGL : `data-rendu` « aucun », même repli ;
+- iPhone 13 : aucun débordement horizontal (390 / 390) ; aucune erreur
+  de page ; lint, types, 36 tests, build.
+
+Non vérifié : les mêmes points que la salle (processeur graphique réel,
+Safari, Firefox, lecteur d'écran).

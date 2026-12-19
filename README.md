@@ -37,10 +37,14 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
 
 - **Accueil** (`/`) : l'entrée (le nom GALINE révélé par la lumière, en 3D
   ou en CSS ; aucune œuvre), la matière (quatre gros plans), puis la
-  galerie (`/#galerie`) : salles à murs clairs pour les toiles sombres,
-  éclairées une à une (l'œuvre éteinte, son ombre sur le mur, puis la
-  lumière qui la traverse), index des œuvres à la fin (seul endroit
-  numéroté).
+  galerie (`/#galerie`) : une salle d'exposition en 3D où les quinze
+  œuvres sont accrochées à leur taille réelle ; on y regarde autour de
+  soi, on s'approche d'une œuvre en la touchant (cartel, zoom jusqu'à la
+  résolution de la photographie). Index des œuvres à la fin (seul endroit
+  numéroté). Sans WebGL ni JavaScript, la galerie en salles prend sa
+  place (murs clairs pour les toiles sombres, œuvres éclairées une à
+  une). `/?oeuvre=<slug>#galerie` entre dans la salle face à l'œuvre :
+  c'est le retour des pages d'œuvre.
 - **Œuvres** (`/oeuvres/<slug>/`) : une page par œuvre (claire pour les
   toiles sombres), exploration plein écran, lien vers le formulaire avec
   l'œuvre déjà choisie et vers la visualisation d'ambiance. L'adresse d'une
@@ -57,9 +61,8 @@ domaine propre plus tard, `NEXT_PUBLIC_BASE_PATH` reste vide.
   `content/artiste.ts`) n'avance aucun fait vérifiable ; les questions à
   poser à l'artiste sont dans `docs/questionnaire-galine.md`. Portrait :
   aucun pour l'instant.
-- **Maquette de la galerie en salle 3D** (`/maquette/galerie/`, non
-  indexée, hors navigation) : salle d'exposition, approche d'une œuvre au
-  toucher, cartel, zoom jusqu'à la résolution de la photographie.
+- `/maquette/galerie/` (ancienne maquette de la salle) renvoie à
+  `/#galerie`.
 - **Créations sur mesure** (`/sur-mesure/`) : entrée par public (vers le
   formulaire pré-rempli), formats à l'échelle (diptyques à deux toiles),
   formes, palettes, matières et compositions, tous tirés des œuvres

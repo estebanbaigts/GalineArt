@@ -70,7 +70,7 @@ function useRubrique(): Cle {
   }, [chemin]);
 
   if (chemin === '/') return dansGalerie ? 'galerie' : 'accueil';
-  if (chemin.startsWith('/oeuvres') || chemin.startsWith('/maquette/galerie')) return 'galerie';
+  if (chemin.startsWith('/oeuvres')) return 'galerie';
   if (chemin.startsWith('/architecture')) return 'architecture';
   if (chemin.startsWith('/qui-suis-je') || chemin.startsWith('/artiste')) return 'qui-suis-je';
   if (chemin.startsWith('/sur-mesure')) return 'sur-mesure';

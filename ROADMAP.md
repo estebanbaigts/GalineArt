@@ -95,9 +95,13 @@ son univers, son travail et qui elle est. »
       une pièce comme dans une galerie d'art, puis quand on touche une
       toile on se rapproche, il y a les infos et on peut zoomer ») par une
       **salle d'exposition en 3D** (`/maquette/galerie/`, non indexée,
-      hors navigation). Publiée pour être jugée en ligne. Si elle est
-      retenue : la mettre à la place de la galerie de l'accueil (lien
-      « Galerie »), garder la galerie actuelle comme repli sans WebGL.
+      hors navigation), publiée pour être jugée en ligne, puis **retenue**
+      (« Remplacer la galerie ») : elle est la galerie de l'accueil
+      (`#galerie`, lien « Galerie »), préparée à l'approche ; la galerie
+      en salles reste comme repli sans WebGL ni JavaScript ; le retour
+      d'une page d'œuvre entre dans la salle face à l'œuvre ;
+      `/maquette/galerie/` renvoie à `/#galerie`. À faire valider par
+      l'artiste : l'accrochage (quel mur, quel ordre).
 - [ ] Contact : maquette « écrire à Galine » (à faire).
 
 ## Phase 5 — validation

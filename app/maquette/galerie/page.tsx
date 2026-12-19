@@ -1,18 +1,29 @@
 import type { Metadata } from 'next';
-import { Salle } from '@/components/galerie/salle/Salle';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Maquette : la salle',
-  robots: { index: false, follow: false },
+  title: 'Galerie',
+  robots: { index: false },
 };
 
+const cible = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/#galerie`;
+
 /**
- * MAQUETTE, à montrer avant de construire (19 décembre 2026) : la galerie
- * comme une vraie salle d'exposition, à la demande de l'utilisateur
- * (« fais vraiment une pièce comme dans une galerie d'art ; quand on
- * touche une toile, on se rapproche, il y a les infos et on peut zoomer »).
- * Hors navigation, non indexée.
+ * Ancienne adresse de la maquette de la salle (19 décembre 2026), devenue
+ * la galerie de l'accueil. L'export statique n'a pas de redirection côté
+ * serveur : une balise meta « refresh », et un lien pour qui l'aurait
+ * désactivée.
  */
-export default function MaquetteGalerie() {
-  return <Salle />;
+export default function AncienneMaquette() {
+  return (
+    <div className="mx-auto max-w-xl px-5 py-40">
+      <meta httpEquiv="refresh" content={`0; url=${cible}`} />
+      <p className="text-2xl font-light">
+        La salle est désormais la galerie.{' '}
+        <Link href="/#galerie" className="lien">
+          Entrer dans la galerie
+        </Link>
+      </p>
+    </div>
+  );
 }

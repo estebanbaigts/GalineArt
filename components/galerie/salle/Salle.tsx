@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { webglDisponible } from '@/components/visionneuse/rendu-webgl';
 import { dimensions, oeuvreParSlug } from '@/content/oeuvres';
 import { largeurCm, native, photo, url } from '@/lib/photos';
@@ -44,7 +44,7 @@ const dansLaSalle = (x: number, z: number): [number, number] => [
 const faceA = (n: Vec3) => Math.atan2(n[0], n[2]);
 
 /**
- * MAQUETTE — la galerie comme une vraie salle d'exposition.
+ * La galerie : une vraie salle d'exposition (accueil, `#galerie`).
  *
  * On entre dans une pièce : murs clairs, sol ciré, un projecteur par œuvre.
  * Les lumières s'allument une à une ; chaque œuvre est à sa taille réelle,
@@ -58,9 +58,16 @@ const faceA = (n: Vec3) => Math.atan2(n[0], n[2]);
  * la salle (rendu-salle.ts). Clavier : une œuvre par arrêt de tabulation,
  * Entrée pour s'approcher, flèches pour passer à la voisine, Échap pour
  * revenir dans la salle. Mouvement réduit : pas de trajets, tout est
- * allumé. Sans WebGL : la liste des œuvres, sous la salle.
+ * allumé.
+ *
+ * La salle ne se prépare qu'à l'approche (une hauteur d'écran avant) et ne
+ * s'allume qu'une fois qu'on y entre. `?oeuvre=<slug>` (lien « Galerie »
+ * d'une page d'œuvre) place le visiteur face à cette œuvre. Sans WebGL ou
+ * sans JavaScript, `repli` (la galerie en salles successives) prend sa
+ * place.
  */
-export function Salle() {
+export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: ReactNode }) {
+  const Titre = niveau;
   const racine = useRef<HTMLElement>(null);
   const titreCartel = useRef<HTMLHeadingElement>(null);
   const [mode, setMode] = useState<Mode>('salle');
@@ -185,6 +192,8 @@ export function Salle() {
     };
 
     const approcher = (i: number) => {
+      // De près, la salle occupe tout l'écran (cartel compris).
+      if (Math.abs(scene.getBoundingClientRect().top) > 2) scene.scrollIntoView({ behavior: mouvement ? 'smooth' : 'auto', block: 'start' });
       if (modeCourant === 'salle') retour = { ...vue };
       modeCourant = 'oeuvre';
       oeuvre = i;
@@ -317,7 +326,7 @@ export function Salle() {
 
       // La salle s'allume : l'ambiance, puis chaque projecteur, puis la lumière traverse l'œuvre.
       const s = (maintenant - debutIntro) / 1000;
-      if (mouvement && etat.ambiance < AMBIANCE) {
+      if (entre && mouvement && etat.ambiance < AMBIANCE) {
         etat.ambiance = 0.02 + (AMBIANCE - 0.02) * sortie(borne(s / 3.2, 0, 1));
         sale = true;
       }
@@ -349,25 +358,50 @@ export function Salle() {
       }
     };
 
-    // Ordre d'allumage : ce que l'on voit en entrant d'abord, puis le reste.
+    // Retour depuis la page d'une œuvre : face à elle, à quatre mètres.
+    const depuis = PLACES.findIndex((p) => p.slug === new URLSearchParams(window.location.search).get('oeuvre'));
+    if (depuis >= 0) {
+      const p = PLACES[depuis]!;
+      const [x, z] = dansLaSalle(p.centre[0] + p.normale[0] * 400, p.centre[2] + p.normale[2] * 400);
+      vue = { x, y: REGARD, z, lacet: faceA(p.normale), tangage: -0.02, decX: 0, decY: 0 };
+    }
+
+    // Ordre d'allumage : ce que l'on voit d'abord, puis le reste.
     const rangs = PLACES.map((p, i) => {
-      const angle = Math.abs(Math.atan2(p.centre[0] - ENTREE.x, -(p.centre[2] - ENTREE.z)));
+      const angle = Math.abs(ecartAngle(vue.lacet, Math.atan2(-(p.centre[0] - vue.x), -(p.centre[2] - vue.z))));
       return { i, angle };
     })
       .sort((a, b) => a.angle - b.angle)
       .map((r) => r.i);
-    const surPhoto = (i: number) => {
-      const rang = rangs.indexOf(i);
+    let entre = false;
+    const pretes: number[] = [];
+    const programmer = (i: number) => {
       const s = (performance.now() - debutIntro) / 1000;
-      allumage[i] = Math.max(s, 0.9 + rang * 0.2);
+      allumage[i] = Math.max(s, 0.9 + rangs.indexOf(i) * 0.2);
       sale = true;
+    };
+    const surPhoto = (i: number) => {
+      if (entre) programmer(i);
+      else pretes.push(i);
+    };
+    const entrer = () => {
+      if (entre) return;
+      entre = true;
+      debutIntro = performance.now();
+      pretes.forEach(programmer);
     };
 
     mesurer();
-    if (webglDisponible()) {
+    let prepare = false;
+    const preparer = () => {
+      if (prepare) return;
+      prepare = true;
+      if (!webglDisponible()) {
+        setRendu('aucun');
+        return;
+      }
       void import('./rendu-salle')
         .then(({ creerSalle }) => {
-          debutIntro = performance.now();
           return creerSalle(
             canvas,
             PLACES,
@@ -387,8 +421,13 @@ export function Salle() {
           sale = true;
         })
         .catch(() => setRendu('aucun'));
-    } else void Promise.resolve().then(() => setRendu('aucun'));
+    };
     raf = requestAnimationFrame(image);
+    // Préparée une hauteur d'écran avant d'y arriver ; allumée quand on y entre.
+    const approche = new IntersectionObserver(([e]) => e?.isIntersecting && preparer(), { rootMargin: '100% 0px' });
+    approche.observe(scene);
+    const entree = new IntersectionObserver(([e]) => e?.isIntersecting && entrer(), { threshold: 0.35 });
+    entree.observe(scene);
 
     // Glisser : regarder autour de soi (dans la salle) ou parcourir la toile (de près).
     const pointeurs = new Map<number, { x: number; y: number }>();
@@ -565,14 +604,21 @@ export function Salle() {
       window.removeEventListener('keydown', surToucheGlobale);
       observateur.disconnect();
       io.disconnect();
+      approche.disconnect();
+      entree.disconnect();
       salle?.detruire();
     };
   }, []);
 
   const o = courante !== null ? OEUVRES[courante]! : null;
 
+  // La galerie de repli vient de paraître : ses déclencheurs se recalculent.
+  useEffect(() => {
+    if (rendu === 'aucun') window.dispatchEvent(new Event('resize'));
+  }, [rendu]);
+
   return (
-    <section ref={racine} aria-labelledby="expo-titre" className="expo" data-mode={mode} data-rendu={rendu}>
+    <section ref={racine} id="galerie" aria-labelledby="expo-titre" className="expo" data-mode={mode} data-rendu={rendu}>
       <div className="expo-scene" data-scene>
         <canvas aria-hidden="true" className="expo-canvas" />
 
@@ -596,9 +642,9 @@ export function Salle() {
 
         <header className="expo-entete">
           <p className="rubrique">Galerie</p>
-          <h1 id="expo-titre" className="mt-3 font-serif text-[clamp(2rem,3.4vw,3.2rem)] leading-none">
+          <Titre id="expo-titre" className="mt-3 font-serif text-[clamp(2rem,3.4vw,3.2rem)] leading-none">
             La salle
-          </h1>
+          </Titre>
           <p className="mt-4 max-w-[30ch] text-sm text-pierre">
             Quinze œuvres originales, à leur taille réelle.
           </p>
@@ -654,26 +700,30 @@ export function Salle() {
           </aside>
         )}
 
-        {rendu === 'aucun' && (
-          <p className="expo-sans-3d">
-            Votre navigateur n’affiche pas la salle en trois dimensions. Les œuvres sont listées ci-dessous.
-          </p>
-        )}
       </div>
 
-      <nav aria-label="Les œuvres de la salle" className="expo-index">
-        <p className="rubrique">Les œuvres de la salle</p>
-        <ul className="mt-6">
-          {OEUVRES.map((oe) => (
-            <li key={oe.slug}>
-              <Link href={`/oeuvres/${oe.slug}/`} className="expo-index-lien">
-                <span className="titre-oeuvre">{oe.titre}</span>
-                <span className="text-sm text-pierre">{dimensions(oe.format)}</span>
+      {/* Index : toutes les œuvres d'un coup d'œil, dans l'ordre de la visite.
+          Seul endroit du site où les œuvres sont numérotées. */}
+      <nav aria-labelledby="expo-index-titre" className="galerie-index expo-index">
+        <h2 id="expo-index-titre" className="rubrique">
+          Index des œuvres
+        </h2>
+        <ol className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+          {OEUVRES.map((oe, i) => (
+            <li key={oe.slug} className="border-t border-trait">
+              <Link href={`/oeuvres/${oe.slug}/`} className="group flex items-baseline gap-4 py-4">
+                <span className="rubrique w-6 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <span className="titre-oeuvre text-[1.35rem] transition-colors duration-500 group-hover:text-champagne">
+                  {oe.titre}
+                </span>
               </Link>
             </li>
           ))}
-        </ul>
+        </ol>
       </nav>
+
+      {/* Sans WebGL ni JavaScript : la galerie en salles successives. */}
+      {repli && <div className="expo-repli">{repli}</div>}
     </section>
   );
 }

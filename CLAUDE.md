@@ -137,8 +137,11 @@ Fournies par l'artiste (PDF, hors dépôt) :
   vraiment une pièce comme dans une galerie d'art ; quand on touche une
   toile on se rapproche, il y a les infos et on peut zoomer » : **salle
   d'exposition en 3D**, `/maquette/galerie/`, publiée pour être jugée
-  (« mets à jour main […] que je vois le rendu »). Page Contact jugée
-  basique (maquette à faire).
+  (« mets à jour main […] que je vois le rendu »), puis **choisie comme
+  galerie** (« Remplacer la galerie », même jour) : la salle est sur
+  l'accueil (`#galerie`), la galerie en salles n'est plus que son repli
+  (sans WebGL ni JavaScript). Page Contact jugée basique (maquette à
+  faire).
   Domaine : l'artiste en aurait un, **à confirmer avec elle**.
 
 ## Audit des photographies (résumé)
@@ -178,13 +181,17 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - `content/artiste.ts` : texte **provisoire** de « Qui suis-je ? »
   (`quiSuisJe`), portrait (vide), extraits cités des fiches (testés mot
   pour mot), matières.
-- `components/galerie/salle/` : **maquette** de la galerie en salle 3D
-  (`/maquette/galerie/`, non indexée, hors navigation) : `plan.ts`
-  (salle de 9 × 14 m, murs, accrochage à taille réelle, testé),
-  `rendu-salle.ts` (Three.js : salle éclairée par calcul, photos en
-  plaques jamais éclairées), `Salle.tsx` (regard, approche, cartel, zoom
-  plafonné à la résolution, clavier, repli). La maquette « visite au
-  défilement » qui l'a précédée est supprimée.
+- `components/galerie/salle/` : **la galerie**, une salle d'exposition
+  en 3D, sur l'accueil après l'ouverture (`app/page.tsx`, `#galerie`) :
+  `plan.ts` (salle de 9 × 14 m, murs, accrochage à taille réelle,
+  testé), `rendu-salle.ts` (Three.js : salle éclairée par calcul, photos
+  en plaques jamais éclairées), `Salle.tsx` (préparée à l'approche,
+  allumée à l'entrée ; regard, approche, cartel, zoom plafonné à la
+  résolution, clavier, index des œuvres ; `?oeuvre=<slug>` y entre face
+  à l'œuvre, c'est le retour des pages d'œuvre). `/maquette/galerie/`
+  renvoie à `/#galerie`.
+- `components/galerie/Galerie.tsx` : l'ancienne galerie en salles,
+  devenue le **repli** de la salle (sans WebGL, sans JavaScript).
 - `content/matiere.ts` : les gros plans de la scène « La matière ».
 - `content/ambiance.ts` + `components/ambiance/Ambiance.tsx` : la pièce de
   « L'art dans l'architecture » (mesures, couleurs, cadrage ; testé).
@@ -364,8 +371,11 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   « Qui suis-je ? » à la demande de l'utilisateur (avance
                   rapide de `main` jusqu'à a982583) ; vérifiée en ligne
                   (3D au bureau et sur mobile, `/artiste/` redirige,
-                  aucune erreur ni requête en échec) ; attendre son avis
-                  avant d'en faire la galerie ;
+                  aucune erreur ni requête en échec) ;
+            - [x] la salle devient la galerie de l'accueil
+                  (« Remplacer la galerie ») : préparée à l'approche,
+                  repli = ancienne galerie, retour des pages d'œuvre face
+                  à l'œuvre, `/maquette/galerie/` redirigée ;
             - [ ] maquette du contact (« écrire à Galine »).
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
@@ -390,8 +400,9 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   œuvres avait aplati le calque de lumière de la matière (BUGS n° 38).
   Chercher d'abord, et ne pas lancer de `sed` dans la même commande que la
   recherche.
-- Les deux scènes Three.js sont l'ouverture et la visionneuse ; la
-  visualisation d'ambiance n'en a pas besoin (voir ARCHITECTURE.md).
+- Les trois scènes Three.js sont l'ouverture, la salle d'exposition et
+  la visionneuse ; la visualisation d'ambiance n'en a pas besoin (voir
+  ARCHITECTURE.md).
 - Le projecteur de l'ouverture est **un seul shader plein écran**
   (`scene-3d.ts`, rien d'autre dans la scène) : son coût suit le nombre
   de pas de brume (14 à 22) ; ne pas l'augmenter sans mesurer. En rendu
@@ -492,7 +503,9 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   bande claire dans une page sombre (« Qui suis-je ? ») passait sinon toute
   la page en craie, texte ivoire compris.
 - Salle d'exposition : préfixe `expo-` (`.salle` et `[data-salle]` sont à
-  la galerie actuelle). Les photos y sont des `ShaderMaterial` qui
+  la galerie en salles, son repli). Le repli s'affiche par CSS
+  (`html:not(.js)` ou `[data-rendu="aucun"]`) : la salle et le repli sont
+  tous deux dans la page, un seul `id="galerie"` (sur la salle). Les photos y sont des `ShaderMaterial` qui
   écrivent la texture telle quelle (`NoColorSpace`, alpha prémultiplié) :
   ne pas les passer en matériau éclairé. Projection décentrée faite à la
   main (`makePerspective`) pour laisser la place au cartel sans incliner
