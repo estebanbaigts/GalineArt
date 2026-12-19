@@ -120,6 +120,22 @@ Fournies par l'artiste (PDF, hors dépôt) :
   photo sans son accord.
   Signature : « La matière prend forme. La lumière lui donne vie. »
   Sous-titre : « Œuvres originales et créations texturées de Martine Galhaut. »
+- **« Qui suis-je ? »** remplace « L'artiste » (19 décembre 2026) : page
+  `/qui-suis-je/`, à la première personne ; `/artiste/` y redirige.
+  **Texte provisoire autorisé** par l'utilisateur (« mets du bullshit pour
+  le moment, on remplacera une fois qu'on a les vraies réponses ») : seule
+  exception à « ne rien inventer », limitée à `quiSuisJe` dans
+  `content/artiste.ts` (`provisoire: true`) ; même là, aucun fait
+  vérifiable inventé (dates, lieux, formation, expositions, récompenses,
+  clients). Les vraies réponses viendront du questionnaire
+  `docs/questionnaire-galine.md`. **Rappeler à l'utilisateur que le texte
+  est provisoire avant toute publication.**
+- Le site doit présenter l'univers, le travail et la personne de l'artiste,
+  pas faire « démonstration » : il sera vraiment mis en ligne (19 décembre
+  2026). Galerie jugée peu innovante : pistes « La visite » + « Le mur
+  d'atelier » retenues **pour une maquette animée** (à montrer avant de
+  tout construire) ; page Contact jugée basique (maquette à faire).
+  Domaine : l'artiste en aurait un, **à confirmer avec elle**.
 
 ## Audit des photographies (résumé)
 
@@ -155,8 +171,13 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   (rectangle, tondo, diptyque), prix, traitement photo, voisines ;
   `retirees` (œuvres vendues).
 - `content/murs.ts` : œuvres sur mur clair (règle mesurée, `murs.test.ts`).
-- `content/artiste.ts` : biographie et portrait (vides), extraits cités
-  des fiches (testés mot pour mot), matières.
+- `content/artiste.ts` : texte **provisoire** de « Qui suis-je ? »
+  (`quiSuisJe`), portrait (vide), extraits cités des fiches (testés mot
+  pour mot), matières.
+- `components/galerie/visite/` : **maquette** de la galerie en visite
+  (`/maquette/galerie/`, non indexée) : accrochage d'un seul mur à
+  l'échelle (`accrochage.ts`, testé), salle Three.js plein écran
+  (`piece-3d.ts`), caméra et cartels au défilement (`Visite.tsx`).
 - `content/matiere.ts` : les gros plans de la scène « La matière ».
 - `content/ambiance.ts` + `components/ambiance/Ambiance.tsx` : la pièce de
   « L'art dans l'architecture » (mesures, couleurs, cadrage ; testé).
@@ -323,7 +344,17 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
             L'artiste, Sur mesure ; visualisation d'ambiance en CSS ;
             matière révélée au bord doux ; pages claires sans passage par
             le gris. Vérifiées (`PROJECT_REVIEW.md`) ; vidéos montrées ;
-            **non publiées** : attendre l'accord de l'utilisateur.
+            **publiées** à la demande de l'utilisateur (avance rapide de
+            `main` jusqu'à 7b878d6) ; vérifiées en ligne. Sur téléphone :
+            « ça marche très bien ».
+      - [ ] retours du 19 décembre 2026 (galerie peu innovante, contact
+            basique, « Qui suis-je ? », site qui doit présenter l'artiste) :
+            - [x] « Qui suis-je ? » (texte provisoire, voir Décisions),
+                  redirection de `/artiste/`, questionnaire pour Galine ;
+            - [ ] maquette de la galerie (visite + mur d'atelier) :
+                  construite, à filmer et à montrer ;
+            - [ ] maquette du contact (« écrire à Galine ») ;
+            - non publiées : attendre l'accord de l'utilisateur.
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -444,6 +475,15 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   `@layer components` ; une utilitaire `!important` (`!text-ivoire/80`)
   l'emporte sur toute règle non `!important`, même hors couche : rendre la
   classe conditionnelle dans le TSX plutôt que la surcharger en CSS.
+- Fond craie des pages claires : la règle `html:has(main …)` vise
+  `.fiche.fiche--clair` et `.mineral`, pas un simple `.fiche--clair` : une
+  bande claire dans une page sombre (« Qui suis-je ? ») passait sinon toute
+  la page en craie, texte ivoire compris.
+- Maquette de la visite : variables `--visite-longueur` et `--visite-cm`
+  (`--longueur` est déjà à la scène de l'accueil). En rendu logiciel, une
+  image de la salle coûte ~0,7 s : filmer en avançant l'horloge de
+  Playwright image par image (`clock.fastForward`), sinon GSAP et le
+  lissage de la caméra paraissent figés.
 
 ## Commandes
 

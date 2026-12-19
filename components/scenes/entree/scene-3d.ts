@@ -292,7 +292,7 @@ function aleatoire(graine: number) {
  * Les poids d'interpolation ne dépendent que d'une coordonnée à la fois :
  * calculés une fois par axe, ils rendent la génération rapide (~10 ms).
  */
-function bruit3D(THREE: typeof T) {
+export function bruit3D(THREE: typeof T) {
   const n = BRUIT_N;
   const hasard = aleatoire(20261218);
   const donnees = new Float32Array(n * n * n);

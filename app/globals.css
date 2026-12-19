@@ -2191,3 +2191,116 @@ html:has(main :is(.fiche.fiche--clair, .mineral)) body {
     }
   }
 }
+
+/*
+  MAQUETTE — la galerie comme une visite du mur d'atelier
+  (components/galerie/visite/, page /maquette/galerie/). La scène reste à
+  l'écran pendant --visite-longueur hauteurs d'écran de défilement. Les
+  œuvres sont des liens posés par-dessus la salle (canevas), à leur taille
+  la plus grande (--visite-cm px par cm), réduites par la caméra
+  (transform). Éteinte, une œuvre est assombrie, jamais éclaircie ; son
+  ombre tombe sous elle (projecteur au-dessus), --ombre de 0 à 1.
+*/
+.visite {
+  position: relative;
+  height: calc((var(--visite-longueur) + 1) * 100svh);
+}
+
+.visite-scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  /* Sans WebGL : un mur et un sol, sans projecteurs. */
+  background: linear-gradient(to bottom, #3b3833 0 80%, #171513 80%);
+}
+
+.visite[data-salle="3d"] .visite-scene {
+  background: var(--color-nuit);
+}
+
+.visite-canvas,
+.visite-mur,
+.visite-voile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.visite-voile {
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(12 11 10 / 0.7), transparent 16%),
+    linear-gradient(to top, rgb(12 11 10 / 0.8), rgb(12 11 10 / 0.35) 16%, transparent 30%);
+}
+
+.visite-oeuvre {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.visite-porteur {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 calc(var(--visite-cm) * 0.35px * var(--ombre, 1)) calc(var(--visite-cm) * 0.6px) rgb(20 17 14 / calc(0.5 * var(--ombre, 1))))
+    drop-shadow(0 calc(var(--visite-cm) * 3px * var(--ombre, 1)) calc(var(--visite-cm) * 4.5px) rgb(20 17 14 / calc(0.4 * var(--ombre, 1))));
+}
+
+.visite-photo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.visite[data-anime] .visite-porteur:not([data-eclaire]) {
+  --ombre: 0;
+}
+
+.visite[data-anime] .visite-porteur:not([data-eclaire]) picture img {
+  filter: brightness(0.42);
+}
+
+.visite-oeuvre:focus-visible {
+  outline: 2px solid var(--color-ivoire);
+  outline-offset: 6px;
+}
+
+.visite-cartels {
+  position: absolute;
+  bottom: clamp(1.5rem, 6svh, 4rem);
+  left: clamp(1.25rem, 3vw, 3rem);
+  width: min(26rem, calc(100% - 2.5rem));
+  pointer-events: none;
+}
+
+.visite-cartel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  translate: 0 0.6rem;
+  transition:
+    opacity 0.5s var(--ease-lent),
+    translate 0.8s var(--ease-lent);
+}
+
+.visite-cartel[data-actif] {
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+}
+
+.visite-suite {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 14svh clamp(1.25rem, 3vw, 3rem) 18svh;
+}
