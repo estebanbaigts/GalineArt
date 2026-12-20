@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { webglDisponible } from '@/components/visionneuse/rendu-webgl';
 import { dimensions, oeuvreParSlug } from '@/content/oeuvres';
 import { largeurCm, native, photo, url } from '@/lib/photos';
@@ -25,6 +25,21 @@ const SOURCES = OEUVRES.map((o, i) => url(o.slug, PHOTOS[i]!.largeurs[0]!, 'webp
 const MARGE = 95;
 const ENTREE: Pose = { x: 0, y: REGARD, z: PROFONDEUR / 2 - 70, lacet: 0, tangage: -0.03 };
 const AMBIANCE = 0.2;
+/** Écran large (même requête que le bloc Salle d'exposition de globals.css) : le cartel à gauche. Sinon, en bas, réduit. */
+const LARGE = '(min-width: 900px) and (min-aspect-ratio: 1/1)';
+/** Téléphone à l'horizontale : le cartel réduit en bas à gauche, l'œuvre à sa droite (globals.css). */
+const COUCHE = '(max-width: 899px) and (min-aspect-ratio: 1/1)';
+/** Écran étroit : hauteur gardée sous l'œuvre pour le cartel réduit (px), et au-dessus pour la navigation. */
+const SOUS_OEUVRE = 156;
+const SUR_OEUVRE = 64;
+/** Largeur du cartel réduit, téléphone à l'horizontale (18rem, au plus 42 % de l'écran). */
+const largeurCartelCouche = (W: number) => Math.min(288, W * 0.42);
+
+const suivreLarge = (f: () => void) => {
+  const m = matchMedia(LARGE);
+  m.addEventListener('change', f);
+  return () => m.removeEventListener('change', f);
+};
 
 type Vue = Pose & { decX: number; decY: number };
 type Vol = { de: Vue; vers: Vue; debut: number; duree: number; controle: [number, number] | null };
@@ -77,6 +92,8 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
   const [rendu, setRendu] = useState<'attente' | '3d' | 'aucun'>('attente');
   const [zoom, setZoom] = useState({ possible: false, auMin: true, auMax: false });
   const commandes = useRef<Commandes | null>(null);
+  // Écran étroit : cartel réduit au titre, aux mesures et aux commandes.
+  const large = useSyncExternalStore(suivreLarge, () => matchMedia(LARGE).matches, () => true);
 
   useEffect(() => {
     const el = racine.current!;
@@ -93,6 +110,7 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
     let W = 1;
     let H = 1;
     let paysage = true;
+    let couche = false;
     let champ = 0.9;
     let dpr = 1;
 
@@ -123,7 +141,8 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
       const r = scene.getBoundingClientRect();
       W = Math.max(1, r.width);
       H = Math.max(1, r.height);
-      paysage = W >= 900 && W > H;
+      paysage = matchMedia(LARGE).matches;
+      couche = matchMedia(COUCHE).matches;
       champ = ((W >= H ? 50 : 64) * Math.PI) / 180;
       // Au plus ~2,2 millions de pixels dessinés : la salle est calculée par pixel.
       dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.2e6 / (W * H)));
@@ -138,10 +157,16 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
     /** Pixels de l'écran par centimètre, à 1 cm de distance. */
     const focale = () => H / 2 / Math.tan(champ / 2);
     /** Zone libre pour l'œuvre, hors du cartel : largeur, hauteur et centre (px). */
-    const zone = () =>
-      paysage
-        ? { l: W - Math.min(W * 0.36, 460) - W * 0.08, h: H * 0.7, cx: (Math.min(W * 0.36, 460) + W) / 2, cy: H * 0.53 }
-        : { l: W * 0.86, h: H * 0.44, cx: W / 2, cy: 64 + H * 0.25 };
+    const zone = () => {
+      if (paysage) return { l: W - Math.min(W * 0.36, 460) - W * 0.08, h: H * 0.7, cx: (Math.min(W * 0.36, 460) + W) / 2, cy: H * 0.53 };
+      if (couche) {
+        const lc = largeurCartelCouche(W);
+        return { l: (W - lc) * 0.86, h: (H - SUR_OEUVRE) * 0.86, cx: lc + (W - lc) / 2, cy: SUR_OEUVRE + (H - SUR_OEUVRE) / 2 };
+      }
+      // Écran étroit : entre la navigation et le cartel réduit.
+      const libre = Math.max(H * 0.4, H - SUR_OEUVRE - SOUS_OEUVRE);
+      return { l: W * 0.88, h: libre * 0.9, cx: W / 2, cy: SUR_OEUVRE + libre / 2 };
+    };
     /** Distance où l'œuvre tient dans la zone libre. */
     const ajuste = (i: number) => {
       const p = PLACES[i]!;
@@ -443,13 +468,16 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
       { rootMargin: '100% 0px' },
     );
     approche.observe(scene);
+    // Salle en place (entière à l'écran) : au toucher, elle garde les gestes,
+    // la page ne défile plus (data-fixe, bloc Salle d'exposition de globals.css).
     const entree = new IntersectionObserver(
       ([e]) => {
+        el.toggleAttribute('data-fixe', Boolean(e?.isIntersecting) && e!.intersectionRatio >= 0.99);
         if (!e?.isIntersecting) return;
         preparer();
         if (e.intersectionRatio >= 0.9) entrer();
       },
-      { threshold: [0, 0.9] },
+      { threshold: [0, 0.9, 0.99] },
     );
     entree.observe(scene);
 
@@ -665,13 +693,27 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
           ))}
         </div>
 
-        <header className="expo-entete">
+        <header className="expo-entete" inert={mode === 'oeuvre'}>
           <p className="rubrique">Galerie</p>
           <Titre id="expo-titre" className="mt-3 font-serif text-[clamp(1.6rem,2.2vw,2rem)] leading-none">
             La salle
           </Titre>
           <p className="mt-4 max-w-[30ch] text-sm text-pierre">
             Quinze œuvres originales, à leur taille réelle.
+          </p>
+          {/* La sortie vers le bas : au toucher, la salle en place ne laisse plus défiler la page. */}
+          <p className="expo-sortie mt-4">
+            <a
+              href="#index-des-oeuvres"
+              className="lien rubrique !text-ivoire/80"
+              onClick={(e) => {
+                e.preventDefault();
+                const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                document.getElementById('index-des-oeuvres')?.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth' });
+              }}
+            >
+              Index des œuvres <span aria-hidden="true">↓</span>
+            </a>
           </p>
         </header>
 
@@ -681,17 +723,34 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
 
         {o && courante !== null && (
           <aside className="expo-cartel" aria-labelledby="expo-cartel-titre">
-            <h2 id="expo-cartel-titre" ref={titreCartel} tabIndex={-1} className="titre-oeuvre text-[clamp(1.35rem,1.7vw,1.6rem)] leading-tight outline-none">
-              {o.titre}
-            </h2>
-            <p className="mt-2 text-sm text-pierre">{dimensions(o.format)}</p>
-            {o.description && <p className="expo-description mt-5 text-[0.95rem] leading-relaxed">{o.description}</p>}
-            {o.mention && <p className="mt-3 text-sm text-pierre">{o.mention}</p>}
-            <p className="mt-5">
-              <Link href={`/oeuvres/${o.slug}/`} className="lien">
-                Voir l’œuvre <span aria-hidden="true">→</span>
-              </Link>
-            </p>
+            <div className="expo-cartel-tete">
+              <div>
+                <h2
+                  id="expo-cartel-titre"
+                  ref={titreCartel}
+                  tabIndex={-1}
+                  className={`titre-oeuvre leading-tight outline-none ${large ? 'text-[clamp(1.35rem,1.7vw,1.6rem)]' : 'text-[1.15rem]'}`}
+                >
+                  {o.titre}
+                </h2>
+                <p className={`text-sm text-pierre ${large ? 'mt-2' : 'mt-1'}`}>{dimensions(o.format)}</p>
+              </div>
+              {!large && (
+                <button type="button" className="bouton !px-0 w-11 shrink-0 text-base" aria-label="Revenir dans la salle" onClick={() => commandes.current?.revenir()}>
+                  ×
+                </button>
+              )}
+            </div>
+            {/* Écran étroit : la description reste sur la page de l'œuvre (« Voir l'œuvre »). */}
+            {large && o.description && <p className="expo-description mt-5 text-[0.95rem] leading-relaxed">{o.description}</p>}
+            {large && o.mention && <p className="mt-3 text-sm text-pierre">{o.mention}</p>}
+            {large && (
+              <p className="mt-5">
+                <Link href={`/oeuvres/${o.slug}/`} className="lien">
+                  Voir l’œuvre <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            )}
             <div className="expo-commandes">
               <div className="flex gap-2">
                 <button type="button" className="bouton !px-0 w-11" aria-label="Éloigner" onClick={() => commandes.current?.zoomer(1.5)} disabled={!zoom.possible || zoom.auMin}>
@@ -709,19 +768,24 @@ export function Salle({ niveau = 'h2', repli }: { niveau?: 'h1' | 'h2'; repli?: 
                   →
                 </button>
               </div>
-              <button type="button" className="bouton" onClick={() => commandes.current?.revenir()}>
-                Revenir dans la salle
-              </button>
+              {large ? (
+                <button type="button" className="bouton" onClick={() => commandes.current?.revenir()}>
+                  Revenir dans la salle
+                </button>
+              ) : (
+                <Link href={`/oeuvres/${o.slug}/`} className="lien ml-auto text-sm">
+                  Voir l’œuvre <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </div>
-            {zoom.possible && <p className="mt-4 text-xs text-pierre">Pour voir la matière de près : +, molette ou pincement.</p>}
+            {large && zoom.possible && <p className="mt-4 text-xs text-pierre">Pour voir la matière de près : +, molette ou pincement.</p>}
           </aside>
         )}
-
       </div>
 
       {/* Index : toutes les œuvres d'un coup d'œil, dans l'ordre de la visite.
           Seul endroit du site où les œuvres sont numérotées. */}
-      <nav aria-labelledby="expo-index-titre" className="galerie-index expo-index">
+      <nav id="index-des-oeuvres" aria-labelledby="expo-index-titre" className="galerie-index expo-index">
         <h2 id="expo-index-titre" className="rubrique">
           Index des œuvres
         </h2>

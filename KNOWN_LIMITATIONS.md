@@ -99,9 +99,16 @@
   que lorsque la salle arrive à un écran de distance ; un visiteur qui
   descend très vite peut la voir s'allumer après coup (fond sombre le
   temps de la préparation).
-- **Téléphone** : en portrait, on voit peu de murs à la fois ; on tourne
-  le regard en glissant à l'horizontale (le glissé vertical fait défiler
-  la page).
+- **Téléphone** : en portrait, on voit peu de murs à la fois. Au toucher,
+  la salle en place ne laisse plus défiler la page (demande de
+  l'utilisateur) : on en sort par « Index des œuvres ↓ », sous le titre,
+  ou par la navigation ; un visiteur qui ne voit pas ce lien peut se
+  croire bloqué. Le pincement est laissé au navigateur
+  (`touch-action: pinch-zoom`) : vérifié dans Chromium émulé, **pas sur
+  un iPhone ni un Android réels**.
+- **Cartel réduit** sous 900 px : titre, dimensions, boutons et « Voir
+  l'œuvre » ; la description et la mention (« vendues en diptyque »…)
+  ne sont plus que sur la page de l'œuvre.
 
 ## Contact : « Écrire à Galine » (`/contact/`)
 

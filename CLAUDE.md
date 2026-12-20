@@ -181,6 +181,14 @@ Fournies par l'artiste (PDF, hors dépôt) :
   s'éteint (fondu au noir) et la page glisse jusqu'à la galerie, qui
   s'allume ; un geste vers le haut ramène l'ouverture. Validé sur vidéo
   (« ok parfait continue »).
+- **Galerie au toucher : salle fixe, cartel réduit** (20 décembre 2026,
+  « il faut qu'elle soit fixe sur l'écran […] les cartes des
+  explications des toiles sont beaucoup trop grandes […] uniquement la
+  version mobile ») : au toucher, la salle entière à l'écran garde tous
+  les glissés (la page ne défile plus) ; sortie par « Index des œuvres
+  ↓ » (montré seulement au toucher) ou la navigation. Sous 900 px, le
+  cartel n'a plus que titre, dimensions, ×, zoom, voisines et « Voir
+  l'œuvre ». **Rien ne change à la souris** (bureau).
 
 ## Audit des photographies (résumé)
 
@@ -226,8 +234,8 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
   en plaques jamais éclairées), `Salle.tsx` (préparée à l'approche,
   allumée à l'entrée ; regard, approche, cartel, zoom plafonné à la
   résolution, clavier, index des œuvres ; `?oeuvre=<slug>` y entre face
-  à l'œuvre, c'est le retour des pages d'œuvre). `/maquette/galerie/`
-  renvoie à `/#galerie`.
+  à l'œuvre, c'est le retour des pages d'œuvre ; `data-fixe` et cartel
+  réduit au toucher). `/maquette/galerie/` renvoie à `/#galerie`.
 - `components/contact/` : la page Contact « Écrire à Galine » :
   `Lettre.tsx` + `lettre.ts` (lettre et mur testés), `envoi.ts`
   (valeurs, préremplissage, envoi au Worker, `mailto`).
@@ -462,6 +470,14 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   local (bureau, page claire, téléphone, menu) ;
                   **publiée** (« Oui » ; avance rapide de `main` jusqu'à
                   9a72f0f) et vérifiée en ligne, sans erreur.
+            - [x] galerie au toucher (20 décembre 2026) : salle fixe
+                  (`data-fixe`, `touch-action: pinch-zoom` sous
+                  `pointer: coarse`), lien « Index des œuvres ↓ »,
+                  cartel réduit sous 900 px (130 px au lieu de 312 sur
+                  iPhone 13), retour à la salle en remontant de l'index ;
+                  vérifié en local (gestes de toucher réels, iPhone 13
+                  portrait et paysage, iPad, bureau inchangé, mouvement
+                  réduit, sans WebGL, sans JS). **Non publié.**
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
@@ -618,6 +634,15 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
 - Clavier dans la salle : un focus rendu par le script ne doit pas
   retourner la caméra (`focusRendu`) ; un élément qui a le focus ne doit
   pas être remonté (pas de `key` sur le cartel).
+- Salle au toucher : la page ne défile plus quand la salle est en place
+  (`data-fixe`) ; toute sortie doit rester atteignable sans défiler
+  (lien « Index des œuvres ↓ », navigation). Les mises en page de la
+  salle (large, téléphone à l'horizontale, portrait) se lisent sur
+  `matchMedia` avec **les mêmes requêtes** que globals.css (`LARGE`,
+  `COUCHE` de `Salle.tsx`) : en changer une, changer l'autre. Pour
+  tester un glissé au doigt, envoyer de vrais touchers
+  (`Input.dispatchTouchEvent` par CDP) : `page.mouse` ne passe pas par
+  `touch-action`.
 
 ## Commandes
 

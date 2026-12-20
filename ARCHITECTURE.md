@@ -148,8 +148,18 @@ docs/                    audits
   exactement à 1. Projection décentrée (`makePerspective`) pour laisser
   la place au cartel ; dessin à la demande.
 - `Salle.tsx` : préparation quand la salle arrive à un écran de distance
-  (test WebGL, import de Three.js et du rendu), allumage quand elle entre
-  à 35 % (œuvres éclairées dans l'ordre où le regard les rencontre).
+  (test WebGL, import de Three.js et du rendu ; sur l'accueil, après
+  l'intro), allumage quand elle entre à 90 % (œuvres éclairées dans
+  l'ordre où le regard les rencontre). Entière à l'écran, elle porte
+  `data-fixe` : au toucher (`pointer: coarse`), `touch-action: pinch-zoom`
+  lui laisse tous les glissés (la page ne défile plus, le pincement reste
+  au navigateur) ; on en sort par « Index des œuvres ↓ » (montré
+  seulement au toucher) ou la navigation. Trois mises en page, lues sur
+  `matchMedia` : large (≥ 900 px et paysage : cartel à gauche, complet),
+  téléphone à l'horizontale (cartel en bas à gauche, œuvre à sa droite)
+  et portrait (cartel en bande basse, œuvre centrée au-dessus) ; hors
+  « large », le cartel est réduit (titre, dimensions, ×, zoom, voisines,
+  « Voir l'œuvre ») et la description reste sur la page de l'œuvre.
   Boutons transparents posés sur chaque œuvre projetée (clavier, lecteurs
   d'écran), approche par une courbe, cartel, zoom plafonné à un pixel de
   la photo par pixel CSS. `?oeuvre=<slug>` : entrée face à l'œuvre.

@@ -260,6 +260,8 @@ export function Entree() {
     const haut = () => el.getBoundingClientRect().top + window.scrollY;
     const galerie = () => haut() + el.offsetHeight;
     let glisse: gsap.core.Tween | null = null;
+    // Dernière position au repos : d'où part le geste.
+    let repos = window.scrollY;
     const glisser = (y: number) => {
       glisse?.kill();
       const distance = Math.abs(y - window.scrollY) / window.innerHeight;
@@ -267,7 +269,7 @@ export function Entree() {
         scrollTo: { y, autoKill: true },
         duration: 0.6 + 0.7 * Math.min(distance, 2),
         ease: 'power2.inOut',
-        onComplete: () => void (glisse = null),
+        onComplete: () => void ((glisse = null), (repos = y)),
         onInterrupt: () => void (glisse = null),
       });
     };
@@ -281,8 +283,13 @@ export function Entree() {
       const y = window.scrollY;
       const h = haut();
       const g = galerie();
+      const depart = repos;
+      repos = y;
       if (y <= h + 2 || y >= g - 2) return;
-      glisser(sens >= 0 ? g : h);
+      // Remonté depuis l'index des œuvres, si l'élan dépasse la salle, on y
+      // revient (un second geste mène à l'ouverture).
+      if (depart > g + 2) glisser(g);
+      else glisser(sens >= 0 ? g : h);
     };
     ecouter(
       'scroll',

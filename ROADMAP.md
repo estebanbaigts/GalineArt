@@ -136,6 +136,16 @@ son univers, son travail et qui elle est. »
 - [x] « Enlève juste ça, Galine Art Concept, et mets Galine Art à la
       place » : la navigation (et l'en-tête du menu sur téléphone)
       affiche « Galine Art ».
+- [x] « La version mobile pour la galerie, c'est une grosse galère : il
+      faut qu'elle soit fixe sur l'écran […] ; les cartes des explications
+      des toiles sont beaucoup trop grandes, ça cache presque tout ;
+      uniquement la version mobile » : au toucher (téléphone, tablette),
+      la salle en place garde les gestes (glisser dans tous les sens fait
+      regarder autour de soi, la page ne défile plus) ; on en sort par
+      « Index des œuvres ↓ » ou la navigation. Sous 900 px, le cartel ne
+      garde que titre, dimensions, boutons et « Voir l'œuvre » (130 px de
+      haut au lieu de 312 sur un iPhone 13), et l'œuvre se centre dans
+      l'espace libre. Rien ne change à la souris.
 
 ## Phase 5 — validation
 

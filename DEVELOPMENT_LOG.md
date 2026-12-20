@@ -509,3 +509,46 @@ la signature, « La matière prend forme. La lumière lui donne vie. »
   pied de page. Le nom complet reste en nom alternatif pour les moteurs
   de recherche (schema.org, accueil) et dans une phrase du texte
   provisoire de « Qui suis-je ? », que la demande ne visait pas.
+
+## 20 décembre 2026 — la galerie sur téléphone
+
+- Demande : « La version mobile pour la galerie, c'est une grosse
+  galère : il faut qu'elle soit fixe sur l'écran pour qu'on puisse être
+  libre de bouger sans avoir à scroller vers le haut ou vers le bas ; les
+  cartes des explications des toiles sont beaucoup trop grandes, ça cache
+  presque tout ; uniquement la version mobile. »
+- Cause : la scène était en `touch-action: pan-y` ; tout glissé vertical
+  faisait défiler la page (et, une fois sorti de la salle, pouvait
+  ramener à l'ouverture). Le cartel, pensé pour le bureau, occupait 312
+  px sur 664 sur un iPhone 13 (47 % de l'écran) ; l'œuvre était calée en
+  haut (zone fixe de 44 % de la hauteur).
+- Salle fixe : l'observateur d'entrée pose `data-fixe` quand la salle
+  est entière à l'écran (99 %) ; au toucher seulement (`pointer:
+  coarse`), elle passe alors en `touch-action: pinch-zoom` : les glissés
+  vont à la salle (le gestionnaire tournait déjà le regard dans les deux
+  axes), le pincement reste au navigateur (zoom de la page, pour
+  l'accessibilité). Pour sortir sans geste de défilement : un lien
+  « Index des œuvres ↓ » sous le titre (montré seulement au toucher) et
+  la navigation. Le titre et ce lien sont inertes quand on est devant
+  une œuvre.
+- Remontée depuis l'index (cas prévu à la lecture du code, puisque
+  l'index devient la sortie) : si l'élan du défilement dépasse le haut
+  de la salle et s'arrête dans le passage, le glissé, lisant « vers le
+  haut », ramenait à l'ouverture. Il compare maintenant au point
+  d'arrêt précédent : parti d'en dessous de la salle, on y revient
+  (vérifié : page posée 250 px au-dessus de la salle depuis l'index →
+  retour à la salle).
+- Cartel : sous 900 px (et en dehors du paysage large), titre et
+  dimensions sur une ligne avec un bouton × (« Revenir dans la salle »),
+  puis zoom, voisines et « Voir l'œuvre → » sur une ligne ; la
+  description, la mention et l'aide au zoom restent au bureau
+  (`useSyncExternalStore` sur la même requête que le rendu, pour éviter
+  un état posé dans un effet). 130 px au lieu de 312 ; l'œuvre se centre
+  dans l'espace qui reste. Téléphone à l'horizontale : cartel de 18 rem
+  en bas à gauche, l'œuvre à sa droite.
+- Les mises en page se lisent sur `matchMedia` (mêmes requêtes que la
+  feuille de style) au lieu de `W >= 900 && W > H`, pour que le cadrage
+  de la 3D et la place du cartel ne se contredisent pas.
+- Rien ne change à la souris : la règle de toucher et le lien sont dans
+  `@media (pointer: coarse)` ; au bureau, la molette fait toujours
+  défiler la page et le cartel garde son contenu.

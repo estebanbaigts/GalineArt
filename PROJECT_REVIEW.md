@@ -483,3 +483,33 @@ Publiée le même jour (avance rapide de `main` jusqu'à 9a72f0f, workflow
 réussi) ; en ligne, mêmes contrôles et mêmes résultats : lien
 « Galine Art » vers `/GalineArt/` sur les quatre pages, menu du
 téléphone, aucune erreur.
+
+## Galerie sur téléphone (20 décembre 2026) — contrôles
+
+Export statique servi compressé, Chromium (rendu logiciel), gestes
+envoyés comme de vrais touchers (`Input.dispatchTouchEvent`) :
+
+- iPhone 13, arrivée par un défilement de 80 px : glissé jusqu'à la
+  salle (1262), `data-fixe`, `touch-action: pinch-zoom` ; glissé
+  vertical de 220 px dans la salle : la page ne bouge pas, la vue
+  change ; glissé horizontal : la vue tourne ;
+- « Index des œuvres ↓ » : la page descend à l'index (salle relâchée,
+  `pan-y`) ; remontée arrêtée 250 px au-dessus de la salle : retour à la
+  salle, pas à l'ouverture ;
+- approche de *Boule de feu* : cartel de 390 × 130 px (au lieu de 312
+  de haut), œuvre de 163 à 408 px ; *Nuit sombre* (portrait) : 86 à
+  485 px ; boutons ×, −, +, ←, →, « Voir l'œuvre → » ; × ramène dans
+  la salle ;
+- iPhone 13 à l'horizontale : cartel 288 × 161 en bas à gauche, œuvre de
+  352 à 686 px, sans chevauchement ; iPad Pro 11 à l'horizontale : salle
+  fixe et lien présents (pointeur grossier) ;
+- bureau 1280 × 800 : `touch-action: pan-y`, lien caché, cartel complet
+  (mention, « Voir l'œuvre », « Revenir dans la salle »), la molette sur
+  la salle fait défiler la page ;
+- téléphone en mouvement réduit : salle fixe ; sans WebGL et sans
+  JavaScript : repli affiché, la page défile au toucher ;
+- aucune erreur de page, aucun débordement (390 / 390) ; lint, types,
+  43 tests, build.
+
+Non vérifié : sur un téléphone réel (Safari iOS, Chrome Android), le
+pincement de la page et le blocage du défilement.
