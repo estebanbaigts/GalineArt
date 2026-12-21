@@ -513,3 +513,9 @@ envoyés comme de vrais touchers (`Input.dispatchTouchEvent`) :
 
 Non vérifié : sur un téléphone réel (Safari iOS, Chrome Android), le
 pincement de la page et le blocage du défilement.
+
+En ligne (21 décembre 2026, `main` à 231c295, déploiement réussi) :
+mêmes contrôles sur https://estebanbaigts.github.io/GalineArt/ ; mêmes
+résultats (salle fixe et lien au toucher, cartel de 130 px, retour de
+l'index à la salle, bureau inchangé, repli sans WebGL et sans
+JavaScript), aucune erreur de page.

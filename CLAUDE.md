@@ -477,7 +477,10 @@ partagé (repris en phase 4 : `worker/mime.ts` copié de là-bas).
                   iPhone 13), retour à la salle en remontant de l'index ;
                   vérifié en local (gestes de toucher réels, iPhone 13
                   portrait et paysage, iPad, bureau inchangé, mouvement
-                  réduit, sans WebGL, sans JS). **Non publié.**
+                  réduit, sans WebGL, sans JS). **Publié** (« Mettre en
+                  ligne » ; avance rapide de `main` jusqu'à 231c295) et
+                  vérifié en ligne avec les mêmes contrôles, sans
+                  erreur.
       - [ ] phase 5 — validation (`ROADMAP.md`).
 
 ## Pièges connus
